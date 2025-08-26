@@ -1,0 +1,618 @@
+/* Kit Page - Completely Isolated Styles */
+
+/* Reset everything for the kit page */
+.kit-page,
+.kit-page *,
+.kit-page *::before,
+.kit-page *::after {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: none !important;
+}
+
+/* Force kit page background and colors */
+.kit-page {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%) !important;
+  color: #ffffff !important;
+  min-height: 100vh !important;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif !important;
+  line-height: 1.5 !important;
+  position: relative !important;
+  overflow-x: hidden !important;
+}
+
+/* Override any global body styles */
+body:has(.kit-page) {
+  background: transparent !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif !important;
+}
+
+/* Glass component styling */
+.kit-glass {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Button styling */
+.kit-button {
+  background: #4c8dff !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 0.75rem !important;
+  padding: 0.75rem 1.25rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.kit-button:hover {
+  background: #3b82f6 !important;
+}
+
+.kit-button:focus {
+  outline: 2px solid #8ab4ff !important;
+  outline-offset: 2px !important;
+}
+
+/* Toggle button styling */
+.kit-toggle {
+  position: relative !important;
+  height: 2rem !important;
+  width: 3.5rem !important;
+  border-radius: 9999px !important;
+  transition: background-color 0.2s ease !important;
+  border: none !important;
+  cursor: pointer !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.kit-toggle[aria-pressed="true"] {
+  background: #4c8dff !important;
+}
+
+.kit-toggle-span {
+  position: absolute !important;
+  top: 0.25rem !important;
+  left: 0.25rem !important;
+  height: 1.5rem !important;
+  width: 1.5rem !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  transition: transform 0.2s ease !important;
+}
+
+.kit-toggle-active {
+  transform: translateX(1.5rem) !important;
+}
+
+/* Input styling */
+.kit-input {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.75rem !important;
+  padding: 0.625rem 1rem !important;
+  color: #ffffff !important;
+  font-size: 0.875rem !important;
+  outline: none !important;
+  transition: border-color 0.2s ease !important;
+}
+
+.kit-input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.kit-input:focus {
+  border-color: #6ea4ff !important;
+  box-shadow: 0 0 0 2px rgba(110, 164, 255, 0.2) !important;
+}
+
+/* Badge styling */
+.kit-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  padding: 0.25rem 0.75rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Text colors */
+.kit-text-white {
+  color: #ffffff !important;
+}
+
+.kit-text-white-70 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.kit-text-white-60 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.kit-text-white-50 {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.kit-text-white-80 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.kit-text-amber {
+  color: #fbbf24 !important;
+}
+
+/* Background colors */
+.kit-bg-brand {
+  background: #4c8dff !important;
+}
+
+.kit-bg-white-15 {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Layout utilities */
+.kit-section {
+  position: relative !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 72rem !important;
+  padding: 0 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .kit-section {
+    padding: 0 1.5rem !important;
+  }
+}
+
+.kit-sticky {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  backdrop-filter: blur(8px) !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Grid layouts */
+.kit-grid {
+  display: grid !important;
+  gap: 1.5rem !important;
+}
+
+.kit-grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+}
+
+@media (min-width: 640px) {
+  .kit-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kit-grid-cols-2-lg {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .kit-grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+
+.kit-col-span-3 {
+  grid-column: span 3 / span 3 !important;
+}
+
+.kit-col-span-2 {
+  grid-column: span 2 / span 2 !important;
+}
+
+.kit-col-span-full {
+  grid-column: 1 / -1 !important;
+}
+
+/* Spacing */
+.kit-gap-3 {
+  gap: 0.75rem !important;
+}
+
+.kit-gap-4 {
+  gap: 1rem !important;
+}
+
+.kit-gap-6 {
+  gap: 1.5rem !important;
+}
+
+.kit-p-4 {
+  padding: 1rem !important;
+}
+
+.kit-p-5 {
+  padding: 1.25rem !important;
+}
+
+.kit-p-6 {
+  padding: 1.5rem !important;
+}
+
+.kit-px-4 {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.kit-py-3 {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.kit-py-14 {
+  padding-top: 3.5rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+.kit-py-20 {
+  padding-top: 5rem !important;
+  padding-bottom: 5rem !important;
+}
+
+.kit-py-10 {
+  padding-top: 2.5rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+.kit-py-16 {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+.kit-pb-12 {
+  padding-bottom: 3rem !important;
+}
+
+.kit-pt-6 {
+  padding-top: 1.5rem !important;
+}
+
+/* Typography */
+.kit-text-center {
+  text-align: center !important;
+}
+
+.kit-text-4xl {
+  font-size: 2.25rem !important;
+  line-height: 2.5rem !important;
+}
+
+.kit-text-6xl {
+  font-size: 3.75rem !important;
+  line-height: 1 !important;
+}
+
+.kit-text-2xl {
+  font-size: 1.5rem !important;
+  line-height: 2rem !important;
+}
+
+.kit-text-xl {
+  font-size: 1.25rem !important;
+  line-height: 1.75rem !important;
+}
+
+.kit-text-sm {
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+
+.kit-text-xs {
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
+}
+
+.kit-font-bold {
+  font-weight: 700 !important;
+}
+
+.kit-font-semibold {
+  font-weight: 600 !important;
+}
+
+.kit-font-extrabold {
+  font-weight: 800 !important;
+}
+
+.kit-font-medium {
+  font-weight: 500 !important;
+}
+
+/* Flexbox */
+.kit-flex {
+  display: flex !important;
+}
+
+.kit-items-center {
+  align-items: center !important;
+}
+
+.kit-justify-center {
+  justify-content: center !important;
+}
+
+.kit-justify-between {
+  justify-content: space-between !important;
+}
+
+.kit-items-start {
+  align-items: flex-start !important;
+}
+
+.kit-content-start {
+  align-content: flex-start !important;
+}
+
+/* Max width */
+.kit-max-w-3xl {
+  max-width: 48rem !important;
+}
+
+.kit-max-w-6xl {
+  max-width: 72rem !important;
+}
+
+/* Margin */
+.kit-mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.kit-mt-4 {
+  margin-top: 1rem !important;
+}
+
+.kit-mt-8 {
+  margin-top: 2rem !important;
+}
+
+.kit-mb-6 {
+  margin-bottom: 1.5rem !important;
+}
+
+.kit-mt-6 {
+  margin-top: 1.5rem !important;
+}
+
+.kit-mt-2 {
+  margin-top: 0.5rem !important;
+}
+
+/* Border radius */
+.kit-rounded-xl {
+  border-radius: 0.75rem !important;
+}
+
+.kit-rounded-2xl {
+  border-radius: 1rem !important;
+}
+
+.kit-rounded-full {
+  border-radius: 9999px !important;
+}
+
+/* Z-index */
+.kit-z-10 {
+  z-index: 10 !important;
+}
+
+.kit-z-40 {
+  z-index: 40 !important;
+}
+
+/* Position */
+.kit-relative {
+  position: relative !important;
+}
+
+.kit-absolute {
+  position: absolute !important;
+}
+
+.kit-inset-0 {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+}
+
+/* Width and height */
+.kit-w-full {
+  width: 100% !important;
+}
+
+.kit-h-full {
+  height: 100% !important;
+}
+
+.kit-min-h-dvh {
+  min-height: 100vh !important;
+}
+
+/* Background */
+.kit-bg-gradient {
+  background: radial-gradient(1200px 600px at 50% -200px, rgba(76, 141, 255, 0.15), transparent) !important;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .kit-md\:p-8 {
+    padding: 2rem !important;
+  }
+  
+  .kit-md\:py-20 {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+  
+  .kit-md\:py-16 {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+  
+  .kit-md\:col-span-3 {
+    grid-column: span 3 / span 3 !important;
+  }
+  
+  .kit-md\:col-span-2 {
+    grid-column: span 2 / span 2 !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .kit-sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  
+  .kit-sm\:w-auto {
+    width: auto !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kit-lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* List styles */
+.kit-list-disc {
+  list-style-type: disc !important;
+}
+
+.kit-pl-5 {
+  padding-left: 1.25rem !important;
+}
+
+/* Links */
+.kit-link {
+  color: #4c8dff !important;
+  text-decoration: none !important;
+}
+
+.kit-link:hover {
+  color: #3b82f6 !important;
+}
+
+/* Focus styles */
+.kit-focus-visible\:outline-none:focus-visible {
+  outline: none !important;
+}
+
+.kit-focus-visible\:ring-2:focus-visible {
+  box-shadow: 0 0 0 2px rgba(110, 164, 255, 0.5) !important;
+}
+
+.kit-focus-visible\:ring-offset-2:focus-visible {
+  box-shadow: 0 0 0 2px rgba(110, 164, 255, 0.5), 0 0 0 4px rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Transitions */
+.kit-transition-colors {
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out !important;
+}
+
+.kit-transition-transform {
+  transition: transform 0.15s ease-in-out !important;
+}
+
+/* Utilities */
+.kit-pointer-events-none {
+  pointer-events: none !important;
+}
+
+.kit-overflow-hidden {
+  overflow: hidden !important;
+}
+
+.kit-overflow-x-hidden {
+  overflow-x: hidden !important;
+}
+
+/* Additional utility classes */
+.kit-h-2 {
+  height: 0.5rem !important;
+}
+
+.kit-w-2 {
+  width: 0.5rem !important;
+}
+
+.kit-h-4 {
+  height: 1rem !important;
+}
+
+.kit-w-4 {
+  width: 1rem !important;
+}
+
+.kit-h-10 {
+  height: 2.5rem !important;
+}
+
+.kit-w-10 {
+  width: 2.5rem !important;
+}
+
+.kit-place-items-center {
+  place-items: center !important;
+}
+
+.kit-uppercase {
+  text-transform: uppercase !important;
+}
+
+.kit-text-white-90 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.kit-border-white-10 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.kit-bg-white-5 {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Specific component overrides */
+.kit-page input[type="checkbox"] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.25rem !important;
+}
+
+.kit-page label {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Ensure proper stacking */
+.kit-page {
+  isolation: isolate !important;
+}

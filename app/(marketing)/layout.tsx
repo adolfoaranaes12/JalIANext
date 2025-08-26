@@ -12,8 +12,29 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 function ThemeScript() {
   return (
     <script
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{
-        __html: `(function(){try{var t=localStorage.getItem('theme');var m=window.matchMedia('(prefers-color-scheme: dark)').matches;var dark=(t? t==='dark' : true || m);var el=document.documentElement;el.classList[dark?'add':'remove']('dark');}catch(e){}})();`
+        __html: `
+          (function() {
+            try {
+              var theme = localStorage.getItem('theme');
+              var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+              var shouldUseDark = theme === 'dark' || (theme === null && prefersDark);
+              var el = document.documentElement;
+              if (shouldUseDark) {
+                el.classList.add('dark');
+              } else {
+                el.classList.remove('dark');
+              }
+            } catch (e) {
+              // Fallback to system preference
+              var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+              if (prefersDark) {
+                document.documentElement.classList.add('dark');
+              }
+            }
+          })();
+        `
       }}
     />
   );
@@ -21,7 +42,7 @@ function ThemeScript() {
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head><ThemeScript /></head>
       <body>
         <MuiRegistry>

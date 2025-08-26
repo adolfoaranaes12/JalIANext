@@ -8,7 +8,7 @@ const LABELS: Record<Channel, string> = {
   sms: "SMS", instagram: "Instagram", facebook: "Facebook", messenger: "Messenger"
 };
 
-function cssVarChain(vars: string[], fallback: string) {
+function cssVarChain(vars: string[], fallback: string): string {
   if (!vars.length) return fallback;
   const [head, ...tail] = vars;
   return `var(${head}${tail.length ? ", " + cssVarChain(tail, fallback) : ", " + fallback})`;
