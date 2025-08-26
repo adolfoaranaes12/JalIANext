@@ -51,6 +51,7 @@ export default function KitLeadForm() {
     phone: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }))
@@ -71,7 +72,9 @@ export default function KitLeadForm() {
       if (result.success) {
         // Reset form on success
         setFormData({ name: '', email: '', company: '', role: '', phone: '' })
-        // TODO: Show success message
+        setIsSuccess(true)
+        // Reset success state after 3 seconds
+        setTimeout(() => setIsSuccess(false), 3000)
       } else {
         // TODO: Show error message
         console.error('Submission failed:', result.error)
@@ -133,9 +136,9 @@ export default function KitLeadForm() {
         <div className="kit-col-span-full kit-mt-2">
           <Button 
             type="submit" 
-            className="kit-w-full kit-sm-w-auto"
+            className={`kit-w-full kit-sm-w-auto ${isSuccess ? 'kit-success-pulse' : ''}`}
           >
-            {isSubmitting ? 'Submitting...' : 'Get the Kit'}
+            {isSubmitting ? 'Submitting...' : isSuccess ? 'Success! ✓' : 'Get the Kit'}
           </Button>
         </div>
       </form>

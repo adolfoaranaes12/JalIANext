@@ -34,12 +34,6 @@ export default function KitPageWrapper({ children }: KitPageWrapperProps) {
 
   return (
     <>
-      {/* Debug indicator - you should see this if the page is updated */}
-      {isClient && (
-        <div className="fixed top-4 left-4 z-50 bg-green-500 text-white px-3 py-1 rounded text-sm font-bold">
-          ✅ OpenAI Script Active
-        </div>
-      )}
       {children}
     </>
   )

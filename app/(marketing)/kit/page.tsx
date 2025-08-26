@@ -35,8 +35,8 @@ const Button = (
   return <Cmp className={cn('kit-button', className)} href={href} onClick={onClick} type={type}>{children}</Cmp>
 }
 
-const Badge = ({ children }: { children: React.ReactNode }) => (
-  <span className="kit-badge">
+const Badge = ({ children, className }: { children: React.ReactNode; className?: string }) => (
+  <span className={cn('kit-badge', className)}>
     {children}
   </span>
 )
@@ -46,7 +46,7 @@ export default function KitPage() {
     <KitPageWrapper>
       <main className="kit-page kit-bg-gradient">
         {/* Sticky CTA */}
-        <div className="kit-sticky">
+        <div className="kit-sticky kit-animate-fade-in-up">
           <Section className="kit-flex kit-items-center kit-justify-between kit-py-3">
             <div className="kit-text-sm kit-font-semibold">AI FrontDesk</div>
             <div className="kit-flex kit-items-center kit-gap-3">
@@ -59,11 +59,11 @@ export default function KitPage() {
         {/* Hero */}
         <Section className="kit-py-14 kit-md-py-20">
           <div className="kit-mx-auto kit-max-w-3xl kit-text-center">
-            <Badge>Lead Magnet</Badge>
-            <h1 className="kit-mt-4 kit-text-4xl kit-md-text-6xl kit-font-extrabold kit-text-white">
+            <Badge className="kit-animate-bounce-in">Lead Magnet</Badge>
+            <h1 className="kit-mt-4 kit-text-4xl kit-md-text-6xl kit-font-extrabold kit-text-white kit-animate-fade-in-up kit-animate-delay-200">
               Calculator + 7 Fast-Reply Scripts
             </h1>
-            <p className="kit-mt-4 kit-text-white-70">
+            <p className="kit-mt-4 kit-text-white-70 kit-animate-fade-in-up kit-animate-delay-400">
               Get the kit, plug your numbers in minutes, then book a 15-min ROI audit to see if you qualify for the 30-day pilot.
             </p>
           </div>
@@ -75,10 +75,10 @@ export default function KitPage() {
               '7 scripts to reply under 60 seconds on phone, WhatsApp, and web',
               'Baseline Kit to measure lift in 7 days',
               'Limited: 5 pilot slots this month'
-            ].map((txt) => (
-              <Glass key={txt} className="kit-px-4 kit-py-3 kit-text-sm kit-text-white-80">
+            ].map((txt, index) => (
+              <Glass key={txt} className={`kit-px-4 kit-py-3 kit-text-sm kit-text-white-80 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-${(index + 1) * 100}`}>
                 <div className="kit-flex kit-items-center kit-gap-2">
-                  <span className="kit-h-2 kit-w-2 kit-rounded-full kit-bg-brand"></span>
+                  <span className="kit-h-2 kit-w-2 kit-rounded-full kit-bg-brand kit-animate-pulse"></span>
                   {txt}
                 </div>
               </Glass>
@@ -87,27 +87,27 @@ export default function KitPage() {
         </Section>
 
         {/* Calculator - Client Component */}
-        <Section className="kit-py-6 kit-md-py-10">
+        <Section className="kit-py-6 kit-md-py-10 kit-animate-fade-in-up kit-animate-delay-600">
           <KitCalculator />
         </Section>
 
         {/* Lead form + proof */}
-        <Section id="get-kit" className="kit-py-10 kit-md-py-16">
+        <Section id="get-kit" className="kit-py-10 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-800">
           <div className="kit-grid kit-grid-cols-1 kit-gap-6 kit-md-grid-cols-5">
             {/* Form - Client Component */}
             <KitLeadForm />
 
             {/* Proof cards - Server rendered */}
             <div className="kit-md-col-span-2 kit-grid kit-gap-4">
-              <Glass className="kit-p-6">
+              <Glass className="kit-p-6 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-900">
                 <div className="kit-text-sm kit-text-white-80">Guarantee</div>
                 <div className="kit-mt-1 kit-text-lg kit-font-bold kit-text-white">20% more booked and shown inquiries in 30 days or you do not pay</div>
               </Glass>
-              <Glass className="kit-p-6">
+              <Glass className="kit-p-6 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-1000">
                 <div className="kit-text-sm kit-text-white-80">Pilot Availability</div>
                 <div className="kit-mt-1 kit-text-lg kit-font-bold kit-text-white">5 pilot spots this month</div>
               </Glass>
-              <Glass className="kit-p-6">
+              <Glass className="kit-p-6 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-1100">
                 <div className="kit-text-sm kit-text-white-80">What happens next</div>
                 <ul className="kit-mt-2 kit-list-disc kit-pl-5 kit-text-sm kit-text-white-70">
                   <li>Instant access to the calculator sheet and 7 scripts</li>
@@ -120,8 +120,8 @@ export default function KitPage() {
         </Section>
 
         {/* Baseline steps */}
-        <Section className="kit-py-14">
-          <h3 className="kit-text-center kit-text-2xl kit-font-bold kit-text-white">Measure Your Lift in 7 Days</h3>
+        <Section className="kit-py-14 kit-animate-fade-in-up kit-animate-delay-1200">
+          <h3 className="kit-text-center kit-text-2xl kit-font-bold kit-text-white kit-animate-fade-in-up">Measure Your Lift in 7 Days</h3>
           <div className="kit-mt-6 kit-grid kit-gap-4 kit-md-grid-cols-2">
             {[
               'Create unique tracking per channel: phone, WhatsApp, web chat',
@@ -132,8 +132,8 @@ export default function KitPage() {
               'Document before and after with timestamps and screenshots',
               'Prepare a stat card: response time, saved calls → bookings, revenue delta'
             ].map((step, i) => (
-              <Glass key={i} className="kit-flex kit-items-center kit-gap-4 kit-p-5">
-                <div className="kit-grid kit-h-10 kit-w-10 kit-place-items-center kit-rounded-xl kit-bg-brand kit-font-bold kit-text-white">{i + 1}</div>
+              <Glass key={i} className={`kit-flex kit-items-center kit-gap-4 kit-p-5 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-${1300 + (i * 100)}`}>
+                <div className="kit-grid kit-h-10 kit-w-10 kit-place-items-center kit-rounded-xl kit-bg-brand kit-font-bold kit-text-white kit-animate-bounce-in">{i + 1}</div>
                 <div className="kit-text-white-80">{step}</div>
               </Glass>
             ))}

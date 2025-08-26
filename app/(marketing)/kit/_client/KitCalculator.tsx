@@ -43,13 +43,41 @@ const Toggle = ({ label, helper, value, onChange, impact }: { label: string; hel
   </Glass>
 )
 
+const Input = ({ label, value, onChange, placeholder, type = 'number', min = 0, max = 10000 }: { 
+  label: string; 
+  value: string; 
+  onChange: (v: string) => void; 
+  placeholder?: string;
+  type?: string;
+  min?: number;
+  max?: number;
+}) => (
+  <Glass className="kit-p-4">
+    <div className="kit-flex kit-items-center kit-justify-between kit-gap-4">
+      <div>
+        <div className="kit-text-sm kit-font-medium kit-text-white-90">{label}</div>
+        <p className="kit-text-xs kit-text-white-60">Your actual monthly inquiries</p>
+      </div>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        min={min}
+        max={max}
+        className="kit-input kit-w-24 kit-text-right kit-font-bold kit-text-white kit-bg-white-10 kit-border kit-border-white-20 kit-rounded-lg kit-px-3 kit-py-2 kit-text-sm focus:kit-outline-none focus:kit-ring-2 focus:kit-ring-brand"
+      />
+    </div>
+  </Glass>
+)
+
 const Stat = ({ k, v, icon, hint }: { k: string; v: string; icon?: React.ReactNode; hint?: string }) => (
-  <Glass className="kit-p-5">
+  <Glass className="kit-p-5 kit-hover-lift kit-animate-scale-in">
     <div className="kit-flex kit-items-center kit-gap-3">
       {icon}
       <div>
         <div className="kit-text-xs kit-text-white-60 kit-uppercase">{k}</div>
-        <div className="kit-text-2xl kit-font-extrabold kit-text-white">{v}</div>
+        <div className="kit-text-2xl kit-font-extrabold kit-text-white kit-count-up">{v}</div>
         {hint && <div className="kit-text-xs kit-text-white-60">{hint}</div>}
       </div>
     </div>
@@ -57,13 +85,15 @@ const Stat = ({ k, v, icon, hint }: { k: string; v: string; icon?: React.ReactNo
 )
 
 export default function KitCalculator() {
+  const [useManualInput, setUseManualInput] = useState(false)
+  const [manualInquiries, setManualInquiries] = useState('200')
   const [afterHours, setAfterHours] = useState(true)
   const [sub5, setSub5] = useState(true)
   const [selfSched, setSelfSched] = useState(true)
   const [pullForward, setPullForward] = useState(true)
   const [otaHeavy, setOtaHeavy] = useState(true)
 
-  const baseInquiries = 200
+  const baseInquiries = useManualInput ? parseInt(manualInquiries) || 200 : 200
 
   const lift = useMemo(() => {
     const w = (x: boolean, n: number) => (x ? n : 0)
@@ -71,16 +101,49 @@ export default function KitCalculator() {
     const low = Math.round(baseInquiries * (total * 0.5))
     const high = Math.round(baseInquiries * total)
     return { pct: Math.round(total * 100), low, high }
-  }, [afterHours, sub5, selfSched, pullForward, otaHeavy])
+  }, [afterHours, sub5, selfSched, pullForward, otaHeavy, baseInquiries])
 
   return (
     <div className="kit-grid kit-grid-cols-1 kit-gap-6 kit-lg-grid-cols-2">
-      <Glass className="kit-p-6 kit-md-p-8">
+      <Glass className="kit-p-6 kit-md-p-8 kit-animate-slide-in-left kit-hover-lift">
         <div className="kit-mb-6">
-          <h2 className="kit-text-2xl kit-font-bold kit-text-white">Interactive Calculator</h2>
-          <p className="kit-text-sm kit-text-white-70">Answer a few questions to see your potential revenue lift (works even with no data).</p>
-          <p className="kit-mt-2 kit-text-xs kit-text-white-50">{[afterHours, sub5, selfSched, pullForward, otaHeavy].filter(Boolean).length} of 5 optimizations selected</p>
+          <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-animate-fade-in-up">Interactive Calculator</h2>
+          <p className="kit-text-sm kit-text-white-70 kit-animate-fade-in-up kit-animate-delay-100">
+            {useManualInput 
+              ? 'Use your actual data for more accurate estimates.' 
+              : 'Answer a few questions to see your potential revenue lift (works even with no data).'
+            }
+          </p>
+          <p className="kit-mt-2 kit-text-xs kit-text-white-50 kit-animate-fade-in-up kit-animate-delay-200">
+            {[afterHours, sub5, selfSched, pullForward, otaHeavy].filter(Boolean).length} of 5 optimizations selected
+          </p>
         </div>
+
+        {/* Manual Input Toggle */}
+        <div className="kit-mb-6">
+          <Toggle 
+            label="I have my monthly inquiry data" 
+            helper="Toggle to input your actual monthly inquiries instead of using the default estimate" 
+            value={useManualInput} 
+            onChange={setUseManualInput}
+            impact="More accurate calculations"
+          />
+        </div>
+
+        {/* Manual Input Field */}
+        {useManualInput && (
+          <div className="kit-mb-6">
+            <Input
+              label="Monthly Inquiries"
+              value={manualInquiries}
+              onChange={setManualInquiries}
+              placeholder="200"
+              min={1}
+              max={10000}
+            />
+          </div>
+        )}
+
         <div className="kit-grid kit-gap-4">
           <Toggle label="After-hours coverage" helper="Handle inquiries outside business hours" value={afterHours} onChange={setAfterHours} impact="~8% impact" />
           <Toggle label="Under 5-minute response" helper="Faster replies reduce dropoff" value={sub5} onChange={setSub5} impact="~12% impact" />
@@ -94,9 +157,21 @@ export default function KitCalculator() {
         <div aria-live="polite">
           <Stat k="Potential lift" v={`${lift.pct}%`} hint="Booking increase" />
           <Stat k="Extra booked inquiries/month" v={`${lift.low}–${lift.high}`} hint="Conservative range until baseline" />
+          {useManualInput && (
+            <Stat 
+              k="Based on your data" 
+              v={`${baseInquiries} inquiries`} 
+              hint={`Instead of default ${200}`} 
+            />
+          )}
         </div>
-        <Glass className="kit-p-5">
-          <p className="kit-text-sm kit-text-white-70">We will replace estimates with your 7-day baseline. Book the audit to see live math and qualify for the pilot.</p>
+        <Glass className="kit-p-5 kit-animate-slide-in-right kit-hover-lift">
+          <p className="kit-text-sm kit-text-white-70">
+            {useManualInput 
+              ? 'Great! Using your actual data gives us a more accurate picture. Book the audit to see live math and qualify for the pilot.'
+              : 'We will replace estimates with your 7-day baseline. Book the audit to see live math and qualify for the pilot.'
+            }
+          </p>
           <div className="kit-mt-4"><a href="#get-kit"><Button>Book 15-min ROI Audit</Button></a></div>
         </Glass>
       </div>
