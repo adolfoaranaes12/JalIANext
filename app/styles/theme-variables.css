@@ -1,0 +1,676 @@
+/* Theme Variables and Color System */
+
+/* Base theme colors */
+:root {
+  /* Primary colors */
+  --primary-color: #2563eb;
+  --primary-light: #60a5fa;
+  --primary-dark: #1d4ed8;
+
+  /* Secondary colors */
+  --secondary-color: #7c3aed;
+  --secondary-light: #a78bfa;
+  --secondary-dark: #5b21b6;
+
+  /* Status colors */
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+
+  /* Light theme defaults */
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1),
+    0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Light theme */
+.light-theme {
+  --primary-color: #2563eb;
+  --primary-light: #60a5fa;
+  --primary-dark: #1d4ed8;
+  --secondary-color: #7c3aed;
+  --secondary-light: #a78bfa;
+  --secondary-dark: #5b21b6;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
+  color-scheme: light;
+}
+
+/* Dark theme */
+.dark-theme {
+  --primary-color: #60a5fa;
+  --primary-light: #93c5fd;
+  --primary-dark: #3b82f6;
+  --secondary-color: #a78bfa;
+  --secondary-light: #c4b5fd;
+  --secondary-dark: #8b5cf6;
+  --success-color: #34d399;
+  --warning-color: #fbbf24;
+  --error-color: #f87171;
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3),
+    0 4px 6px -4px rgb(0 0 0 / 0.3);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3),
+    0 8px 10px -6px rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+
+/* Auto-detect system preference fallback */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-color: #60a5fa;
+    --primary-light: #93c5fd;
+    --primary-dark: #3b82f6;
+    --secondary-color: #a78bfa;
+    --secondary-light: #c4b5fd;
+    --secondary-dark: #8b5cf6;
+    --success-color: #34d399;
+    --warning-color: #fbbf24;
+    --error-color: #f87171;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.2);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3),
+      0 2px 4px -2px rgb(0 0 0 / 0.3);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3),
+      0 4px 6px -4px rgb(0 0 0 / 0.3);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3),
+      0 8px 10px -6px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* ===== NEW COLOR THEORY-DRIVEN PALETTE ===== */
+
+/* Semantic Channel Colors - Psychologically Aligned */
+:root {
+  /* Channel-specific colors with psychological meaning */
+  --color-calls: #6f42c1; /* Purple for Calls - calm attention */
+  --color-chats: #28a745; /* Green for Chats - positive/go */
+  --color-bookings: #ffc107; /* Yellow for Bookings - attention without alarm */
+  --color-escalations: #c0392b; /* Red for Escalations - urgency (desaturated) */
+
+  /* Individual channel colors for distinct identification */
+  --filter-web: #28a745; /* Web Chat - positive "go" energy */
+  --filter-whatsapp: #25d366; /* WhatsApp - brand green */
+  --filter-email: #ffc107; /* Email - attention/warmth */
+  --filter-booking-com: #003580; /* Booking.com - brand blue */
+  --filter-expedia: #00a1de; /* Expedia - brand blue */
+  --filter-airbnb: #ff5a5f; /* Airbnb - brand red */
+  --filter-instagram: #e4405f; /* Instagram - brand pink */
+  --filter-messenger: #0084ff; /* Facebook Messenger - brand blue */
+  --filter-voice: #6f42c1; /* Voice Call - calm attention/brand anchor */
+
+  /* Legacy filter colors for backward compatibility */
+  --filter-calls: #6f42c1; /* Purple for Calls - calm attention / brand anchor */
+  --filter-chats: #28a745; /* Green for Chats - positive "go" / live conversation */
+  --filter-bookings: #ffc107; /* Yellow for Bookings - warmth / forward action */
+  --filter-escalations: #dc3545; /* Red for Escalations - urgency / high-priority */
+  --filter-all: #17a2b8; /* Teal for All Channels - neutral/overview state */
+
+  /* Enhanced background/text colors for better contrast */
+  --bg-card: #2a2d35; /* Rich slate with warm undertones */
+  --bg-panel: #1e2026; /* Deep navy-charcoal for better depth */
+  --text-primary: #ffffff;
+  --text-secondary: #a8a9b8; /* Warmer, softer gray for better harmony */
+
+  /* Interactive state colors */
+  --color-calls-hover: #8b5cf6;
+  --color-chats-hover: #34d399;
+  --color-bookings-hover: #fbbf24;
+  --color-escalations-hover: #dc2626;
+
+  /* Neutral colors for non-data content */
+  --color-neutral-100: #f8fafc;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+}
+
+/* Light theme semantic colors */
+.light-theme {
+  --color-calls: #6f42c1;
+  --color-chats: #28a745;
+  --color-bookings: #ffc107;
+  --color-escalations: #c0392b;
+  --bg-card: #ffffff;
+  --bg-panel: #f8fafc;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --color-calls-hover: #8b5cf6;
+  --color-chats-hover: #34d399;
+  --color-bookings-hover: #fbbf24;
+  --color-escalations-hover: #dc2626;
+
+  /* Individual channel colors for light theme */
+  --filter-web: #28a745;
+  --filter-whatsapp: #25d366;
+  --filter-email: #ffc107;
+  --filter-booking-com: #003580;
+  --filter-expedia: #00a1de;
+  --filter-airbnb: #ff5a5f;
+  --filter-instagram: #e4405f;
+  --filter-messenger: #0084ff;
+  --filter-voice: #6f42c1;
+
+  /* Legacy filter colors for light theme */
+  --filter-calls: #6f42c1;
+  --filter-chats: #28a745;
+  --filter-bookings: #ffc107;
+  --filter-escalations: #dc3545;
+  --filter-all: #17a2b8;
+
+  /* Core semantic hues for Home page */
+  --color-primary: #6f42c1; /* Brand purple */
+  --color-success: #28a745; /* Positive/Go */
+  --color-warning: #ffc107; /* Caution */
+  --color-danger: #dc3545; /* Alerts */
+  --color-info: #17a2b8; /* Info */
+
+  /* Light tints (10%) */
+  --tint-success: rgba(40, 167, 69, 0.1);
+  --tint-warning: rgba(255, 193, 7, 0.1);
+  --tint-danger: rgba(220, 53, 69, 0.1);
+  --tint-primary: rgba(111, 66, 193, 0.1);
+}
+
+/* Dark theme semantic colors */
+.dark-theme {
+  --color-calls: #8b5cf6;
+  --color-chats: #34d399;
+  --color-bookings: #fbbf24;
+  --color-escalations: #f87171;
+  --bg-card: #2a2d35; /* Rich slate with warm undertones */
+  --bg-panel: #1e2026; /* Deep navy-charcoal for better depth */
+  --text-primary: #ffffff;
+  --text-secondary: #a8a9b8; /* Warmer, softer gray for better harmony */
+  --color-calls-hover: #a78bfa;
+  --color-chats-hover: #6ee7b7;
+  --color-bookings-hover: #fcd34d;
+  --color-escalations-hover: #fca5a5;
+
+  /* Individual channel colors for dark theme (slightly lighter for better visibility) */
+  --filter-web: #34d399;
+  --filter-whatsapp: #4ade80;
+  --filter-email: #fbbf24;
+  --filter-booking-com: #60a5fa;
+  --filter-expedia: #67e8f9;
+  --filter-airbnb: #f87171;
+  --filter-instagram: #f472b6;
+  --filter-messenger: #60a5fa;
+  --filter-voice: #8b5cf6;
+
+  /* Legacy filter colors for dark theme */
+  --filter-calls: #8b5cf6;
+  --filter-chats: #34d399;
+  --filter-bookings: #fbbf24;
+  --filter-escalations: #f87171;
+  --filter-all: #22d3ee;
+
+  /* Core semantic hues for Home page */
+  --color-primary: #8b5cf6; /* Brand purple - lighter for dark mode */
+  --color-success: #34d399; /* Positive/Go */
+  --color-warning: #fbbf24; /* Caution */
+  --color-danger: #f87171; /* Alerts */
+  --color-info: #49bdd4; /* Info */
+
+  /* Light tints (10%) - adjusted for dark mode */
+  --tint-success: rgba(52, 211, 153, 0.1);
+  --tint-warning: rgba(251, 191, 36, 0.1);
+  --tint-danger: rgba(248, 113, 113, 0.1);
+  --tint-primary: rgba(139, 92, 246, 0.1);
+}
+
+/* Auto-detect system preference fallback */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-calls: #8b5cf6;
+    --color-chats: #34d399;
+    --color-bookings: #fbbf24;
+    --color-escalations: #f87171;
+    --bg-card: #2a2d35; /* Rich slate with warm undertones */
+    --bg-panel: #1e2026; /* Deep navy-charcoal for better depth */
+    --text-primary: #ffffff;
+    --text-secondary: #a8a9b8; /* Warmer, softer gray for better harmony */
+    --color-calls-hover: #a78bfa;
+    --color-chats-hover: #6ee7b7;
+    --color-bookings-hover: #fcd34d;
+    --color-escalations-hover: #fca5a5;
+  }
+}
+
+/* ===== ANALYTICS SEMANTIC COLOR PALETTE ===== */
+
+/* Analytics KPI Categories */
+:root {
+  --color-volume: #2f80ed; /* Blue: Volume Metrics */
+  --color-efficiency: #27ae60; /* Green: Efficiency Metrics */
+  --color-outcome: #8e44ad; /* Purple: Outcome Metrics */
+  --color-ai: #17a2b8; /* Teal: AI-Powered Insights */
+  --color-warning: #e67e22; /* Orange: Warnings/Drop-offs */
+  --color-danger: #e74c3c; /* Red: Critical Alerts */
+
+  /* Analytics Neutrals & Backgrounds */
+  --grid-lines: #555555;
+
+  /* Chart Series Colors */
+  --chart-volume-primary: #2f80ed;
+  --chart-volume-secondary: #56a0f8;
+  --chart-volume-tertiary: #84bffc;
+
+  --chart-efficiency-primary: #27ae60;
+  --chart-efficiency-secondary: #4bbf7c;
+  --chart-efficiency-tertiary: #6fdc98;
+
+  --chart-outcome-primary: #8e44ad;
+  --chart-outcome-secondary: #a569bd;
+  --chart-outcome-tertiary: #c39bd3;
+
+  --chart-ai-primary: #17a2b8;
+  --chart-ai-secondary: #49bdd4;
+  --chart-ai-tertiary: #7fd1e8;
+}
+
+/* Light theme analytics colors */
+.light-theme {
+  --color-volume: #2f80ed;
+  --color-efficiency: #27ae60;
+  --color-outcome: #8e44ad;
+  --color-ai: #17a2b8;
+  --color-warning: #e67e22;
+  --color-danger: #e74c3c;
+  --grid-lines: #e0e0e0;
+
+  --chart-volume-primary: #2f80ed;
+  --chart-volume-secondary: #56a0f8;
+  --chart-volume-tertiary: #84bffc;
+
+  --chart-efficiency-primary: #27ae60;
+  --chart-efficiency-secondary: #4bbf7c;
+  --chart-efficiency-tertiary: #6fdc98;
+
+  --chart-outcome-primary: #8e44ad;
+  --chart-outcome-secondary: #a569bd;
+  --chart-outcome-tertiary: #c39bd3;
+
+  --chart-ai-primary: #17a2b8;
+  --chart-ai-secondary: #49bdd4;
+  --chart-ai-tertiary: #7fd1e8;
+}
+
+/* Dark theme analytics colors */
+.dark-theme {
+  --color-volume: #4a9eff;
+  --color-efficiency: #4ade80;
+  --color-outcome: #a855f7;
+  --color-ai: #22d3ee;
+  --color-warning: #fb923c;
+  --color-danger: #f87171;
+  --grid-lines: #555555;
+  --bg-card: #2a2d35; /* Rich slate with warm undertones */
+  --bg-panel: #1e2026; /* Deep navy-charcoal for better depth */
+  --text-secondary: #a8a9b8; /* Warmer, softer gray for better harmony */
+
+  --chart-volume-primary: #4a9eff;
+  --chart-volume-secondary: #60a5fa;
+  --chart-volume-tertiary: #93c5fd;
+
+  --chart-efficiency-primary: #4ade80;
+  --chart-efficiency-secondary: #6ee7b7;
+  --chart-efficiency-tertiary: #a7f3d0;
+
+  --chart-outcome-primary: #a855f7;
+  --chart-outcome-secondary: #c084fc;
+  --chart-outcome-tertiary: #d8b4fe;
+
+  --chart-ai-primary: #22d3ee;
+  --chart-ai-secondary: #67e8f9;
+  --chart-ai-tertiary: #a5f3fc;
+}
+
+/* ===== CHANNEL CHIP STYLES ===== */
+
+/* Channel chip base styles */
+.channel-chip {
+  padding: 0.25em 0.5em;
+  border-radius: 0.25rem;
+  color: #fff;
+  font-size: 0.875rem;
+  display: inline-block;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Channel-specific backgrounds */
+.channel-chip.web {
+  background-color: var(--filter-web);
+}
+
+.channel-chip.whatsapp {
+  background-color: var(--filter-whatsapp);
+}
+
+.channel-chip.email {
+  background-color: var(--filter-email);
+}
+
+.channel-chip.booking-com {
+  background-color: var(--filter-booking-com);
+}
+
+.channel-chip.expedia {
+  background-color: var(--filter-expedia);
+}
+
+.channel-chip.airbnb {
+  background-color: var(--filter-airbnb);
+}
+
+.channel-chip.instagram {
+  background-color: var(--filter-instagram);
+}
+
+.channel-chip.messenger {
+  background-color: var(--filter-messenger);
+}
+
+.channel-chip.voice {
+  background-color: var(--filter-voice);
+}
+
+/* Fallback for any other/no channel */
+.channel-chip.default {
+  background-color: var(--filter-all);
+}
+
+/* Channel chip hover states - lighten by ~10% */
+.channel-chip.web:hover {
+  background-color: color-mix(in srgb, var(--filter-web) 85%, white);
+}
+
+.channel-chip.whatsapp:hover {
+  background-color: color-mix(in srgb, var(--filter-whatsapp) 85%, white);
+}
+
+.channel-chip.email:hover {
+  background-color: color-mix(in srgb, var(--filter-email) 85%, white);
+}
+
+.channel-chip.booking-com:hover {
+  background-color: color-mix(in srgb, var(--filter-booking-com) 85%, white);
+}
+
+.channel-chip.expedia:hover {
+  background-color: color-mix(in srgb, var(--filter-expedia) 85%, white);
+}
+
+.channel-chip.airbnb:hover {
+  background-color: color-mix(in srgb, var(--filter-airbnb) 85%, white);
+}
+
+.channel-chip.instagram:hover {
+  background-color: color-mix(in srgb, var(--filter-instagram) 85%, white);
+}
+
+.channel-chip.messenger:hover {
+  background-color: color-mix(in srgb, var(--filter-messenger) 85%, white);
+}
+
+.channel-chip.voice:hover {
+  background-color: color-mix(in srgb, var(--filter-voice) 85%, white);
+}
+
+.channel-chip.default:hover {
+  background-color: color-mix(in srgb, var(--filter-all) 85%, white);
+}
+
+/* ===== FILTER BUTTON STYLES ===== */
+
+/* Filter button base styles */
+.filter-button {
+  transition: all 0.2s ease-in-out;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  color: white;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Individual channel filter button colors */
+.filter-button.web {
+  background: var(--filter-web);
+}
+
+.filter-button.whatsapp {
+  background: var(--filter-whatsapp);
+}
+
+.filter-button.email {
+  background: var(--filter-email);
+}
+
+.filter-button.booking-com {
+  background: var(--filter-booking-com);
+}
+
+.filter-button.expedia {
+  background: var(--filter-expedia);
+}
+
+.filter-button.airbnb {
+  background: var(--filter-airbnb);
+}
+
+.filter-button.instagram {
+  background: var(--filter-instagram);
+}
+
+.filter-button.messenger {
+  background: var(--filter-messenger);
+}
+
+.filter-button.voice {
+  background: var(--filter-voice);
+}
+
+/* Legacy filter button colors for backward compatibility */
+.filter-button.calls {
+  background: var(--filter-calls);
+}
+
+.filter-button.chats {
+  background: var(--filter-chats);
+}
+
+.filter-button.bookings {
+  background: var(--filter-bookings);
+}
+
+.filter-button.escalations {
+  background: var(--filter-escalations);
+}
+
+.filter-button.all {
+  background: var(--filter-all);
+}
+
+/* Individual channel hover states - increase brightness by 10-15% */
+.filter-button.web:hover {
+  background: color-mix(in srgb, var(--filter-web) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.whatsapp:hover {
+  background: color-mix(in srgb, var(--filter-whatsapp) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.email:hover {
+  background: color-mix(in srgb, var(--filter-email) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.booking-com:hover {
+  background: color-mix(in srgb, var(--filter-booking-com) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.expedia:hover {
+  background: color-mix(in srgb, var(--filter-expedia) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.airbnb:hover {
+  background: color-mix(in srgb, var(--filter-airbnb) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.instagram:hover {
+  background: color-mix(in srgb, var(--filter-instagram) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.messenger:hover {
+  background: color-mix(in srgb, var(--filter-messenger) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.voice:hover {
+  background: color-mix(in srgb, var(--filter-voice) 85%, white);
+  transform: translateY(-1px);
+}
+
+/* Legacy hover states for backward compatibility */
+.filter-button.calls:hover {
+  background: color-mix(in srgb, var(--filter-calls) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.chats:hover {
+  background: color-mix(in srgb, var(--filter-chats) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.bookings:hover {
+  background: color-mix(in srgb, var(--filter-bookings) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.escalations:hover {
+  background: color-mix(in srgb, var(--filter-escalations) 85%, white);
+  transform: translateY(-1px);
+}
+
+.filter-button.all:hover {
+  background: color-mix(in srgb, var(--filter-all) 85%, white);
+  transform: translateY(-1px);
+}
+
+/* Individual channel focus states - 2px outline of same hue at 50% opacity */
+.filter-button.web:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-web) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.whatsapp:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-whatsapp) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.email:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-email) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.booking-com:focus {
+  outline: 2px solid
+    color-mix(in srgb, var(--filter-booking-com) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.expedia:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-expedia) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.airbnb:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-airbnb) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.instagram:focus {
+  outline: 2px solid
+    color-mix(in srgb, var(--filter-instagram) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.messenger:focus {
+  outline: 2px solid
+    color-mix(in srgb, var(--filter-messenger) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.voice:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-voice) 50%, transparent);
+  outline-offset: 2px;
+}
+
+/* Legacy focus states for backward compatibility */
+.filter-button.calls:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-calls) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.chats:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-chats) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.bookings:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-bookings) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.escalations:focus {
+  outline: 2px solid
+    color-mix(in srgb, var(--filter-escalations) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.filter-button.all:focus {
+  outline: 2px solid color-mix(in srgb, var(--filter-all) 50%, transparent);
+  outline-offset: 2px;
+}

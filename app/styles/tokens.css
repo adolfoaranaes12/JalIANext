@@ -1,0 +1,35 @@
+:root {
+  --color-brand-primary: #5a67d8; /* blue-violet */
+  --color-brand-secondary: #a78bfa; /* lavender */
+  --color-accent-success: #38b2ac; /* teal */
+  --color-accent-warning: #f6ad55; /* amber */
+  --color-accent-coral: #f58a7a; /* friendly resort */
+  --color-accent-eco: #2f855a; /* emerald */
+  --color-neutral-dark: #1a202c; /* background */
+  --color-neutral-card: #0f172a; /* slate-950-ish */
+  --color-neutral-light: #edf2f7; /* separators */
+  --color-navy-business: #2c3a63; /* business navy */
+
+  /* gradients */
+  --luxury-start: #f6e05e;
+  --luxury-end: #d69e2e;
+
+  /* legacy aliases for compatibility */
+  --color-accent-luxury-start: var(--luxury-start);
+  --color-accent-luxury-end: var(--luxury-end);
+}
+
+.dark {
+  --color-brand-primary: #5a67d8;
+  --color-brand-secondary: #a78bfa;
+  --color-accent-success: #38b2ac;
+  --color-accent-warning: #f6ad55;
+  --color-accent-coral: #f58a7a;
+  --color-accent-eco: #2f855a;
+  --color-neutral-dark: #0f172a;
+  --color-neutral-card: #0f172a;
+  --color-neutral-light: #e2e8f0;
+  --color-navy-business: #2c3a63;
+  --luxury-start: #f6e05e;
+  --luxury-end: #d69e2e;
+}
