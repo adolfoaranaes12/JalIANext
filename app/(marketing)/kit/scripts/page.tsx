@@ -262,7 +262,7 @@ export default function KitPage() {
             </Glass>
             <Glass className="p-6">
               <div className="text-sm text-white/80">Pilot Availability</div>
-              <div className="mt-1 text-lg font-bold">5 pilot spots this month</div>
+              <div className="mt-1 text-lg font-bold kit-glow-warning">5 pilot spots this month</div>
             </Glass>
             <Glass className="p-6">
               <div className="text-sm text-white/80">What happens next</div>

@@ -46,7 +46,7 @@ export default function ScarcityBar() {
         <div className="flex items-center space-x-4">
           <div className="flex items-center">
             <span className="text-2xl mr-2">🔥</span>
-            <span className="font-semibold">
+            <span className="font-semibold kit-glow-warning">
               Only {spotsLeft} pilot spots left this month
             </span>
           </div>

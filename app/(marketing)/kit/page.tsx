@@ -9,6 +9,8 @@ import KitCalculator from './_client/KitCalculator'
 import KitLeadForm from './_client/KitLeadForm'
 import KitPageWrapper from './_client/KitPageWrapper'
 import StatCard from '@/components/StatCard'
+import SpeedWins from './sections/SpeedWins'
+import HowItWorks from './sections/HowItWorks'
 
 // Scarcity logic & helpers
 const SCARCITY_CONFIG = {
@@ -227,22 +229,7 @@ export default function KitPage() {
         <GradientDivider />
 
         {/* Proof Block - Why Speed Wins */}
-        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-600">
-          <div className="kit-mx-auto kit-max-w-6xl">
-            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Why Speed Wins</h2>
-            <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-3 kit-gap-6">
-              {SPEED_STATS.map((stat, index) => (
-                <Glass key={index} className="kit-p-6 kit-text-center kit-hover-lift">
-                  <div className="kit-text-3xl kit-mb-3">{stat.icon}</div>
-                  <div className="kit-text-2xl kit-font-bold kit-text-brand kit-mb-2">{stat.value}</div>
-                  <p className="kit-text-white-70 kit-mb-2">{stat.description}</p>
-                  <p className="kit-text-xs kit-text-white-50 kit-mb-2">Source: {stat.footnote}</p>
-                  <p className="kit-text-xs kit-text-amber kit-font-medium">{stat.whyItWorks}</p>
-                </Glass>
-              ))}
-            </div>
-          </div>
-        </Section>
+        <SpeedWins />
 
         <GradientDivider />
 
@@ -271,21 +258,7 @@ export default function KitPage() {
         <GradientDivider />
 
         {/* How it works in 3 steps */}
-        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1000">
-          <div className="kit-mx-auto kit-max-w-4xl">
-            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">How it works in 3 steps</h2>
-            <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-3 kit-gap-8">
-              {HOW_IT_WORKS.map((step, index) => (
-                <Glass key={index} className="kit-p-6 kit-text-center kit-hover-lift">
-                  <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-4">{step.step}</div>
-                  <div className="kit-text-2xl kit-mb-3">{step.icon}</div>
-                  <h3 className="kit-text-xl kit-font-bold kit-text-white kit-mb-3">{step.title}</h3>
-                  <p className="kit-text-white-70">{step.description}</p>
-                </Glass>
-              ))}
-            </div>
-          </div>
-        </Section>
+        <HowItWorks />
 
         <GradientDivider />
 
@@ -365,7 +338,7 @@ export default function KitPage() {
             <div className="kit-flex kit-items-center kit-justify-between kit-max-w-4xl kit-mx-auto">
               <div className={cn(
                 "kit-text-sm kit-text-white-70 kit-flex kit-items-center kit-gap-2",
-                isUrgent && "kit-text-amber kit-font-semibold"
+                isUrgent ? "kit-text-amber kit-font-semibold kit-glow-warning" : "kit-glow-attention"
               )}>
                 <span className={cn("kit-text-lg", isUrgent && "kit-animate-pulse")}>⚡</span>
                 {slotsLeft} slots left this month · 30-day guarantee

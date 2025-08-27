@@ -307,8 +307,8 @@ export default function KitCalculator() {
         </div>
       </Glass>
 
-      <div className="kit-grid kit-content-start kit-gap-4">
-        <div aria-live="polite">
+      <div className="kit-grid kit-content-start kit-gap-4" aria-live="polite">
+        <div>
           <Stat 
             k="Your Conservative Booking Lift" 
             v={`${animatedLiftPct}%`} 

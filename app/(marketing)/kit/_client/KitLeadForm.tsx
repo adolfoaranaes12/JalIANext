@@ -176,7 +176,7 @@ export default function KitLeadForm() {
             </Button>
             <ScarcityBadge>5 slots left</ScarcityBadge>
           </div>
-          <p className="kit-text-xs kit-text-white-60 kit-text-center">5 pilot slots left this month • 30-day guarantee</p>
+          <p className="kit-text-xs kit-text-white-60 kit-text-center kit-glow-attention">5 pilot slots left this month • 30-day guarantee</p>
         </div>
       </form>
     </Glass>
