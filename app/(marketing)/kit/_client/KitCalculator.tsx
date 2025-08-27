@@ -337,9 +337,9 @@ export default function KitCalculator() {
               <div className="kit-text-xs kit-text-white-60">{fastPathLift.baseline.low}–{fastPathLift.baseline.high} extra</div>
             </div>
             <div className="kit-text-center kit-p-3 kit-bg-brand kit-bg-opacity-20 kit-rounded-lg kit-border kit-border-brand kit-border-opacity-30">
-              <div className="kit-text-xs kit-text-white-60 kit-mb-1">Fast Path</div>
-              <div className="kit-text-xl kit-font-bold kit-text-brand">{fastPathLift.fastPath.pct}%</div>
-              <div className="kit-text-xs kit-text-white-60">{fastPathLift.fastPath.low}–{fastPathLift.fastPath.high} extra</div>
+              <div className="kit-text-xs kit-text-white-90 kit-mb-1 kit-font-medium">Fast Path</div>
+              <div className="kit-text-xl kit-font-bold kit-text-white">{fastPathLift.fastPath.pct}%</div>
+              <div className="kit-text-xs kit-text-white-80">{fastPathLift.fastPath.low}–{fastPathLift.fastPath.high} extra</div>
             </div>
           </div>
           <div className="kit-mt-4 kit-p-3 kit-bg-amber kit-bg-opacity-10 kit-rounded-lg kit-border kit-border-amber kit-border-opacity-20">

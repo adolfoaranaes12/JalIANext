@@ -1357,3 +1357,55 @@ body:has(.kit-page) {
     transition: none !important;
   }
 }
+
+/* Sticky footer styling */
+.kit-fixed {
+  position: fixed !important;
+}
+
+.kit-bottom-0 {
+  bottom: 0 !important;
+}
+
+.kit-left-0 {
+  left: 0 !important;
+}
+
+.kit-right-0 {
+  right: 0 !important;
+}
+
+.kit-z-50 {
+  z-index: 50 !important;
+}
+
+.kit-bg-black {
+  background-color: #000000 !important;
+}
+
+.kit-bg-opacity-90 {
+  background-color: rgba(0, 0, 0, 0.9) !important;
+}
+
+.kit-backdrop-blur-sm {
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.kit-border-t {
+  border-top-width: 1px !important;
+}
+
+.kit-border-white-10 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Bottom spacing for sticky footer */
+.kit-h-20 {
+  height: 5rem !important;
+}
+
+/* Ensure main content doesn't get hidden behind sticky footer */
+.kit-page {
+  padding-bottom: 5rem !important;
+}

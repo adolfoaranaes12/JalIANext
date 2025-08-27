@@ -375,7 +375,10 @@ export default function KitPage() {
           </div>
         </div>
 
-        <footer className="kit-pb-20 kit-pt-6 kit-text-center kit-text-sm kit-text-white-50">
+        {/* Bottom spacing to prevent overlap with sticky footer */}
+        <div className="kit-h-20"></div>
+
+        <footer className="kit-pb-6 kit-pt-6 kit-text-center kit-text-sm kit-text-white-50">
           © {new Date().getFullYear()} AI FrontDesk · <a href="#" className="kit-link">Privacy</a> · <a href="#" className="kit-link">Terms</a> · <a href="#" className="kit-link">Contact</a>
         </footer>
       </main>
