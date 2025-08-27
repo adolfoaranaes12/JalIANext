@@ -213,12 +213,12 @@ export default function KitPage() {
               More direct bookings in 30 days. Replies in 60 seconds.
             </h1>
             <p className="kit-mt-4 kit-text-xl kit-text-white-70 kit-animate-fade-in-up kit-animate-delay-400">
-              We implement availability + speed upgrades across phone, WhatsApp, and web—then prove ROI in 7 days. Done for you.
+              We implement availability + speed upgrades across phone, social media, and web— so you don't loose another client. Done for you.
             </p>
             <div className="kit-mt-6">
               <a href="#get-kit">
                 <Button className="kit-text-lg kit-px-8 kit-py-4 kit-cta-glow">
-                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
+                Book 15 min ROI Audit
                 </Button>
               </a>
             </div>
@@ -292,7 +292,7 @@ export default function KitPage() {
               </div>
               <a href="#get-kit">
                 <Button className="kit-text-sm kit-px-6 kit-py-2 kit-cta-glow">
-                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
+                  Book 15 min ROI Audit
                 </Button>
               </a>
             </div>

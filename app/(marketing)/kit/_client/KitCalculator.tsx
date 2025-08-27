@@ -356,7 +356,7 @@ export default function KitCalculator() {
               : "This is a conservative estimate. Toggle above to enter your actual monthly inquiries for more accurate results, or book the audit for a free baseline setup."
             }
           </p>
-          <div className="kit-mt-4"><a href="#get-kit"><Button className="kit-cta-glow">Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit</Button></a></div>
+          <div className="kit-mt-4"><a href="#get-kit"><Button className="kit-cta-glow">Book 15 min ROI Audit</Button></a></div>
         </Glass>
       </div>
     </div>
