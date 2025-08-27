@@ -77,6 +77,7 @@ body:has(.kit-page) {
   border: none !important;
   cursor: pointer !important;
   background: rgba(255, 255, 255, 0.15) !important;
+  flex-shrink: 0 !important;
 }
 
 .kit-toggle[aria-pressed="true"] {
@@ -336,8 +337,12 @@ body:has(.kit-page) {
 
 @media (min-width: 640px) {
   .kit-grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
+  grid-template-columns: 1fr 1fr !important;
+}
+
+.kit-calculator-grid {
+  grid-template-columns: 1.2fr 0.8fr !important;
+}
   
   .kit-sm\:grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

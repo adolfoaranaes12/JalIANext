@@ -210,7 +210,7 @@ export default function KitCalculator() {
   }
 
   return (
-    <div className="kit-grid kit-grid-cols-1 kit-gap-6 kit-lg-grid-cols-2">
+    <div className="kit-grid kit-calculator-grid kit-gap-6">
       <Glass className="kit-p-6 kit-md-p-8 kit-animate-slide-in-left kit-hover-lift">
         <div className="kit-mb-6">
           <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-animate-fade-in-up">Your Revenue Calculator</h2>
