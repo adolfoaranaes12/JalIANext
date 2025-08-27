@@ -30,7 +30,7 @@ export default function SpeedWins() {
   return (
     <Section className="kit-py-10 kit-md-py-14">
       <h2 className="kit-text-center kit-text-2xl kit-md-text-3xl kit-font-bold kit-text-white kit-tracking-tight">Why Speed Wins</h2>
-      <div className="kit-mx-auto kit-mt-6 kit-grid kit-max-w-5xl kit-grid-cols-1 kit-gap-4 kit-md-grid-cols-3">
+      <div className="kit-mx-auto kit-mt-6 kit-grid kit-max-w-5xl kit-grid-cols-3 kit-gap-4">
         <SpeedFact icon={<span>⚡</span>} title="391% conversion lift contacting in 60s" caption="First contact in a minute dramatically boosts conversion." />
         <SpeedFact icon={<span>⏱️</span>} title="7× more likely within 1 hour" caption="Fast follow-up reduces drop-off and back-and-forth." />
         <SpeedFact icon={<span>🥇</span>} title="78% buy from the first responder" caption="Being first wins the conversation and the booking." />

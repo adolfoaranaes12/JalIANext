@@ -15,7 +15,7 @@ const Section = ({ id, className, children }: { id?: string; className?: string;
 function StepCard({ n, icon, title, desc }: { n: number; icon: React.ReactNode; title: string; desc: string }) {
   return (
     <div className="kit-relative kit-glass kit-p-5 kit-text-center">
-      <span className="kit-absolute kit--top-3 kit-left-1/2 kit--translate-x-1/2 kit-grid kit-h-10 kit-w-10 kit-place-items-center kit-rounded-full kit-bg-brand kit-text-white kit-text-lg kit-font-bold kit-shadow">
+      <span className="kit-absolute kit--top-3 kit-left-4 kit-grid kit-h-10 kit-w-10 kit-place-items-center kit-rounded-full kit-bg-brand kit-text-white kit-text-lg kit-font-bold kit-shadow">
         {n}
       </span>
       <div className="kit-mt-4 kit-text-2xl" aria-hidden>{icon}</div>
