@@ -32,21 +32,30 @@ const Toggle = ({ label, helper, value, onChange, impact, icon, isPrimary = fals
   icon?: string;
   isPrimary?: boolean;
 }) => (
-  <Glass className={cn("kit-p-4", isPrimary && "kit-border kit-border-brand kit-border-opacity-30 kit-bg-brand kit-bg-opacity-5")}>
+  <Glass className={cn(
+    "kit-p-4 kit-transition-all kit-duration-300", 
+    isPrimary && "kit-border-2 kit-border-brand kit-border-opacity-50 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-10 kit-to-blue-500 kit-to-opacity-5 kit-shadow-lg kit-shadow-brand kit-shadow-opacity-20"
+  )}>
     <div className="kit-flex kit-items-start kit-justify-between kit-gap-4">
       <div className="kit-flex kit-items-start kit-gap-3">
-        {icon && <span className="kit-text-xl kit-mt-0.5">{icon}</span>}
+        {icon && <span className={cn("kit-text-xl kit-mt-0.5", isPrimary && "kit-text-brand")}>{icon}</span>}
         <div>
-          <div className={cn("kit-text-sm kit-font-medium", isPrimary ? "kit-text-brand" : "kit-text-white-90")}>{label}</div>
-          {helper && <p className="kit-text-xs kit-text-white-60">{helper}</p>}
-          {impact && <p className={cn("kit-mt-2 kit-text-xs", isPrimary ? "kit-text-brand" : "kit-text-amber")}>{impact}</p>}
+          <div className={cn(
+            "kit-text-sm kit-font-medium kit-transition-colors", 
+            isPrimary ? "kit-text-white kit-font-semibold" : "kit-text-white-90"
+          )}>{label}</div>
+          {helper && <p className={cn("kit-text-xs", isPrimary ? "kit-text-white-80" : "kit-text-white-60")}>{helper}</p>}
+          {impact && <p className={cn("kit-mt-2 kit-text-xs kit-font-medium", isPrimary ? "kit-text-amber-300" : "kit-text-amber")}>{impact}</p>}
         </div>
       </div>
       <button
         type="button"
         onClick={() => onChange(!value)}
         aria-pressed={value}
-        className="kit-toggle"
+        className={cn(
+          "kit-toggle kit-transition-all kit-duration-300",
+          isPrimary && "kit-scale-110"
+        )}
       >
         <span className={cn('kit-toggle-span', value && 'kit-toggle-active')} />
       </button>
@@ -140,6 +149,7 @@ const useCountUp = (end: number, duration: number = 2000) => {
 
 export default function KitCalculator() {
   const [hasInputData, setHasInputData] = useState(false)
+  const [showInquiryInput, setShowInquiryInput] = useState(false)
   const [manualInquiries, setManualInquiries] = useState('')
   const [availabilityExpansion, setAvailabilityExpansion] = useState(true)
   const [speedToFirstContact, setSpeedToFirstContact] = useState(true)
@@ -147,7 +157,8 @@ export default function KitCalculator() {
   const [selfScheduling, setSelfScheduling] = useState(true)
   const [directVsOta, setDirectVsOta] = useState(true)
 
-  const baseInquiries = hasInputData ? parseInt(manualInquiries) || 200 : 200
+  // Always use 200 as default, or user input if provided
+  const baseInquiries = hasInputData && manualInquiries ? parseInt(manualInquiries) || 200 : 200
 
   const lift = useMemo(() => {
     const w = (x: boolean, n: number) => (x ? n : 0)
@@ -189,27 +200,66 @@ export default function KitCalculator() {
     }
   }
 
+  const handleToggleInput = (show: boolean) => {
+    setShowInquiryInput(show)
+    if (!show) {
+      // When toggling off, reset to default and clear manual input
+      setManualInquiries('')
+      setHasInputData(false)
+    }
+  }
+
   return (
     <div className="kit-grid kit-grid-cols-1 kit-gap-6 kit-lg-grid-cols-2">
       <Glass className="kit-p-6 kit-md-p-8 kit-animate-slide-in-left kit-hover-lift">
         <div className="kit-mb-6">
           <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-animate-fade-in-up">Your Revenue Calculator</h2>
           <p className="kit-text-sm kit-text-white-70 kit-animate-fade-in-up kit-animate-delay-100">
-            Enter your monthly inquiries to see your potential booking increase with AI FrontDesk.
+            {hasInputData ? 'Using your actual data for accurate results.' : 'Using conservative estimates. Enter your data for more accuracy.'}
           </p>
         </div>
 
-        {/* Monthly Inquiries Input */}
+        {/* Monthly Inquiries Toggle */}
         <div className="kit-mb-6">
-          <Input
-            label="Monthly Inquiries"
-            value={manualInquiries}
-            onChange={handleInquiryChange}
-            placeholder="200"
-            min={1}
-            max={10000}
+          <Toggle 
+            label="I have my monthly inquiry numbers" 
+            helper="Toggle to enter your actual monthly inquiries, or use our default estimate of 200"
+            value={showInquiryInput} 
+            onChange={handleToggleInput}
+            impact="More accurate results"
+            icon="📊"
+            isPrimary={false}
           />
         </div>
+
+        {/* Monthly Inquiries Input (conditional) */}
+        {showInquiryInput && (
+          <div className="kit-mb-6">
+            <Input
+              label="Monthly Inquiries"
+              value={manualInquiries}
+              onChange={handleInquiryChange}
+              placeholder="200"
+              min={1}
+              max={10000}
+            />
+            {!hasInputData && (
+              <div className="kit-mt-2 kit-text-xs kit-text-amber kit-font-medium">
+                💡 Enter your actual monthly inquiries for more accurate results.
+              </div>
+            )}
+          </div>
+        )}
+
+        {!showInquiryInput && (
+          <div className="kit-mb-6">
+            <Glass className="kit-p-4 kit-text-center kit-border kit-border-amber kit-border-opacity-30 kit-bg-amber kit-bg-opacity-10">
+              <p className="kit-text-sm kit-text-amber kit-font-medium">
+                💡 Using default estimate of 200 inquiries. Toggle above to enter your actual numbers for more accurate results.
+              </p>
+            </Glass>
+          </div>
+        )}
 
         <div className="kit-grid kit-gap-4">
           <Toggle 
@@ -258,68 +308,56 @@ export default function KitCalculator() {
       </Glass>
 
       <div className="kit-grid kit-content-start kit-gap-4">
-        {hasInputData ? (
-          <>
-            <div aria-live="polite">
-              <Stat 
-                k="Your Conservative Booking Lift" 
-                v={`${animatedLiftPct}%`} 
-                hint="Booking increase" 
-                animate={true}
-                icon="📈"
-              />
-              <Stat k="Extra booked inquiries/month" v={`${lift.low}–${lift.high}`} hint="Conservative range until baseline" />
-              <Stat 
-                k="Based on your data" 
-                v={`${baseInquiries} inquiries`} 
-                hint="Your actual monthly volume" 
-              />
-            </div>
+        <div aria-live="polite">
+          <Stat 
+            k="Your Conservative Booking Lift" 
+            v={`${animatedLiftPct}%`} 
+            hint="Booking increase" 
+            animate={true}
+            icon="📈"
+          />
+          <Stat k="Extra booked inquiries/month" v={`${lift.low}–${lift.high}`} hint="Conservative range until baseline" />
+          <Stat 
+            k={hasInputData ? "Based on your data" : "Using estimate"} 
+            v={`${baseInquiries} inquiries`} 
+            hint={hasInputData ? "Your actual monthly volume" : "Conservative default estimate"} 
+          />
+        </div>
 
-            {/* Redesigned Fast Path vs Baseline Stat Card */}
-            <Glass className="kit-p-6 kit-animate-slide-in-right kit-hover-lift">
-              <div className="kit-mb-4">
-                <div className="kit-text-sm kit-font-medium kit-text-white-90">Baseline vs Fast Path</div>
-                <div className="kit-text-xs kit-text-white-60">Maximum potential with all optimizations</div>
-              </div>
-              <div className="kit-grid kit-grid-cols-2 kit-gap-4">
-                <div className="kit-text-center kit-p-3 kit-bg-white-5 kit-rounded-lg">
-                  <div className="kit-text-xs kit-text-white-60 kit-mb-1">Baseline</div>
-                  <div className="kit-text-xl kit-font-bold kit-text-white-50">{fastPathLift.baseline.pct}%</div>
-                  <div className="kit-text-xs kit-text-white-60">{fastPathLift.baseline.low}–{fastPathLift.baseline.high} extra</div>
-                </div>
-                <div className="kit-text-center kit-p-3 kit-bg-brand kit-bg-opacity-20 kit-rounded-lg kit-border kit-border-brand kit-border-opacity-30">
-                  <div className="kit-text-xs kit-text-white-60 kit-mb-1">Fast Path</div>
-                  <div className="kit-text-xl kit-font-bold kit-text-brand">{fastPathLift.fastPath.pct}%</div>
-                  <div className="kit-text-xs kit-text-white-60">{fastPathLift.fastPath.low}–{fastPathLift.fastPath.high} extra</div>
-                </div>
-              </div>
-              <div className="kit-mt-4 kit-p-3 kit-bg-amber kit-bg-opacity-10 kit-rounded-lg kit-border kit-border-amber kit-border-opacity-20">
-                <div className="kit-text-xs kit-text-amber kit-font-medium">Conservative defaults → replaced by 7‑day baseline</div>
-              </div>
-            </Glass>
-
-            <Glass className="kit-p-5 kit-animate-slide-in-right kit-hover-lift">
-              <p className="kit-text-sm kit-text-white-70">
-                Great! Using your actual data gives us a more accurate picture. Book the audit to see live math and qualify for the pilot.
-              </p>
-              <div className="kit-mt-4"><a href="#get-kit"><Button>Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit</Button></a></div>
-            </Glass>
-          </>
-        ) : (
-          <Glass className="kit-p-6 kit-animate-slide-in-right kit-hover-lift">
-            <div className="kit-text-center kit-py-8">
-              <div className="kit-text-4xl kit-mb-4">📊</div>
-              <h3 className="kit-text-lg kit-font-bold kit-text-white kit-mb-2">Enter Your Monthly Inquiries</h3>
-              <p className="kit-text-sm kit-text-white-70 kit-mb-4">
-                We'll show your conservative booking lift and replace estimates with your 7-day baseline.
-              </p>
-              <p className="kit-text-xs kit-text-white-60">
-                No data? Book the 15-min ROI audit and we'll set up your baseline free.
-              </p>
+        {/* Redesigned Fast Path vs Baseline Stat Card */}
+        <Glass className="kit-p-6 kit-animate-slide-in-right kit-hover-lift">
+          <div className="kit-mb-4">
+            <div className="kit-text-sm kit-font-medium kit-text-white-90">Baseline vs Fast Path</div>
+            <div className="kit-text-xs kit-text-white-60">Maximum potential with all optimizations</div>
+          </div>
+          <div className="kit-grid kit-grid-cols-2 kit-gap-4">
+            <div className="kit-text-center kit-p-3 kit-bg-white-5 kit-rounded-lg">
+              <div className="kit-text-xs kit-text-white-60 kit-mb-1">Baseline</div>
+              <div className="kit-text-xl kit-font-bold kit-text-white-50">{fastPathLift.baseline.pct}%</div>
+              <div className="kit-text-xs kit-text-white-60">{fastPathLift.baseline.low}–{fastPathLift.baseline.high} extra</div>
             </div>
-          </Glass>
-        )}
+            <div className="kit-text-center kit-p-3 kit-bg-brand kit-bg-opacity-20 kit-rounded-lg kit-border kit-border-brand kit-border-opacity-30">
+              <div className="kit-text-xs kit-text-white-60 kit-mb-1">Fast Path</div>
+              <div className="kit-text-xl kit-font-bold kit-text-brand">{fastPathLift.fastPath.pct}%</div>
+              <div className="kit-text-xs kit-text-white-60">{fastPathLift.fastPath.low}–{fastPathLift.fastPath.high} extra</div>
+            </div>
+          </div>
+          <div className="kit-mt-4 kit-p-3 kit-bg-amber kit-bg-opacity-10 kit-rounded-lg kit-border kit-border-amber kit-border-opacity-20">
+            <div className="kit-text-xs kit-text-amber kit-font-medium">
+              {hasInputData ? "Your data → replaced by 7‑day baseline" : "Conservative defaults → replaced by 7‑day baseline"}
+            </div>
+          </div>
+        </Glass>
+
+        <Glass className="kit-p-5 kit-animate-slide-in-right kit-hover-lift">
+          <p className="kit-text-sm kit-text-white-70">
+            {hasInputData 
+              ? "Great! Using your actual data gives us a more accurate picture. Book the audit to see live math and qualify for the pilot."
+              : "This is a conservative estimate. Toggle above to enter your actual monthly inquiries for more accurate results, or book the audit for a free baseline setup."
+            }
+          </p>
+          <div className="kit-mt-4"><a href="#get-kit"><Button>Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit</Button></a></div>
+        </Glass>
       </div>
     </div>
   )

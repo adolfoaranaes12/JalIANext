@@ -98,6 +98,85 @@ body:has(.kit-page) {
   transform: translateX(1.5rem) !important;
 }
 
+/* Enhanced primary toggle styling */
+.kit-border-2 {
+  border-width: 2px !important;
+}
+
+.kit-border-brand {
+  border-color: #4c8dff !important;
+}
+
+.kit-border-opacity-50 {
+  border-color: rgba(76, 141, 255, 0.5) !important;
+}
+
+.kit-bg-gradient-to-r {
+  background: linear-gradient(to right, var(--tw-gradient-stops)) !important;
+}
+
+.kit-from-brand {
+  --tw-gradient-from: #4c8dff !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(76, 141, 255, 0)) !important;
+}
+
+.kit-from-opacity-10 {
+  --tw-gradient-from: rgba(76, 141, 255, 0.1) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(76, 141, 255, 0)) !important;
+}
+
+.kit-to-blue-500 {
+  --tw-gradient-to: #3b82f6 !important;
+}
+
+.kit-to-opacity-5 {
+  --tw-gradient-to: rgba(59, 130, 246, 0.05) !important;
+}
+
+.kit-shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.kit-shadow-brand {
+  box-shadow: 0 10px 15px -3px rgba(76, 141, 255, 0.2), 0 4px 6px -2px rgba(76, 141, 255, 0.1) !important;
+}
+
+.kit-shadow-opacity-20 {
+  box-shadow: 0 10px 15px -3px rgba(76, 141, 255, 0.2), 0 4px 6px -2px rgba(76, 141, 255, 0.1) !important;
+}
+
+.kit-text-brand {
+  color: #4c8dff !important;
+}
+
+.kit-text-opacity-80 {
+  color: rgba(76, 141, 255, 0.8) !important;
+}
+
+.kit-text-opacity-90 {
+  color: rgba(76, 141, 255, 0.9) !important;
+}
+
+.kit-font-semibold {
+  font-weight: 600 !important;
+}
+
+.kit-scale-110 {
+  transform: scale(1.1) !important;
+}
+
+.kit-transition-all {
+  transition: all 0.3s ease !important;
+}
+
+.kit-transition-colors {
+  transition: color 0.3s ease !important;
+}
+
+.kit-duration-300 {
+  transition-duration: 300ms !important;
+}
+
 /* Input styling */
 .kit-input {
   background: rgba(255, 255, 255, 0.05) !important;
@@ -166,6 +245,10 @@ body:has(.kit-page) {
   color: #4ade80 !important;
 }
 
+.kit-text-amber-300 {
+  color: #fcd34d !important;
+}
+
 /* Background colors */
 .kit-bg-brand {
   background: #4c8dff !important;
@@ -190,10 +273,6 @@ body:has(.kit-page) {
 
 .kit-border-white-20 {
   border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-.kit-border-brand {
-  border-color: #4c8dff !important;
 }
 
 .kit-border-amber {
