@@ -1,0 +1,545 @@
+/* Kit Page - Completely Isolated Styles */
+
+/* Reset everything for the kit page */
+.kit-page,
+.kit-page *,
+.kit-page *::before,
+.kit-page *::after {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: none !important;
+}
+
+/* Force kit page background and colors */
+.kit-page {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%) !important;
+  color: #ffffff !important;
+  min-height: 100vh !important;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif !important;
+  line-height: 1.5 !important;
+  position: relative !important;
+  overflow-x: hidden !important;
+}
+
+/* Override any global body styles */
+body:has(.kit-page) {
+  background: transparent !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif !important;
+}
+
+/* Glass component styling */
+.kit-glass {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Button styling */
+.kit-button {
+  background: #4c8dff !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 0.75rem !important;
+  padding: 0.75rem 1.25rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background-color 0.2s ease !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.kit-button:hover {
+  background: #3b82f6 !important;
+}
+
+.kit-button:focus {
+  outline: 2px solid #8ab4ff !important;
+  outline-offset: 2px !important;
+}
+
+/* Text colors */
+.kit-text-white {
+  color: #ffffff !important;
+}
+
+.kit-text-white-70 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.kit-text-white-60 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.kit-text-white-50 {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.kit-text-white-80 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Background colors */
+.kit-bg-brand {
+  background: #4c8dff !important;
+}
+
+/* Layout utilities */
+.kit-section {
+  position: relative !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  max-width: 72rem !important;
+  padding: 0 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .kit-section {
+    padding: 0 1.5rem !important;
+  }
+}
+
+/* Grid layouts */
+.kit-grid {
+  display: grid !important;
+  gap: 1.5rem !important;
+}
+
+.kit-grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+}
+
+/* Spacing */
+.kit-gap-3 {
+  gap: 0.75rem !important;
+}
+
+.kit-gap-4 {
+  gap: 1rem !important;
+}
+
+.kit-gap-6 {
+  gap: 1.5rem !important;
+}
+
+.kit-p-4 {
+  padding: 1rem !important;
+}
+
+.kit-p-5 {
+  padding: 1.25rem !important;
+}
+
+.kit-p-6 {
+  padding: 1.5rem !important;
+}
+
+.kit-p-8 {
+  padding: 2rem !important;
+}
+
+.kit-px-4 {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.kit-py-3 {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+.kit-py-14 {
+  padding-top: 3.5rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+.kit-py-20 {
+  padding-top: 5rem !important;
+  padding-bottom: 5rem !important;
+}
+
+.kit-py-10 {
+  padding-top: 2.5rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+.kit-py-16 {
+  padding-top: 4rem !important;
+  padding-bottom: 4rem !important;
+}
+
+.kit-pb-12 {
+  padding-bottom: 3rem !important;
+}
+
+.kit-pt-6 {
+  padding-top: 1.5rem !important;
+}
+
+/* Typography */
+.kit-text-center {
+  text-align: center !important;
+}
+
+.kit-text-4xl {
+  font-size: 2.25rem !important;
+  line-height: 2.5rem !important;
+}
+
+.kit-text-5xl {
+  font-size: 3rem !important;
+  line-height: 1 !important;
+}
+
+.kit-text-6xl {
+  font-size: 3.75rem !important;
+  line-height: 1 !important;
+}
+
+.kit-text-2xl {
+  font-size: 1.5rem !important;
+  line-height: 2rem !important;
+}
+
+.kit-text-xl {
+  font-size: 1.25rem !important;
+  line-height: 1.75rem !important;
+}
+
+.kit-text-lg {
+  font-size: 1.125rem !important;
+  line-height: 1.75rem !important;
+}
+
+.kit-text-sm {
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+
+.kit-text-xs {
+  font-size: 0.75rem !important;
+  line-height: 1rem !important;
+}
+
+.kit-font-bold {
+  font-weight: 700 !important;
+}
+
+.kit-font-semibold {
+  font-weight: 600 !important;
+}
+
+.kit-font-extrabold {
+  font-weight: 800 !important;
+}
+
+.kit-font-medium {
+  font-weight: 500 !important;
+}
+
+/* Flexbox */
+.kit-flex {
+  display: flex !important;
+}
+
+.kit-items-center {
+  align-items: center !important;
+}
+
+.kit-justify-center {
+  justify-content: center !important;
+}
+
+.kit-justify-between {
+  justify-content: space-between !important;
+}
+
+.kit-items-start {
+  align-items: flex-start !important;
+}
+
+.kit-content-start {
+  align-content: flex-start !important;
+}
+
+/* Max width */
+.kit-max-w-3xl {
+  max-width: 48rem !important;
+}
+
+.kit-max-w-4xl {
+  max-width: 56rem !important;
+}
+
+.kit-max-w-6xl {
+  max-width: 72rem !important;
+}
+
+/* Margin */
+.kit-mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.kit-mt-4 {
+  margin-top: 1rem !important;
+}
+
+.kit-mt-6 {
+  margin-top: 1.5rem !important;
+}
+
+.kit-mt-8 {
+  margin-top: 2rem !important;
+}
+
+.kit-mt-12 {
+  margin-top: 3rem !important;
+}
+
+.kit-mb-4 {
+  margin-bottom: 1rem !important;
+}
+
+.kit-mb-6 {
+  margin-bottom: 1.5rem !important;
+}
+
+.kit-mb-8 {
+  margin-bottom: 2rem !important;
+}
+
+.kit-mb-12 {
+  margin-bottom: 3rem !important;
+}
+
+/* Border radius */
+.kit-rounded-xl {
+  border-radius: 0.75rem !important;
+}
+
+.kit-rounded-2xl {
+  border-radius: 1rem !important;
+}
+
+.kit-rounded-full {
+  border-radius: 9999px !important;
+}
+
+/* Width and height */
+.kit-w-full {
+  width: 100% !important;
+}
+
+.kit-h-full {
+  height: 100% !important;
+}
+
+.kit-min-h-dvh {
+  min-height: 100vh !important;
+}
+
+/* Background */
+.kit-bg-gradient {
+  background: radial-gradient(1200px 600px at 50% -200px, rgba(76, 141, 255, 0.15), transparent) !important;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .kit-md\:py-20 {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+}
+
+/* Links */
+.kit-link {
+  color: #4c8dff !important;
+  text-decoration: none !important;
+}
+
+.kit-link:hover {
+  color: #3b82f6 !important;
+}
+
+/* Ensure proper stacking */
+.kit-page {
+  isolation: isolate !important;
+}
+
+/* ===== ANIMATIONS ===== */
+
+/* Page load animations */
+@keyframes kitFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kitFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes kitSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kitSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kitScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kitBounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Animation classes */
+.kit-animate-fade-in-up {
+  animation: kitFadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.kit-animate-fade-in {
+  animation: kitFadeIn 0.6s ease-out forwards;
+}
+
+.kit-animate-slide-in-left {
+  animation: kitSlideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.kit-animate-slide-in-right {
+  animation: kitSlideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.kit-animate-scale-in {
+  animation: kitScaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.kit-animate-bounce-in {
+  animation: kitBounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+/* Staggered animations */
+.kit-animate-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.kit-animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.kit-animate-delay-300 {
+  animation-delay: 0.3s;
+}
+
+.kit-animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.kit-animate-delay-500 {
+  animation-delay: 0.5s;
+}
+
+.kit-animate-delay-600 {
+  animation-delay: 0.6s;
+}
+
+.kit-animate-delay-700 {
+  animation-delay: 0.7s;
+}
+
+.kit-animate-delay-800 {
+  animation-delay: 0.8s;
+}
+
+/* Hover animations */
+.kit-hover-lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.kit-hover-lift:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Enhanced glass animations */
+.kit-glass {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.kit-glass:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Accessibility - respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kit-animate-fade-in-up,
+  .kit-animate-fade-in,
+  .kit-animate-slide-in-left,
+  .kit-animate-slide-in-right,
+  .kit-animate-scale-in,
+  .kit-animate-bounce-in,
+  .kit-hover-lift:hover,
+  .kit-glass:hover {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

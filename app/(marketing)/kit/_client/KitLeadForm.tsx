@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { submitLead } from '../actions'
 
 /**
@@ -42,7 +43,15 @@ const Input = (
   </label>
 )
 
+const ScarcityBadge = ({ children }: { children: React.ReactNode }) => (
+  <div className="kit-inline-flex kit-items-center kit-gap-2 kit-bg-gradient-to-r kit-from-red-500 kit-to-orange-500 kit-text-white kit-px-3 kit-py-1 kit-rounded-full kit-text-xs kit-font-semibold kit-shadow-md kit-animate-pulse">
+    <span className="kit-text-sm">⚡</span>
+    {children}
+  </div>
+)
+
 export default function KitLeadForm() {
+  const router = useRouter()
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -50,6 +59,7 @@ export default function KitLeadForm() {
     role: '',
     phone: ''
   })
+  const [showMoreDetails, setShowMoreDetails] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
 
@@ -73,8 +83,11 @@ export default function KitLeadForm() {
         // Reset form on success
         setFormData({ name: '', email: '', company: '', role: '', phone: '' })
         setIsSuccess(true)
-        // Reset success state after 3 seconds
-        setTimeout(() => setIsSuccess(false), 3000)
+        
+        // Redirect to thank you page after a brief delay
+        setTimeout(() => {
+          router.push('/kit/thank-you')
+        }, 1000)
       } else {
         // TODO: Show error message
         console.error('Submission failed:', result.error)
@@ -108,38 +121,62 @@ export default function KitLeadForm() {
           value={formData.email}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleInputChange('email', e.target.value)}
         />
-        <Input 
-          id="company" 
-          label="Hotel/Company" 
-          placeholder="Hotel name" 
-          value={formData.company}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleInputChange('company', e.target.value)}
-        />
-        <Input 
-          id="role" 
-          label="Role" 
-          placeholder="Owner, GM, etc." 
-          value={formData.role}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleInputChange('role', e.target.value)}
-        />
-        <Input 
-          id="phone" 
-          label="Phone (optional)" 
-          placeholder="+1 (555) 123-4567" 
-          value={formData.phone}
-          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleInputChange('phone', e.target.value)}
-        />
+        
+        {/* More Details Toggle */}
+        <div className="kit-col-span-full">
+          <button
+            type="button"
+            onClick={() => setShowMoreDetails(!showMoreDetails)}
+            className="kit-text-sm kit-text-brand kit-flex kit-items-center kit-gap-2 kit-hover:kit-text-white-80 kit-transition-colors"
+          >
+            <span>{showMoreDetails ? '−' : '+'}</span>
+            More details (optional)
+          </button>
+        </div>
+
+        {/* Collapsible More Details */}
+        {showMoreDetails && (
+          <>
+            <Input 
+              id="company" 
+              label="Hotel/Company" 
+              placeholder="Hotel name" 
+              value={formData.company}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleInputChange('company', e.target.value)}
+            />
+            <Input 
+              id="role" 
+              label="Role" 
+              placeholder="Owner, GM, etc." 
+              value={formData.role}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleInputChange('role', e.target.value)}
+            />
+            <Input 
+              id="phone" 
+              label="Phone (optional)" 
+              placeholder="+1 (555) 123-4567" 
+              value={formData.phone}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleInputChange('phone', e.target.value)}
+            />
+          </>
+        )}
+
         <label className="kit-col-span-full kit-mt-2 kit-flex kit-items-start kit-gap-2 kit-text-sm kit-text-white-80">
           <input type="checkbox" className="kit-mt-1 kit-h-4 kit-w-4 kit-rounded kit-border-white-10 kit-bg-white-5" defaultChecked />
           I agree to receive the Missed Booking Revenue Kit and related communications. I can unsubscribe at any time.
         </label>
+        
         <div className="kit-col-span-full kit-mt-2">
-          <Button 
-            type="submit" 
-            className={`kit-w-full kit-sm-w-auto ${isSuccess ? 'kit-success-pulse' : ''}`}
-          >
-            {isSubmitting ? 'Submitting...' : isSuccess ? 'Success! ✓' : 'Get the Kit'}
-          </Button>
+          <div className="kit-flex kit-items-center kit-gap-3 kit-mb-3">
+            <Button 
+              type="submit" 
+              className={`kit-flex-1 kit-sm-w-auto ${isSuccess ? 'kit-success-pulse' : ''}`}
+            >
+              {isSubmitting ? 'Submitting...' : isSuccess ? 'Success! Redirecting... ✓' : 'Get the Kit (20% lift guarantee)'}
+            </Button>
+            <ScarcityBadge>5 slots left</ScarcityBadge>
+          </div>
+          <p className="kit-text-xs kit-text-white-60 kit-text-center">5 pilot slots left this month • 20% lift guarantee</p>
         </div>
       </form>
     </Glass>

@@ -119,21 +119,22 @@ const brandVars = {
 } as React.CSSProperties
 
 export default function KitPage() {
-  const [afterHours, setAfterHours] = useState(false)
-  const [sub5, setSub5] = useState(false)
-  const [selfSched, setSelfSched] = useState(false)
-  const [pullForward, setPullForward] = useState(false)
-  const [otaHeavy, setOtaHeavy] = useState(false)
+  const [availabilityExpansion, setAvailabilityExpansion] = useState(false)
+  const [speedToFirstContact, setSpeedToFirstContact] = useState(false)
+  const [speedToFirstAppointment, setSpeedToFirstAppointment] = useState(false)
+  const [selfScheduling, setSelfScheduling] = useState(false)
+  const [directVsOta, setDirectVsOta] = useState(false)
 
   const baseInquiries = 200
 
   const lift = useMemo(() => {
     const w = (x: boolean, n: number) => (x ? n : 0)
-    const total = w(afterHours, 0.08) + w(sub5, 0.12) + w(selfSched, 0.06) + w(pullForward, 0.07) + w(otaHeavy, 0.05)
+    // Availability First, Speed Second - reweighted coefficients
+    const total = w(availabilityExpansion, 0.15) + w(speedToFirstContact, 0.10) + w(speedToFirstAppointment, 0.08) + w(selfScheduling, 0.06) + w(directVsOta, 0.05)
     const low = Math.round(baseInquiries * (total * 0.5))
     const high = Math.round(baseInquiries * total)
     return { pct: Math.round(total * 100), low, high }
-  }, [afterHours, sub5, selfSched, pullForward, otaHeavy])
+  }, [availabilityExpansion, speedToFirstContact, speedToFirstAppointment, selfScheduling, directVsOta])
 
   return (
     <main style={brandVars} className="min-h-dvh bg-[radial-gradient(1200px_600px_at_50%_-200px,rgba(76,141,255,.15),transparent)] text-white">
@@ -182,14 +183,44 @@ export default function KitPage() {
             <div className="mb-6">
               <h2 className="text-2xl font-bold">Interactive Calculator</h2>
               <p className="text-sm text-white/70">Answer a few questions to see your potential revenue lift (works even with no data).</p>
-              <p className="mt-2 text-xs text-white/50">{[afterHours, sub5, selfSched, pullForward, otaHeavy].filter(Boolean).length} of 5 optimizations selected</p>
+              <p className="mt-2 text-xs text-white/50">{[availabilityExpansion, speedToFirstContact, speedToFirstAppointment, selfScheduling, directVsOta].filter(Boolean).length} of 5 optimizations selected</p>
             </div>
             <div className="grid gap-4">
-              <Toggle label="After-hours coverage" helper="Handle inquiries outside business hours" value={afterHours} onChange={setAfterHours} impact="~8% impact" />
-              <Toggle label="Under 5-minute response" helper="Faster replies reduce dropoff" value={sub5} onChange={setSub5} impact="~12% impact" />
-              <Toggle label="Self-scheduling available" helper="Guests book in one tap" value={selfSched} onChange={setSelfSched} impact="~6% impact" />
-              <Toggle label="Same/next-day slots" helper="Pull forward to today or tomorrow" value={pullForward} onChange={setPullForward} impact="~7% impact" />
-              <Toggle label="OTA-heavy right now" helper="Recapture direct bookings" value={otaHeavy} onChange={setOtaHeavy} impact="~5% impact" />
+              <Toggle 
+                label="Availability Expansion" 
+                helper="More days, hours, and slots + clear visibility" 
+                value={availabilityExpansion} 
+                onChange={setAvailabilityExpansion} 
+                impact="~15% impact" 
+              />
+              <Toggle 
+                label="Speed to First Contact" 
+                helper="Sub-5 min; bonus under 60s" 
+                value={speedToFirstContact} 
+                onChange={setSpeedToFirstContact} 
+                impact="~10% impact" 
+              />
+              <Toggle 
+                label="Speed to First Appointment" 
+                helper="Pull-forward: same/next day" 
+                value={speedToFirstAppointment} 
+                onChange={setSpeedToFirstAppointment} 
+                impact="~8% impact" 
+              />
+              <Toggle 
+                label="Self-Scheduling" 
+                helper="Friction killer" 
+                value={selfScheduling} 
+                onChange={setSelfScheduling} 
+                impact="~6% impact" 
+              />
+              <Toggle 
+                label="Direct vs OTA Recapture" 
+                helper="Hotel-specific add-on" 
+                value={directVsOta} 
+                onChange={setDirectVsOta} 
+                impact="~5% impact" 
+              />
             </div>
           </Glass>
 
@@ -252,9 +283,10 @@ export default function KitPage() {
           {[
             'Create unique tracking per channel: phone, WhatsApp, web chat',
             'Log daily: inquiries, missed or unanswered, time to first contact, booked, shown, revenue',
-            'Add self-scheduling link everywhere',
-            'Offer same or next day options to pull forward',
+            'Expand availability: more days, hours, and slots with clear visibility',
             'Target under 60 seconds for first response where possible',
+            'Offer same or next day options to pull forward',
+            'Add self-scheduling link everywhere',
             'Document before and after with timestamps and screenshots',
             'Prepare a stat card: response time, saved calls → bookings, revenue delta'
           ].map((step, i) => (

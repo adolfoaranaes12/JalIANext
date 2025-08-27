@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 
 /**
  * Tiny Design Primitives
@@ -23,13 +23,23 @@ const Button = (
   return <Cmp className={cn('kit-button', className)} href={href} onClick={onClick} type={type}>{children}</Cmp>
 }
 
-const Toggle = ({ label, helper, value, onChange, impact }: { label: string; helper?: string; value: boolean; onChange: (v: boolean) => void; impact?: string }) => (
+const Toggle = ({ label, helper, value, onChange, impact, icon }: { 
+  label: string; 
+  helper?: string; 
+  value: boolean; 
+  onChange: (v: boolean) => void; 
+  impact?: string;
+  icon?: string;
+}) => (
   <Glass className="kit-p-4">
     <div className="kit-flex kit-items-start kit-justify-between kit-gap-4">
-      <div>
-        <div className="kit-text-sm kit-font-medium kit-text-white-90">{label}</div>
-        {helper && <p className="kit-text-xs kit-text-white-60">{helper}</p>}
-        {impact && <p className="kit-mt-2 kit-text-xs kit-text-amber">{impact}</p>}
+      <div className="kit-flex kit-items-start kit-gap-3">
+        {icon && <span className="kit-text-xl kit-mt-0.5">{icon}</span>}
+        <div>
+          <div className="kit-text-sm kit-font-medium kit-text-white-90">{label}</div>
+          {helper && <p className="kit-text-xs kit-text-white-60">{helper}</p>}
+          {impact && <p className="kit-mt-2 kit-text-xs kit-text-amber">{impact}</p>}
+        </div>
       </div>
       <button
         type="button"
@@ -71,51 +81,117 @@ const Input = ({ label, value, onChange, placeholder, type = 'number', min = 0, 
   </Glass>
 )
 
-const Stat = ({ k, v, icon, hint }: { k: string; v: string; icon?: React.ReactNode; hint?: string }) => (
+const Stat = ({ k, v, icon, hint, animate = false }: { 
+  k: string; 
+  v: string; 
+  icon?: React.ReactNode; 
+  hint?: string;
+  animate?: boolean;
+}) => (
   <Glass className="kit-p-5 kit-hover-lift kit-animate-scale-in">
     <div className="kit-flex kit-items-center kit-gap-3">
       {icon}
       <div>
         <div className="kit-text-xs kit-text-white-60 kit-uppercase">{k}</div>
-        <div className="kit-text-2xl kit-font-extrabold kit-text-white kit-count-up">{v}</div>
+        <div className={cn("kit-text-2xl kit-font-extrabold kit-text-white", animate && "kit-count-up")}>
+          {v}
+          {animate && v.includes('%') && parseInt(v) > 0 && (
+            <span className="kit-text-green-400 kit-ml-2">↑</span>
+          )}
+        </div>
         {hint && <div className="kit-text-xs kit-text-white-60">{hint}</div>}
       </div>
     </div>
   </Glass>
 )
 
+// Count-up animation hook
+const useCountUp = (end: number, duration: number = 2000) => {
+  const [count, setCount] = useState(0)
+  
+  useEffect(() => {
+    let startTime: number
+    let animationFrame: number
+    
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime
+      const progress = Math.min((currentTime - startTime) / duration, 1)
+      const currentCount = Math.floor(progress * end)
+      
+      setCount(currentCount)
+      
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate)
+      }
+    }
+    
+    animationFrame = requestAnimationFrame(animate)
+    
+    return () => {
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame)
+      }
+    }
+  }, [end, duration])
+  
+  return count
+}
+
 export default function KitCalculator() {
   const [useManualInput, setUseManualInput] = useState(false)
   const [manualInquiries, setManualInquiries] = useState('200')
-  const [afterHours, setAfterHours] = useState(true)
-  const [sub5, setSub5] = useState(true)
-  const [selfSched, setSelfSched] = useState(true)
-  const [pullForward, setPullForward] = useState(true)
-  const [otaHeavy, setOtaHeavy] = useState(true)
+  const [availabilityExpansion, setAvailabilityExpansion] = useState(true)
+  const [speedToFirstContact, setSpeedToFirstContact] = useState(true)
+  const [speedToFirstAppointment, setSpeedToFirstAppointment] = useState(true)
+  const [selfScheduling, setSelfScheduling] = useState(true)
+  const [directVsOta, setDirectVsOta] = useState(true)
 
   const baseInquiries = useManualInput ? parseInt(manualInquiries) || 200 : 200
 
   const lift = useMemo(() => {
     const w = (x: boolean, n: number) => (x ? n : 0)
-    const total = w(afterHours, 0.08) + w(sub5, 0.12) + w(selfSched, 0.06) + w(pullForward, 0.07) + w(otaHeavy, 0.05)
+    // Availability First, Speed Second - reweighted coefficients
+    const total = w(availabilityExpansion, 0.15) + w(speedToFirstContact, 0.10) + w(speedToFirstAppointment, 0.08) + w(selfScheduling, 0.06) + w(directVsOta, 0.05)
     const low = Math.round(baseInquiries * (total * 0.5))
     const high = Math.round(baseInquiries * total)
     return { pct: Math.round(total * 100), low, high }
-  }, [afterHours, sub5, selfSched, pullForward, otaHeavy, baseInquiries])
+  }, [availabilityExpansion, speedToFirstContact, speedToFirstAppointment, selfScheduling, directVsOta, baseInquiries])
+
+  // Animated count-up for lift percentage
+  const animatedLiftPct = useCountUp(lift.pct, 1500)
+
+  // Calculate Fast Path vs Baseline comparison
+  const fastPathLift = useMemo(() => {
+    const w = (x: boolean, n: number) => (x ? n : 0)
+    // Fast Path: All optimizations enabled
+    const fastPathTotal = w(true, 0.15) + w(true, 0.10) + w(true, 0.08) + w(true, 0.06) + w(true, 0.05)
+    const fastPathLow = Math.round(baseInquiries * (fastPathTotal * 0.5))
+    const fastPathHigh = Math.round(baseInquiries * fastPathTotal)
+    
+    // Baseline: No optimizations
+    const baselineTotal = 0
+    const baselineLow = Math.round(baseInquiries * (baselineTotal * 0.5))
+    const baselineHigh = Math.round(baseInquiries * baselineTotal)
+    
+    return { 
+      fastPath: { pct: Math.round(fastPathTotal * 100), low: fastPathLow, high: fastPathHigh },
+      baseline: { pct: Math.round(baselineTotal * 100), low: baselineLow, high: baselineHigh }
+    }
+  }, [baseInquiries])
 
   return (
     <div className="kit-grid kit-grid-cols-1 kit-gap-6 kit-lg-grid-cols-2">
       <Glass className="kit-p-6 kit-md-p-8 kit-animate-slide-in-left kit-hover-lift">
         <div className="kit-mb-6">
-          <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-animate-fade-in-up">Interactive Calculator</h2>
+          <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-animate-fade-in-up">Your Revenue Calculator</h2>
           <p className="kit-text-sm kit-text-white-70 kit-animate-fade-in-up kit-animate-delay-100">
             {useManualInput 
-              ? 'Use your actual data for more accurate estimates.' 
-              : 'Answer a few questions to see your potential revenue lift (works even with no data).'
+              ? 'Using your actual data for precise estimates.' 
+              : 'See your potential booking increase with AI FrontDesk (works even with no data).'
             }
           </p>
           <p className="kit-mt-2 kit-text-xs kit-text-white-50 kit-animate-fade-in-up kit-animate-delay-200">
-            {[afterHours, sub5, selfSched, pullForward, otaHeavy].filter(Boolean).length} of 5 optimizations selected
+            {[availabilityExpansion, speedToFirstContact, speedToFirstAppointment, selfScheduling, directVsOta].filter(Boolean).length} of 5 optimizations selected
           </p>
         </div>
 
@@ -127,6 +203,7 @@ export default function KitCalculator() {
             value={useManualInput} 
             onChange={setUseManualInput}
             impact="More accurate calculations"
+            icon="📊"
           />
         </div>
 
@@ -145,17 +222,58 @@ export default function KitCalculator() {
         )}
 
         <div className="kit-grid kit-gap-4">
-          <Toggle label="After-hours coverage" helper="Handle inquiries outside business hours" value={afterHours} onChange={setAfterHours} impact="~8% impact" />
-          <Toggle label="Under 5-minute response" helper="Faster replies reduce dropoff" value={sub5} onChange={setSub5} impact="~12% impact" />
-          <Toggle label="Self-scheduling available" helper="Guests book in one tap" value={selfSched} onChange={setSelfSched} impact="~6% impact" />
-          <Toggle label="Same/next-day slots" helper="Pull forward to today or tomorrow" value={pullForward} onChange={setPullForward} impact="~7% impact" />
-          <Toggle label="OTA-heavy right now" helper="Recapture direct bookings" value={otaHeavy} onChange={setOtaHeavy} impact="~5% impact" />
+          <Toggle 
+            label="Availability Expansion" 
+            helper="More days, hours, and slots + clear visibility" 
+            value={availabilityExpansion} 
+            onChange={setAvailabilityExpansion} 
+            impact="~15% impact" 
+            icon="📅"
+          />
+          <Toggle 
+            label="Speed to First Contact" 
+            helper="Sub-5 min; bonus under 60s" 
+            value={speedToFirstContact} 
+            onChange={setSpeedToFirstContact} 
+            impact="~10% impact" 
+            icon="⚡"
+          />
+          <Toggle 
+            label="Speed to First Appointment" 
+            helper="Pull-forward: same/next day" 
+            value={speedToFirstAppointment} 
+            onChange={setSpeedToFirstAppointment} 
+            impact="~8% impact" 
+            icon="🚀"
+          />
+          <Toggle 
+            label="Self-Scheduling" 
+            helper="Friction killer" 
+            value={selfScheduling} 
+            onChange={setSelfScheduling} 
+            impact="~6% impact" 
+            icon="✅"
+          />
+          <Toggle 
+            label="Direct vs OTA Recapture" 
+            helper="Hotel-specific add-on" 
+            value={directVsOta} 
+            onChange={setDirectVsOta} 
+            impact="~5% impact" 
+            icon="🏨"
+          />
         </div>
       </Glass>
 
       <div className="kit-grid kit-content-start kit-gap-4">
         <div aria-live="polite">
-          <Stat k="Potential lift" v={`${lift.pct}%`} hint="Booking increase" />
+          <Stat 
+            k="Potential lift" 
+            v={`${animatedLiftPct}%`} 
+            hint="Booking increase" 
+            animate={true}
+            icon="📈"
+          />
           <Stat k="Extra booked inquiries/month" v={`${lift.low}–${lift.high}`} hint="Conservative range until baseline" />
           {useManualInput && (
             <Stat 
@@ -165,6 +283,30 @@ export default function KitCalculator() {
             />
           )}
         </div>
+
+        {/* Redesigned Fast Path vs Baseline Stat Card */}
+        <Glass className="kit-p-6 kit-animate-slide-in-right kit-hover-lift">
+          <div className="kit-mb-4">
+            <div className="kit-text-sm kit-font-medium kit-text-white-90">Baseline vs Fast Path</div>
+            <div className="kit-text-xs kit-text-white-60">Maximum potential with all optimizations</div>
+          </div>
+          <div className="kit-grid kit-grid-cols-2 kit-gap-4">
+            <div className="kit-text-center kit-p-3 kit-bg-white-5 kit-rounded-lg">
+              <div className="kit-text-xs kit-text-white-60 kit-mb-1">Baseline</div>
+              <div className="kit-text-xl kit-font-bold kit-text-white-50">{fastPathLift.baseline.pct}%</div>
+              <div className="kit-text-xs kit-text-white-60">{fastPathLift.baseline.low}–{fastPathLift.baseline.high} extra</div>
+            </div>
+            <div className="kit-text-center kit-p-3 kit-bg-brand kit-bg-opacity-20 kit-rounded-lg kit-border kit-border-brand kit-border-opacity-30">
+              <div className="kit-text-xs kit-text-white-60 kit-mb-1">Fast Path</div>
+              <div className="kit-text-xl kit-font-bold kit-text-brand">{fastPathLift.fastPath.pct}%</div>
+              <div className="kit-text-xs kit-text-white-60">{fastPathLift.fastPath.low}–{fastPathLift.fastPath.high} extra</div>
+            </div>
+          </div>
+          <div className="kit-mt-4 kit-p-3 kit-bg-amber kit-bg-opacity-10 kit-rounded-lg kit-border kit-border-amber kit-border-opacity-20">
+            <div className="kit-text-xs kit-text-amber kit-font-medium">5 pilot slots left this month—results guaranteed in 30 days.</div>
+          </div>
+        </Glass>
+
         <Glass className="kit-p-5 kit-animate-slide-in-right kit-hover-lift">
           <p className="kit-text-sm kit-text-white-70">
             {useManualInput 
