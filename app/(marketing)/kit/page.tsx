@@ -130,32 +130,23 @@ const SPEED_STATS = [
     value: "391% conversion lift",
     description: "contacting in 60s",
     icon: "⚡",
-    footnote: "Velocify"
+    footnote: "Velocify",
+    whyItWorks: "Speed signals availability and urgency"
   },
   {
     value: "7x more likely",
     description: "to convert within 1 hour",
     icon: "📈",
-    footnote: "HBR"
+    footnote: "HBR",
+    whyItWorks: "Hot leads stay hot for minutes, not days"
   },
   {
     value: "78% buy",
     description: "from first responder",
     icon: "🎯",
-    footnote: "LeadConnect"
+    footnote: "LeadConnect",
+    whyItWorks: "First contact builds trust and momentum"
   }
-]
-
-// 7-day baseline checklist
-const BASELINE_CHECKLIST = [
-  { text: "Create tracking per channel", icon: "📞" },
-  { text: "Log daily metrics (inquiries, missed, booked, shown, revenue)", icon: "📊" },
-  { text: "Expand availability: more days/hours/slots", icon: "📅" },
-  { text: "Target <60s for first response", icon: "⚡" },
-  { text: "Offer same/next-day slots", icon: "🚀" },
-  { text: "Add self-scheduling link", icon: "✅" },
-  { text: "Document before/after with timestamps", icon: "📸" },
-  { text: "Prepare stat card (response → bookings → revenue delta)", icon: "📈" }
 ]
 
 // How it works in 3 steps
@@ -179,22 +170,6 @@ const HOW_IT_WORKS = [
     icon: "🚀"
   }
 ]
-
-// Who this is for / Not for
-const WHO_THIS_IS_FOR = {
-  for: [
-    "Hotels with 50+ monthly inquiries",
-    "Teams wanting faster response times",
-    "Properties losing bookings to delays",
-    "Hotels ready to measure and optimize"
-  ],
-  notFor: [
-    "Hotels with <20 monthly inquiries",
-    "Teams unwilling to change processes",
-    "Properties not ready to measure results",
-    "Hotels expecting instant magic"
-  ]
-}
 
 // FAQ items
 const FAQ_ITEMS = [
@@ -261,7 +236,8 @@ export default function KitPage() {
                   <div className="kit-text-3xl kit-mb-3">{stat.icon}</div>
                   <div className="kit-text-2xl kit-font-bold kit-text-brand kit-mb-2">{stat.value}</div>
                   <p className="kit-text-white-70 kit-mb-2">{stat.description}</p>
-                  <p className="kit-text-xs kit-text-white-50">Source: {stat.footnote}</p>
+                  <p className="kit-text-xs kit-text-white-50 kit-mb-2">Source: {stat.footnote}</p>
+                  <p className="kit-text-xs kit-text-amber kit-font-medium">{stat.whyItWorks}</p>
                 </Glass>
               ))}
             </div>
@@ -274,11 +250,18 @@ export default function KitPage() {
         <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-800">
           <div className="kit-mx-auto kit-max-w-4xl">
             <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-8">
-              Your Conservative Booking Lift (works with zero data)
+              Your Conservative Booking Lift
             </h2>
             <p className="kit-text-center kit-text-sm kit-text-white-60 kit-mb-8">
               We replace estimates with your 7‑day baseline.
             </p>
+            
+            {/* No data micro-block */}
+            <Glass className="kit-p-4 kit-mb-6 kit-text-center kit-border kit-border-amber kit-border-opacity-30 kit-bg-amber kit-bg-opacity-10">
+              <p className="kit-text-sm kit-text-amber kit-font-medium">
+                No data? Works with zero data—book the 15‑min ROI audit and we'll set up your 7‑day baseline free.
+              </p>
+            </Glass>
             
             {/* Calculator */}
             <KitCalculator />
@@ -306,39 +289,6 @@ export default function KitPage() {
 
         <GradientDivider />
 
-        {/* Who this is for / Not for */}
-        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1100">
-          <div className="kit-mx-auto kit-max-w-6xl">
-            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Who this is for</h2>
-            <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-2 kit-gap-8">
-              <Glass className="kit-p-6 kit-hover-lift kit-border kit-border-green-500 kit-border-opacity-30">
-                <h3 className="kit-text-xl kit-font-bold kit-text-green-400 kit-mb-4">✅ Perfect for</h3>
-                <ul className="kit-space-y-2">
-                  {WHO_THIS_IS_FOR.for.map((item, index) => (
-                    <li key={index} className="kit-flex kit-items-center kit-gap-2 kit-text-white-80">
-                      <span className="kit-text-green-400">✓</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Glass>
-              <Glass className="kit-p-6 kit-hover-lift kit-border kit-border-red-500 kit-border-opacity-30">
-                <h3 className="kit-text-xl kit-font-bold kit-text-red-400 kit-mb-4">❌ Not for</h3>
-                <ul className="kit-space-y-2">
-                  {WHO_THIS_IS_FOR.notFor.map((item, index) => (
-                    <li key={index} className="kit-flex kit-items-center kit-gap-2 kit-text-white-80">
-                      <span className="kit-text-red-400">✗</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </Glass>
-            </div>
-          </div>
-        </Section>
-
-        <GradientDivider />
-
         {/* Offer strip */}
         <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1200">
           <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
@@ -350,26 +300,6 @@ export default function KitPage() {
                 </Button>
               </a>
             </Glass>
-          </div>
-        </Section>
-
-        <GradientDivider />
-
-        {/* 7-Day Baseline Plan */}
-        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1300">
-          <div className="kit-mx-auto kit-max-w-4xl">
-            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">What We Measure in 7 Days</h2>
-            <div className="kit-grid kit-gap-4">
-              {BASELINE_CHECKLIST.map((item, index) => (
-                <Glass key={index} className="kit-p-4 kit-hover-lift">
-                  <div className="kit-flex kit-items-center kit-gap-3">
-                    <div className="kit-text-lg kit-text-brand">✓</div>
-                    <div className="kit-text-lg kit-mr-2">{item.icon}</div>
-                    <p className="kit-text-white-80">{item.text}</p>
-                  </div>
-                </Glass>
-              ))}
-            </div>
           </div>
         </Section>
 

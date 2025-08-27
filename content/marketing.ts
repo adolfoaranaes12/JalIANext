@@ -1,44 +1,68 @@
 export const hero = {
-  eyebrow: "Beyond the chatbot",
-  title: "AI FrontDesk: instant guest answers on every channel",
+  eyebrow: "For Hotels",
+  title: "More direct bookings in 30 days. Replies in 60 seconds.",
   subtitle:
-    "Answers, books, routes to staff, and proves ROI across phone, WhatsApp, web chat, email, and social.",
-  primaryCta: { label: "See it on your property", href: "#demo" },
-  secondaryCta: { label: "How it works", href: "#features" },
-  badges: ["24/7 coverage", "Voice + WhatsApp + Web", "Human handoff", "Analytics"]
+    "We implement availability + speed upgrades across phone, WhatsApp, and web—and prove ROI in 7 days. Done for you.",
+  primaryCta: { label: "Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit", href: "/kit" },
+  secondaryCta: { label: "How it works", href: "#how-it-works" },
+  badges: ["30-day pilot", "60-second replies", "ROI proven in 7 days", "Done for you"]
+};
+
+export const speedFacts = {
+  title: "Why Speed Wins",
+  facts: [
+    { stat: "391%", label: "conversion lift contacting in 60s", source: "Velocify" },
+    { stat: "7x", label: "more likely to book within 1 hour", source: "HBR" },
+    { stat: "78%", label: "buy from first responder", source: "LeadConnect" }
+  ]
+};
+
+export const baselineVsFast = {
+  title: "Baseline vs Fast Path",
+  baseline: { responseTime: "23 minutes", bookings: "12", revenue: "$2,400" },
+  fast: { responseTime: "42 seconds", bookings: "30", revenue: "$6,000" },
+  delta: { bookings: "+18", revenue: "+$3,600" }
 };
 
 export const features = [
-  { title: "Omnichannel coverage", body: "Phone, WhatsApp, SMS, web chat, email, and social — unified.", icon: "Language" },
-  { title: "Policy-aware answers", body: "Property-specific rules with safe fallbacks and escalations.", icon: "Rule" },
-  { title: "Booking & lead capture", body: "Qualify, capture, and push to CRM or PMS with approvals.", icon: "ShoppingCartCheckout" },
-  { title: "Human in the loop", body: "Route exceptions with full context; track resolution & SLA.", icon: "SupportAgent" },
-  { title: "Analytics & ROI", body: "Conversion, saved calls, volume by channel — live dashboard.", icon: "QueryStats" },
-  { title: "Secure & governed", body: "Access control, audit logs, content versioning.", icon: "Security" }
+  { title: "Step 1: 7-day baseline", body: "We measure your current response times and missed bookings across all channels.", icon: "QueryStats" },
+  { title: "Step 2: Speed implementation", body: "Install availability + speed upgrades across phone, WhatsApp, and web chat.", icon: "Speed" },
+  { title: "Step 3: ROI proof", body: "Prove the lift in 7 days with our dashboard showing saved bookings and revenue.", icon: "TrendingUp" }
 ];
 
 export const stats = [
-  { value: "≤2s", label: "Median first response" },
-  { value: "+22%", label: "Direct bookings (typical uplift)" },
-  { value: "-35%", label: "After-hours missed calls" },
-  { value: "100%", label: "Conversations attributed" }
+  { value: "≤60s", label: "First response time" },
+  { value: "+18", label: "Saved bookings (7 days)" },
+  { value: "+$3,600", label: "Revenue lift (7 days)" },
+  { value: "100%", label: "ROI proven" }
 ];
 
 export const testimonials = [
   { quote: "Inquiries are answered in seconds, quotes go out automatically, and only edge cases reach our team with full context.", author: "GM, Boutique Hotel", role: "30 rooms, city center" }
 ];
 
+export const offer = {
+  title: "30-day pilot—lift booked & shown inquiries or you don't pay",
+  description: "We install, you approve. Risk reversal increases conversions.",
+  cta: { label: "Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit", href: "/kit" }
+};
+
 export const pricing = {
-  blurb: "Simple usage-based pricing. Pay for minutes and messages handled. Scale after ROI is visible.",
+  blurb: "One price card: 30-day pilot with guaranteed results.",
   plans: [
-    { name: "Starter", price: "$0/mo + usage", features: ["Web chat + WhatsApp", "Policy-aware answers", "Basic analytics"], cta: { label: "Get started", href: "#demo" } },
-    { name: "Voice + Pro", price: "$499/mo + usage", features: ["Phone & IVR", "Human handoff", "ROI dashboard", "CRM/PMS hooks"], highlighted: true, cta: { label: "Book a demo", href: "#demo" } },
-    { name: "Enterprise", price: "Custom", features: ["SLA & SSO", "Custom integrations", "Onboarding & training"], cta: { label: "Talk to sales", href: "#demo" } }
+    { 
+      name: "30-day Pilot", 
+      price: "$2,997", 
+      note: "credited to annual",
+      features: ["7-day baseline measurement", "Speed implementation across all channels", "ROI dashboard", "30-day guarantee"], 
+      highlighted: true,
+      cta: { label: "Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit", href: "/kit" } 
+    }
   ]
 };
 
 export const faq = [
-  { q: "How is this different from a chatbot?", a: "AI FrontDesk also calls, routes, enforces policies, and attributes revenue." },
-  { q: "Can staff stay in control?", a: "Yes. Approvals, escalation rules, and full visibility are built in." },
-  { q: "How long to go live?", a: "Most properties connect channels and publish policies in days." }
+  { q: "What if we don't see results in 30 days?", a: "You don't pay. We only succeed when you see more direct bookings and faster replies." },
+  { q: "How do you measure the baseline?", a: "We track response times and missed bookings across phone, WhatsApp, and web for 7 days before implementation." },
+  { q: "What channels do you cover?", a: "Phone, WhatsApp, web chat, email, and social—unified with your existing systems." }
 ];

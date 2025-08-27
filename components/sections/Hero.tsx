@@ -16,14 +16,19 @@ export default function Hero() {
         <Typography variant="h5" color="text.secondary" sx={{ maxWidth: 820 }}>
           {hero.subtitle}
         </Typography>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ pt: 1 }}>
-          <Button variant="contained" size="large" href={hero.primaryCta.href} aria-label="See it on your property">
-            {hero.primaryCta.label}
-          </Button>
-          <Button variant="outlined" size="large" href={hero.secondaryCta.href}>
-            {hero.secondaryCta.label}
-          </Button>
-        </Stack>
+        <Button 
+          variant="contained" 
+          size="large" 
+          href={hero.primaryCta.href}
+          sx={{ 
+            px: 4,
+            py: 1.5,
+            fontSize: "1.1rem",
+            fontWeight: "bold"
+          }}
+        >
+          {hero.primaryCta.label}
+        </Button>
         <Stack direction="row" spacing={1} sx={{ pt: 2, flexWrap: "wrap", justifyContent: "center" }}>
           {hero.badges.map((b) => <Chip key={b} label={b} size="small" />)}
         </Stack>

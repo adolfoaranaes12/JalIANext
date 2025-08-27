@@ -163,7 +163,7 @@ export default function KitLeadForm() {
 
         <label className="kit-col-span-full kit-mt-2 kit-flex kit-items-start kit-gap-2 kit-text-sm kit-text-white-80">
           <input type="checkbox" className="kit-mt-1 kit-h-4 kit-w-4 kit-rounded kit-border-white-10 kit-bg-white-5" defaultChecked />
-          I agree to receive the Missed Booking Revenue Kit and related communications. I can unsubscribe at any time.
+          I agree to receive the Missed Booking Calculator + 7 Fast‑Reply Scripts and related communications. I can unsubscribe at any time.
         </label>
         
         <div className="kit-col-span-full kit-mt-2">
@@ -172,11 +172,11 @@ export default function KitLeadForm() {
               type="submit" 
               className={`kit-flex-1 kit-sm-w-auto ${isSuccess ? 'kit-success-pulse' : ''}`}
             >
-              {isSubmitting ? 'Submitting...' : isSuccess ? 'Success! Redirecting... ✓' : 'Get the Kit (20% lift guarantee)'}
+              {isSubmitting ? 'Submitting...' : isSuccess ? 'Success! Redirecting... ✓' : 'Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit'}
             </Button>
             <ScarcityBadge>5 slots left</ScarcityBadge>
           </div>
-          <p className="kit-text-xs kit-text-white-60 kit-text-center">5 pilot slots left this month • 20% lift guarantee</p>
+          <p className="kit-text-xs kit-text-white-60 kit-text-center">5 pilot slots left this month • 30-day guarantee</p>
         </div>
       </form>
     </Glass>
