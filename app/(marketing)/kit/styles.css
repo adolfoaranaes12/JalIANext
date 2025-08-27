@@ -1005,6 +1005,81 @@ body:has(.kit-page) {
   animation: kitGlow 2s ease-in-out infinite;
 }
 
+/* Additional utility classes for new components */
+.kit-space-y-4 > * + * {
+  margin-top: 1rem !important;
+}
+
+.kit-space-y-8 > * + * {
+  margin-top: 2rem !important;
+}
+
+.kit-max-h-0 {
+  max-height: 0 !important;
+}
+
+.kit-max-h-96 {
+  max-height: 24rem !important;
+}
+
+.kit-rotate-45 {
+  transform: rotate(45deg) !important;
+}
+
+.kit-writing-mode-vertical {
+  writing-mode: vertical-rl !important;
+  text-orientation: mixed !important;
+}
+
+.kit-writing-mode-vertical-rl {
+  writing-mode: vertical-rl !important;
+}
+
+.kit-bg-white-30 {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+.kit-bg-green-500 {
+  background: #10b981 !important;
+}
+
+.kit-text-red-400 {
+  color: #f87171 !important;
+}
+
+.kit-text-green-400 {
+  color: #4ade80 !important;
+}
+
+.kit-border-green-500 {
+  border-color: #10b981 !important;
+}
+
+.kit-border-red-500 {
+  border-color: #ef4444 !important;
+}
+
+.kit-cursor-pointer {
+  cursor: pointer !important;
+}
+
+.kit-backdrop-blur-sm {
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.kit-duration-1000 {
+  transition-duration: 1000ms !important;
+}
+
+.kit-duration-300 {
+  transition-duration: 300ms !important;
+}
+
+.kit-duration-500 {
+  transition-duration: 500ms !important;
+}
+
 /* Staggered animations */
 .kit-animate-delay-100 {
   animation-delay: 0.1s;

@@ -1,24 +1,49 @@
+/* Brand and accent color tokens */
+/* These complement the main design system in globals.css */
+
 :root {
+  /* Brand colors - complement primary/secondary from globals.css */
   --color-brand-primary: #5a67d8; /* blue-violet */
   --color-brand-secondary: #a78bfa; /* lavender */
+  
+  /* Accent colors - complement semantic colors from globals.css */
   --color-accent-success: #38b2ac; /* teal */
   --color-accent-warning: #f6ad55; /* amber */
   --color-accent-coral: #f58a7a; /* friendly resort */
   --color-accent-eco: #2f855a; /* emerald */
+  
+  /* Neutral colors - complement neutral palette from globals.css */
   --color-neutral-dark: #1a202c; /* background */
   --color-neutral-card: #0f172a; /* slate-950-ish */
   --color-neutral-light: #edf2f7; /* separators */
   --color-navy-business: #2c3a63; /* business navy */
 
-  /* gradients */
+  /* Luxury gradients */
   --luxury-start: #f6e05e;
   --luxury-end: #d69e2e;
 
-  /* legacy aliases for compatibility */
+  /* Legacy aliases for compatibility */
   --color-accent-luxury-start: var(--luxury-start);
   --color-accent-luxury-end: var(--luxury-end);
 }
 
+/* Dark theme overrides for tokens */
+.dark-theme {
+  --color-brand-primary: #5a67d8;
+  --color-brand-secondary: #a78bfa;
+  --color-accent-success: #38b2ac;
+  --color-accent-warning: #f6ad55;
+  --color-accent-coral: #f58a7a;
+  --color-accent-eco: #2f855a;
+  --color-neutral-dark: #0f172a;
+  --color-neutral-card: #0f172a;
+  --color-neutral-light: #e2e8f0;
+  --color-navy-business: #2c3a63;
+  --luxury-start: #f6e05e;
+  --luxury-end: #d69e2e;
+}
+
+/* Legacy .dark class support */
 .dark {
   --color-brand-primary: #5a67d8;
   --color-brand-secondary: #a78bfa;

@@ -1,19 +1,77 @@
 // app/kit/page.tsx
-// Optimized Next.js App Router page with server component + client islands
-// Static content renders on server, interactive parts hydrate on client
+// Single-strategy lead magnet page - outcome + proof substitutes + one CTA
 
+'use client'
+
+import { useState, useEffect } from 'react'
 import './styles.css'
 import KitCalculator from './_client/KitCalculator'
 import KitLeadForm from './_client/KitLeadForm'
 import KitPageWrapper from './_client/KitPageWrapper'
 import StatCard from '@/components/StatCard'
-import { HEADLINES, SUBHEAD, SUBHEAD_ALT, CTA_PRIMARY, PROOF_SNIPPETS, GUARANTEE, SPEED_FACTS } from '@/content/kit/copy'
 
-// Static rendering for marketing content
-export const revalidate = false
+// Scarcity logic & helpers
+const SCARCITY_CONFIG = {
+  totalSlots: 5,
+  baseSlots: 3,
+  timeBasedReduction: true,
+  progressUpdateInterval: 30000, // 30 seconds
+  urgencyThreshold: 2, // Show urgency when 2 or fewer slots left
+}
+
+const useScarcityLogic = () => {
+  const [slotsLeft, setSlotsLeft] = useState(SCARCITY_CONFIG.totalSlots)
+  const [progress, setProgress] = useState(0)
+  const [isUrgent, setIsUrgent] = useState(false)
+  const [timeLeft, setTimeLeft] = useState('')
+
+  useEffect(() => {
+    // Simulate dynamic scarcity
+    const updateScarcity = () => {
+      const now = new Date()
+      const hour = now.getHours()
+      const dayOfWeek = now.getDay()
+      
+      // Reduce slots during business hours and weekdays
+      let dynamicSlots = SCARCITY_CONFIG.baseSlots
+      if (hour >= 9 && hour <= 17 && dayOfWeek >= 1 && dayOfWeek <= 5) {
+        dynamicSlots = Math.max(1, SCARCITY_CONFIG.baseSlots - Math.floor(Math.random() * 2))
+      }
+      
+      setSlotsLeft(dynamicSlots)
+      setIsUrgent(dynamicSlots <= SCARCITY_CONFIG.urgencyThreshold)
+      
+      // Calculate progress percentage
+      const progressPercent = ((SCARCITY_CONFIG.totalSlots - dynamicSlots) / SCARCITY_CONFIG.totalSlots) * 100
+      setProgress(progressPercent)
+      
+      // Calculate time urgency
+      const endOfDay = new Date()
+      endOfDay.setHours(23, 59, 59, 999)
+      const timeDiff = endOfDay.getTime() - now.getTime()
+      const hours = Math.floor(timeDiff / (1000 * 60 * 60))
+      const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60))
+      
+      if (hours > 0) {
+        setTimeLeft(`${hours}h ${minutes}m`)
+      } else {
+        setTimeLeft(`${minutes}m`)
+      }
+    }
+
+    updateScarcity()
+    const interval = setInterval(updateScarcity, SCARCITY_CONFIG.progressUpdateInterval)
+    
+    return () => clearInterval(interval)
+  }, [])
+
+  return { slotsLeft, progress, isUrgent, timeLeft }
+}
+
+// Client component - no revalidate needed
 
 /**
- * Tiny Design Primitives (Server Components)
+ * Tiny Design Primitives
  */
 function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(' ')
@@ -43,10 +101,22 @@ const Badge = ({ children, className }: { children: React.ReactNode; className?:
   </span>
 )
 
-const ScarcityBadge = ({ children }: { children: React.ReactNode }) => (
-  <div className="kit-inline-flex kit-items-center kit-gap-2 kit-bg-gradient-to-r kit-from-red-500 kit-to-orange-500 kit-text-white kit-px-4 kit-py-2 kit-rounded-full kit-text-sm kit-font-semibold kit-shadow-lg kit-animate-pulse">
+const ScarcityBadge = ({ children, isUrgent = false }: { children: React.ReactNode; isUrgent?: boolean }) => (
+  <div className={cn(
+    "kit-inline-flex kit-items-center kit-gap-2 kit-text-white kit-px-4 kit-py-2 kit-rounded-full kit-text-sm kit-font-semibold kit-shadow-lg",
+    isUrgent ? "kit-bg-gradient-to-r kit-from-red-500 kit-to-orange-500 kit-animate-pulse" : "kit-bg-gradient-to-r kit-from-amber-500 kit-to-orange-500"
+  )}>
     <span className="kit-text-lg">⚡</span>
     {children}
+  </div>
+)
+
+const ProgressBar = ({ progress, className }: { progress: number; className?: string }) => (
+  <div className={cn("kit-w-full kit-bg-white-10 kit-rounded-full kit-h-2 kit-overflow-hidden", className)}>
+    <div 
+      className="kit-h-full kit-bg-gradient-to-r kit-from-brand kit-to-amber kit-transition-all kit-duration-1000"
+      style={{ width: `${progress}%` }}
+    />
   </div>
 )
 
@@ -54,6 +124,79 @@ const GradientDivider = () => (
   <div className="kit-h-px kit-bg-gradient-to-r kit-from-transparent kit-via-white-20 kit-to-transparent kit-my-12"></div>
 )
 
+// Speed stats data with footnotes
+const SPEED_STATS = [
+  {
+    value: "391% conversion lift",
+    description: "contacting in 60s",
+    icon: "⚡",
+    footnote: "Velocify"
+  },
+  {
+    value: "7x more likely",
+    description: "to convert within 1 hour",
+    icon: "📈",
+    footnote: "HBR"
+  },
+  {
+    value: "78% buy",
+    description: "from first responder",
+    icon: "🎯",
+    footnote: "LeadConnect"
+  }
+]
+
+// 7-day baseline checklist
+const BASELINE_CHECKLIST = [
+  { text: "Create tracking per channel", icon: "📞" },
+  { text: "Log daily metrics (inquiries, missed, booked, shown, revenue)", icon: "📊" },
+  { text: "Expand availability: more days/hours/slots", icon: "📅" },
+  { text: "Target <60s for first response", icon: "⚡" },
+  { text: "Offer same/next-day slots", icon: "🚀" },
+  { text: "Add self-scheduling link", icon: "✅" },
+  { text: "Document before/after with timestamps", icon: "📸" },
+  { text: "Prepare stat card (response → bookings → revenue delta)", icon: "📈" }
+]
+
+// How it works in 3 steps
+const HOW_IT_WORKS = [
+  {
+    step: 1,
+    title: "Connect channels",
+    description: "Phone, WhatsApp, web chat, email—we handle the routing",
+    icon: "🔗"
+  },
+  {
+    step: 2,
+    title: "Set rules",
+    description: "Availability, escalation, booking preferences—all automated",
+    icon: "⚙️"
+  },
+  {
+    step: 3,
+    title: "Go live in days",
+    description: "We install, you approve, start seeing results immediately",
+    icon: "🚀"
+  }
+]
+
+// Who this is for / Not for
+const WHO_THIS_IS_FOR = {
+  for: [
+    "Hotels with 50+ monthly inquiries",
+    "Teams wanting faster response times",
+    "Properties losing bookings to delays",
+    "Hotels ready to measure and optimize"
+  ],
+  notFor: [
+    "Hotels with <20 monthly inquiries",
+    "Teams unwilling to change processes",
+    "Properties not ready to measure results",
+    "Hotels expecting instant magic"
+  ]
+}
+
+// FAQ items
 const FAQ_ITEMS = [
   {
     question: "What if it doesn't work for my hotel?",
@@ -77,320 +220,232 @@ const FAQ_ITEMS = [
   }
 ]
 
-const TIMELINE_STEPS = [
-  {
-    step: 1,
-    title: "Create unique tracking per channel",
-    description: "Phone, WhatsApp, web chat",
-    icon: "📞"
-  },
-  {
-    step: 2,
-    title: "Log daily metrics",
-    description: "Inquiries, missed calls, time to first contact, booked, shown, revenue",
-    icon: "📊"
-  },
-  {
-    step: 3,
-    title: "Expand availability",
-    description: "More days, hours, and slots with clear visibility",
-    icon: "📅"
-  },
-  {
-    step: 4,
-    title: "Target under 60 seconds",
-    description: "For first response where possible",
-    icon: "⚡"
-  },
-  {
-    step: 5,
-    title: "Offer same or next day options",
-    description: "To pull forward bookings",
-    icon: "🚀"
-  },
-  {
-    step: 6,
-    title: "Add self-scheduling link",
-    description: "Everywhere for friction-free booking",
-    icon: "✅"
-  },
-  {
-    step: 7,
-    title: "Document before and after",
-    description: "With timestamps and screenshots",
-    icon: "📸"
-  },
-  {
-    step: 8,
-    title: "Prepare stat card",
-    description: "Response time, saved calls → bookings, revenue delta",
-    icon: "📈"
-  }
-]
-
-const LOGO_PLACEHOLDERS = [
-  "🏨 Hotel Chain A",
-  "🏨 Hotel Chain B", 
-  "🏨 Hotel Chain C",
-  "🏨 Hotel Chain D",
-  "🏨 Hotel Chain E",
-  "🏨 Hotel Chain F"
-]
-
 export default function KitPage() {
+  const { slotsLeft, progress, isUrgent, timeLeft } = useScarcityLogic()
+
   return (
     <KitPageWrapper>
       <main className="kit-page kit-bg-gradient">
-        {/* Sticky CTA */}
-        <div className="kit-sticky kit-animate-fade-in-up">
-          <Section className="kit-flex kit-items-center kit-justify-between kit-py-3">
-            <div className="kit-text-sm kit-font-semibold">AI FrontDesk</div>
-            <div className="kit-flex kit-items-center kit-gap-3">
-              <Badge>Live Revenue Calculator</Badge>
-              <a href="#get-kit"><Button>Book 15-min ROI Audit</Button></a>
-            </div>
-          </Section>
-        </div>
-
-        {/* Hero - Outcome First */}
+        {/* Hero Section */}
         <Section className="kit-py-14 kit-md-py-20">
           <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
             <Badge className="kit-animate-bounce-in">For Hotels</Badge>
             <h1 className="kit-mt-4 kit-text-4xl kit-md-text-6xl kit-font-extrabold kit-text-white kit-animate-fade-in-up kit-animate-delay-200">
-              {HEADLINES.A}
+              More direct bookings in 30 days. Replies in 60 seconds.
             </h1>
             <p className="kit-mt-4 kit-text-xl kit-text-white-70 kit-animate-fade-in-up kit-animate-delay-400">
-              {SUBHEAD}
+              We implement availability + speed upgrades across phone, WhatsApp, and web—then prove ROI in 7 days. Done for you.
             </p>
             <div className="kit-mt-6">
-              <a href="#get-kit"><Button className="kit-text-lg kit-px-8 kit-py-4">Book 15-min ROI Audit</Button></a>
+              <a href="#get-kit">
+                <Button className="kit-text-lg kit-px-8 kit-py-4">
+                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
+                </Button>
+              </a>
             </div>
-            <div className="kit-mt-4 kit-animate-fade-in-up kit-animate-delay-600">
-              <ScarcityBadge>5 pilot slots left this month</ScarcityBadge>
+            <p className="kit-mt-3 kit-text-sm kit-text-amber kit-animate-fade-in-up kit-animate-delay-600">
+              ⚡ Results guaranteed in 30 days or you don't pay
+            </p>
+          </div>
+        </Section>
+
+        <GradientDivider />
+
+        {/* Proof Block - Why Speed Wins */}
+        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-600">
+          <div className="kit-mx-auto kit-max-w-6xl">
+            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Why Speed Wins</h2>
+            <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-3 kit-gap-6">
+              {SPEED_STATS.map((stat, index) => (
+                <Glass key={index} className="kit-p-6 kit-text-center kit-hover-lift">
+                  <div className="kit-text-3xl kit-mb-3">{stat.icon}</div>
+                  <div className="kit-text-2xl kit-font-bold kit-text-brand kit-mb-2">{stat.value}</div>
+                  <p className="kit-text-white-70 kit-mb-2">{stat.description}</p>
+                  <p className="kit-text-xs kit-text-white-50">Source: {stat.footnote}</p>
+                </Glass>
+              ))}
             </div>
           </div>
         </Section>
 
         <GradientDivider />
 
-        {/* Proof Stat Cards - Above the fold */}
-        <Section className="kit-py-8 kit-md-py-12 kit-animate-fade-in-up kit-animate-delay-600">
-          <div className="kit-mx-auto kit-max-w-6xl">
-            <h2 className="kit-text-center kit-text-2xl kit-font-bold kit-text-white kit-mb-8">Raw Results from Real Hotels</h2>
-            <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-3 kit-gap-6 kit-mb-8">
-              <StatCard 
-                variant="kit"
-                title="Response Time"
-                value="Before: 23m → After: 42s"
-                description="Saved 18 bookings in 7 days"
-                icon="⏱"
-              />
-              <StatCard 
-                variant="kit"
-                title="Conversion Lift"
-                value="78% buy from first responder"
-                description="Contact in 60s → big conversion lift"
-                icon="📈"
-              />
-              <StatCard 
-                variant="kit"
-                title="Guarantee"
-                value="30-day pilot"
-                description="Lift booked & shown inquiries or you don't pay"
-                icon="🛡"
-              />
-            </div>
-
-            {/* Testimonial Card */}
-            <div className="kit-mx-auto kit-max-w-2xl">
-              <Glass className="kit-p-6 kit-text-center kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent">
-                <div className="kit-text-2xl kit-mb-3">💬</div>
-                <p className="kit-text-lg kit-font-semibold kit-text-white kit-mb-2">"Hotel XYZ added +42 bookings in 30 days"</p>
-                <p className="kit-text-sm kit-text-white-70">— Hotel Manager, 4-star property</p>
-              </Glass>
-            </div>
-          </div>
-        </Section>
-
-        {/* Logo Strip */}
-        <Section className="kit-py-8 kit-animate-fade-in-up kit-animate-delay-700">
-          <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
-            <p className="kit-text-sm kit-text-white-60 kit-mb-6 kit-uppercase kit-tracking-wider">Trusted by hotels worldwide</p>
-            <div className="kit-flex kit-flex-wrap kit-justify-center kit-items-center kit-gap-6 kit-opacity-60">
-              {LOGO_PLACEHOLDERS.map((logo, index) => (
-                <div key={index} className="kit-text-sm kit-text-white-70 kit-font-medium">{logo}</div>
-              ))}
-            </div>
+        {/* Calculator + Baseline vs Fast Path */}
+        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-800">
+          <div className="kit-mx-auto kit-max-w-4xl">
+            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-8">
+              Your Conservative Booking Lift (works with zero data)
+            </h2>
+            <p className="kit-text-center kit-text-sm kit-text-white-60 kit-mb-8">
+              We replace estimates with your 7‑day baseline.
+            </p>
+            
+            {/* Calculator */}
+            <KitCalculator />
           </div>
         </Section>
 
         <GradientDivider />
 
         {/* How it works in 3 steps */}
-        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-800">
+        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1000">
           <div className="kit-mx-auto kit-max-w-4xl">
             <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">How it works in 3 steps</h2>
             <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-3 kit-gap-8">
-              <Glass className="kit-p-6 kit-text-center kit-hover-lift">
-                <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-4">1</div>
-                <h3 className="kit-text-xl kit-font-bold kit-text-white kit-mb-3">Connect channels</h3>
-                <p className="kit-text-white-70">Phone, WhatsApp, web chat, email—we handle the routing</p>
-              </Glass>
-              <Glass className="kit-p-6 kit-text-center kit-hover-lift">
-                <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-4">2</div>
-                <h3 className="kit-text-xl kit-font-bold kit-text-white kit-mb-3">Set rules</h3>
-                <p className="kit-text-white-70">Availability, escalation, booking preferences—all automated</p>
-              </Glass>
-              <Glass className="kit-p-6 kit-text-center kit-hover-lift">
-                <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-4">3</div>
-                <h3 className="kit-text-xl kit-font-bold kit-text-white kit-mb-3">Go live in days</h3>
-                <p className="kit-text-white-70">We install, you approve, start seeing results immediately</p>
-              </Glass>
-            </div>
-          </div>
-        </Section>
-
-        {/* Why it works - Speed facts */}
-        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1000">
-          <div className="kit-mx-auto kit-max-w-4xl">
-            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Why speed matters</h2>
-            <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-2 kit-gap-6">
-              {SPEED_FACTS.map((fact, index) => (
-                <Glass key={index} className="kit-p-6 kit-hover-lift">
-                  <div className="kit-flex kit-items-center kit-gap-4">
-                    <div className="kit-text-2xl">🚀</div>
-                    <p className="kit-text-white-80">{fact}</p>
-                  </div>
+              {HOW_IT_WORKS.map((step, index) => (
+                <Glass key={index} className="kit-p-6 kit-text-center kit-hover-lift">
+                  <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-4">{step.step}</div>
+                  <div className="kit-text-2xl kit-mb-3">{step.icon}</div>
+                  <h3 className="kit-text-xl kit-font-bold kit-text-white kit-mb-3">{step.title}</h3>
+                  <p className="kit-text-white-70">{step.description}</p>
                 </Glass>
               ))}
             </div>
           </div>
         </Section>
 
-        {/* Calculator - Client Component */}
-        <Section className="kit-py-6 kit-md-py-10 kit-animate-fade-in-up kit-animate-delay-1200">
-          <KitCalculator />
+        <GradientDivider />
+
+        {/* Who this is for / Not for */}
+        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1100">
+          <div className="kit-mx-auto kit-max-w-6xl">
+            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Who this is for</h2>
+            <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-2 kit-gap-8">
+              <Glass className="kit-p-6 kit-hover-lift kit-border kit-border-green-500 kit-border-opacity-30">
+                <h3 className="kit-text-xl kit-font-bold kit-text-green-400 kit-mb-4">✅ Perfect for</h3>
+                <ul className="kit-space-y-2">
+                  {WHO_THIS_IS_FOR.for.map((item, index) => (
+                    <li key={index} className="kit-flex kit-items-center kit-gap-2 kit-text-white-80">
+                      <span className="kit-text-green-400">✓</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Glass>
+              <Glass className="kit-p-6 kit-hover-lift kit-border kit-border-red-500 kit-border-opacity-30">
+                <h3 className="kit-text-xl kit-font-bold kit-text-red-400 kit-mb-4">❌ Not for</h3>
+                <ul className="kit-space-y-2">
+                  {WHO_THIS_IS_FOR.notFor.map((item, index) => (
+                    <li key={index} className="kit-flex kit-items-center kit-gap-2 kit-text-white-80">
+                      <span className="kit-text-red-400">✗</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Glass>
+            </div>
+          </div>
         </Section>
 
         <GradientDivider />
 
-        {/* Offer + Guarantee + CTA */}
-        <Section className="kit-py-16 kit-md-py-20 kit-animate-fade-in-up kit-animate-delay-1400">
+        {/* Offer strip */}
+        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1200">
           <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
-            <Glass className="kit-p-10 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent">
-              <h2 className="kit-text-3xl kit-font-bold kit-text-white kit-mb-6">30-Day Pilot Offer</h2>
-              <p className="kit-text-xl kit-text-white-70 kit-mb-8">{GUARANTEE}</p>
-              <div className="kit-grid kit-grid-cols-1 kit-md-grid-cols-2 kit-gap-6 kit-mb-8">
-                <div className="kit-text-center">
-                  <div className="kit-text-2xl kit-font-bold kit-text-brand">$2,997</div>
-                  <div className="kit-text-sm kit-text-white-60">30-day pilot</div>
-                </div>
-                <div className="kit-text-center">
-                  <div className="kit-text-2xl kit-font-bold kit-text-brand">Credit toward annual</div>
-                  <div className="kit-text-sm kit-text-white-60">If you continue after pilot</div>
-                </div>
-              </div>
-              <a href="#get-kit"><Button className="kit-text-lg kit-px-8 kit-py-4">Book 15-min ROI Audit</Button></a>
-              <p className="kit-mt-3 kit-text-sm kit-text-white-60">5 pilot slots left this month • 20% lift guarantee</p>
+            <Glass className="kit-p-8 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent">
+              <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-mb-4">30‑day pilot—lift booked & shown inquiries or you don't pay</h2>
+              <a href="#get-kit">
+                <Button className="kit-text-lg kit-px-8 kit-py-4 kit-mt-4">
+                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
+                </Button>
+              </a>
             </Glass>
           </div>
         </Section>
 
         <GradientDivider />
 
-        {/* Lead form + proof */}
-        <Section id="get-kit" className="kit-py-10 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1600">
-          <div className="kit-grid kit-grid-cols-1 kit-gap-6 kit-md-grid-cols-5">
-            {/* Form - Client Component */}
-            <KitLeadForm />
-
-            {/* Proof cards - Server rendered */}
-            <div className="kit-md-col-span-2 kit-grid kit-gap-4">
-              <Glass className="kit-p-6 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-900">
-                <div className="kit-text-sm kit-text-white-80">What happens next</div>
-                <ul className="kit-mt-2 kit-list-disc kit-pl-5 kit-text-sm kit-text-white-70">
-                  <li>Instant access to the calculator sheet and 7 scripts</li>
-                  <li>Thank-you page with calendar to book your 15-min ROI audit</li>
-                  <li>We run a 7-day baseline and show your before/after stat card</li>
-                </ul>
-              </Glass>
-              <Glass className="kit-p-6 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-1000 kit-border kit-border-amber kit-border-opacity-30 kit-bg-gradient-to-r kit-from-amber kit-from-opacity-5 kit-to-transparent">
-                <div className="kit-text-sm kit-text-white-80">Pilot Availability</div>
-                <div className="kit-mt-1 kit-text-lg kit-font-bold kit-text-white">5 pilot spots this month</div>
-                <div className="kit-mt-2 kit-text-xs kit-text-amber">⚡ Limited availability</div>
-              </Glass>
-            </div>
-          </div>
-        </Section>
-
-        {/* Vertical Timeline - 7-Day Steps */}
-        <Section className="kit-py-14 kit-animate-fade-in-up kit-animate-delay-1800">
-          <h3 className="kit-text-center kit-text-2xl kit-font-bold kit-text-white kit-animate-fade-in-up kit-mb-12">Measure Your Lift in 7 Days</h3>
+        {/* 7-Day Baseline Plan */}
+        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1300">
           <div className="kit-mx-auto kit-max-w-4xl">
-            <div className="kit-relative">
-              {/* Timeline line */}
-              <div className="kit-absolute kit-left-8 kit-top-0 kit-bottom-0 kit-w-0.5 kit-bg-white-20 kit-hidden kit-md-block"></div>
-              
-              <div className="kit-space-y-8">
-                {TIMELINE_STEPS.map((step, i) => (
-                  <div key={i} className={`kit-flex kit-items-start kit-gap-6 kit-animate-fade-in-up kit-hover-lift kit-animate-delay-${1900 + (i * 100)}`}>
-                    {/* Step number with icon */}
-                    <div className="kit-relative kit-flex-shrink-0">
-                      <div className="kit-grid kit-h-16 kit-w-16 kit-place-items-center kit-rounded-full kit-bg-brand kit-font-bold kit-text-white kit-text-lg kit-animate-bounce-in kit-border-4 kit-border-white-10">
-                        <div className="kit-text-2xl">{step.icon}</div>
-                      </div>
-                      {/* Timeline connector */}
-                      <div className="kit-absolute kit-left-1/2 kit-top-full kit-w-0.5 kit-h-8 kit-bg-white-20 kit-transform kit-translate-x-1/2 kit-hidden kit-md-block"></div>
-                    </div>
-                    
-                    {/* Content */}
-                    <div className="kit-flex-1 kit-pt-2">
-                      <h4 className="kit-text-lg kit-font-semibold kit-text-white kit-mb-2">{step.step}. {step.title}</h4>
-                      <p className="kit-text-white-70">{step.description}</p>
-                    </div>
+            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">What We Measure in 7 Days</h2>
+            <div className="kit-grid kit-gap-4">
+              {BASELINE_CHECKLIST.map((item, index) => (
+                <Glass key={index} className="kit-p-4 kit-hover-lift">
+                  <div className="kit-flex kit-items-center kit-gap-3">
+                    <div className="kit-text-lg kit-text-brand">✓</div>
+                    <div className="kit-text-lg kit-mr-2">{item.icon}</div>
+                    <p className="kit-text-white-80">{item.text}</p>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* FAQ Section */}
-        <Section className="kit-py-14 kit-animate-fade-in-up kit-animate-delay-2000">
-          <div className="kit-mx-auto kit-max-w-4xl">
-            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Frequently Asked Questions</h2>
-            <div className="kit-grid kit-gap-6">
-              {FAQ_ITEMS.map((item, index) => (
-                <Glass key={index} className="kit-p-6 kit-hover-lift">
-                  <h3 className="kit-text-lg kit-font-semibold kit-text-white kit-mb-3">{item.question}</h3>
-                  <p className="kit-text-white-70">{item.answer}</p>
                 </Glass>
               ))}
             </div>
-            <div className="kit-mt-8 kit-text-center">
-              <a href="#get-kit"><Button className="kit-text-lg kit-px-8 kit-py-4">Book 15-min ROI Audit</Button></a>
-              <p className="kit-mt-3 kit-text-sm kit-text-white-60">5 pilot slots left this month • 20% lift guarantee</p>
+          </div>
+        </Section>
+
+        <GradientDivider />
+
+        {/* Pricing (moved to bottom) */}
+        <Section className="kit-py-16 kit-md-py-20 kit-animate-fade-in-up kit-animate-delay-1400">
+          <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
+            <Glass className="kit-p-10 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent">
+              <h2 className="kit-text-3xl kit-font-bold kit-text-white kit-mb-6">30-Day Pilot</h2>
+              <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-2">$2,997</div>
+              <p className="kit-text-lg kit-text-white-70 kit-mb-6">→ credited to annual</p>
+              
+              <div className="kit-flex kit-flex-wrap kit-justify-center kit-gap-3 kit-mb-8">
+                <Badge className="kit-bg-green-500 kit-text-white">✅ 30-day guarantee</Badge>
+                <ScarcityBadge isUrgent={isUrgent}>
+                  {slotsLeft} pilot slots left this month
+                </ScarcityBadge>
+              </div>
+              
+              <a href="#get-kit">
+                <Button className="kit-text-lg kit-px-8 kit-py-4">
+                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
+                </Button>
+              </a>
+            </Glass>
+          </div>
+        </Section>
+
+        <GradientDivider />
+
+        {/* FAQ Section */}
+        <Section className="kit-py-14 kit-animate-fade-in-up kit-animate-delay-1500">
+          <div className="kit-mx-auto kit-max-w-4xl">
+            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Frequently Asked Questions</h2>
+            <div className="kit-space-y-4">
+              {FAQ_ITEMS.map((item, index) => (
+                <details key={index} className="kit-glass kit-overflow-hidden kit-transition-all kit-duration-300" open={index === 0}>
+                  <summary className="kit-w-full kit-text-left kit-p-6 kit-flex kit-items-center kit-justify-between kit-hover-lift kit-cursor-pointer">
+                    <div className="kit-flex kit-items-center kit-gap-3">
+                      {index === 0 && <span className="kit-text-red-400">🛡</span>}
+                      <h3 className="kit-text-lg kit-font-semibold kit-text-white">{item.question}</h3>
+                    </div>
+                    <span className="kit-text-2xl kit-text-white-70 kit-transition-transform kit-duration-300">+</span>
+                  </summary>
+                  <div className="kit-px-6 kit-pb-6 kit-text-white-70">{item.answer}</div>
+                </details>
+              ))}
             </div>
           </div>
         </Section>
 
-        {/* Floating Sticky CTA - Mobile */}
-        <div className="kit-fixed kit-bottom-4 kit-left-4 kit-right-4 kit-z-50 kit-md-hidden">
-          <a href="#get-kit">
-            <Button className="kit-w-full kit-py-4 kit-text-lg kit-shadow-lg">Book 15-min ROI Audit</Button>
-          </a>
+        {/* Lead Form */}
+        <Section id="get-kit" className="kit-py-10 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1600">
+          <div className="kit-mx-auto kit-max-w-2xl">
+            <KitLeadForm />
+          </div>
+        </Section>
+
+        {/* Sticky Footer CTA */}
+        <div className="kit-fixed kit-bottom-0 kit-left-0 kit-right-0 kit-z-50 kit-bg-black kit-bg-opacity-90 kit-backdrop-blur-sm kit-border-t kit-border-white-10">
+          <div className="kit-p-4">
+            <div className="kit-flex kit-items-center kit-justify-between kit-max-w-4xl kit-mx-auto">
+              <div className="kit-text-sm kit-text-white-70">
+                ⚡ {slotsLeft} slots left this month · 30-day guarantee
+              </div>
+              <a href="#get-kit">
+                <Button className="kit-text-sm kit-px-6 kit-py-2">
+                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
+                </Button>
+              </a>
+            </div>
+          </div>
         </div>
 
-        {/* Floating Sticky CTA - Desktop */}
-        <div className="kit-fixed kit-top-1/2 kit-right-4 kit-transform kit-translate-y-1/2 kit-z-50 kit-hidden kit-lg-block">
-          <a href="#get-kit">
-            <Button className="kit-py-6 kit-px-4 kit-text-lg kit-shadow-lg kit-writing-mode-vertical kit-writing-mode-vertical-rl">
-              Book 15-min ROI Audit
-            </Button>
-          </a>
-        </div>
-
-        <footer className="kit-pb-12 kit-pt-6 kit-text-center kit-text-sm kit-text-white-50">
+        <footer className="kit-pb-20 kit-pt-6 kit-text-center kit-text-sm kit-text-white-50">
           © {new Date().getFullYear()} AI FrontDesk · <a href="#" className="kit-link">Privacy</a> · <a href="#" className="kit-link">Terms</a> · <a href="#" className="kit-link">Contact</a>
         </footer>
       </main>

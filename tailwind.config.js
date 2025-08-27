@@ -25,6 +25,35 @@ module.exports = {
           400: '#6ea4ff',
           500: '#4c8dff',
         },
+        // Map to CSS variables for consistency
+        calls: 'var(--color-calls)',
+        chats: 'var(--color-chats)',
+        bookings: 'var(--color-bookings)',
+        escalations: 'var(--color-escalations)',
+        success: 'var(--success-color)',
+        warning: 'var(--warning-color)',
+        error: 'var(--error-color)',
+        info: 'var(--info-color)',
+      },
+      backgroundColor: {
+        'card': 'var(--card-bg)',
+        'panel': 'var(--bg-color)',
+      },
+      textColor: {
+        'primary': 'var(--text-primary)',
+        'secondary': 'var(--text-secondary)',
+      },
+      borderColor: {
+        'default': 'var(--border-color)',
+      },
+      boxShadow: {
+        'sm': 'var(--shadow-sm)',
+        'md': 'var(--shadow-md)',
+        'lg': 'var(--shadow-lg)',
+        'xl': 'var(--shadow-xl)',
+      },
+      fontFamily: {
+        'inter': ['Inter', 'system-ui', 'Avenir', 'Helvetica', 'Arial', 'sans-serif'],
       },
     },
   },
