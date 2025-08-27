@@ -528,6 +528,30 @@ body:has(.kit-page) {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2) !important;
 }
 
+/* ===== GLOWING CONTOUR ANIMATIONS ===== */
+
+/* Attention glow for CTAs and important elements */
+@keyframes kitAttentionGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 5px rgba(76, 141, 255, 0.3),
+      0 0 10px rgba(76, 141, 255, 0.2),
+      0 0 15px rgba(76, 141, 255, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 10px rgba(76, 141, 255, 0.5),
+      0 0 20px rgba(76, 141, 255, 0.3),
+      0 0 30px rgba(76, 141, 255, 0.2);
+  }
+}
+
+/* CTA button glow */
+.kit-cta-glow {
+  animation: kitAttentionGlow 2s ease-in-out infinite;
+  border: 2px solid rgba(76, 141, 255, 0.3);
+}
+
 /* Accessibility - respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .kit-animate-fade-in-up,
@@ -537,7 +561,8 @@ body:has(.kit-page) {
   .kit-animate-scale-in,
   .kit-animate-bounce-in,
   .kit-hover-lift:hover,
-  .kit-glass:hover {
+  .kit-glass:hover,
+  .kit-cta-glow {
     animation: none !important;
     transform: none !important;
     transition: none !important;

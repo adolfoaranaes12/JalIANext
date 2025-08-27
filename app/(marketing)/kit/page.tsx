@@ -104,7 +104,7 @@ const Badge = ({ children, className }: { children: React.ReactNode; className?:
 const ScarcityBadge = ({ children, isUrgent = false }: { children: React.ReactNode; isUrgent?: boolean }) => (
   <div className={cn(
     "kit-inline-flex kit-items-center kit-gap-2 kit-text-white kit-px-4 kit-py-2 kit-rounded-full kit-text-sm kit-font-semibold kit-shadow-lg",
-    isUrgent ? "kit-bg-gradient-to-r kit-from-red-500 kit-to-orange-500 kit-animate-pulse" : "kit-bg-gradient-to-r kit-from-amber-500 kit-to-orange-500"
+    isUrgent ? "kit-bg-gradient-to-r kit-from-red-500 kit-to-orange-500 kit-scarcity-urgent" : "kit-bg-gradient-to-r kit-from-amber-500 kit-to-orange-500 kit-scarcity-warning"
   )}>
     <span className="kit-text-lg">⚡</span>
     {children}
@@ -213,7 +213,7 @@ export default function KitPage() {
             </p>
             <div className="kit-mt-6">
               <a href="#get-kit">
-                <Button className="kit-text-lg kit-px-8 kit-py-4">
+                <Button className="kit-text-lg kit-px-8 kit-py-4 kit-cta-glow">
                   Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
                 </Button>
               </a>
@@ -295,7 +295,7 @@ export default function KitPage() {
             <Glass className="kit-p-8 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent">
               <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-mb-4">30‑day pilot—lift booked & shown inquiries or you don't pay</h2>
               <a href="#get-kit">
-                <Button className="kit-text-lg kit-px-8 kit-py-4 kit-mt-4">
+                <Button className="kit-text-lg kit-px-8 kit-py-4 kit-mt-4 kit-cta-glow">
                   Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
                 </Button>
               </a>
@@ -308,20 +308,20 @@ export default function KitPage() {
         {/* Pricing (moved to bottom) */}
         <Section className="kit-py-16 kit-md-py-20 kit-animate-fade-in-up kit-animate-delay-1400">
           <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
-            <Glass className="kit-p-10 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent">
+            <Glass className="kit-p-10 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent kit-glow-border">
               <h2 className="kit-text-3xl kit-font-bold kit-text-white kit-mb-6">30-Day Pilot</h2>
-              <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-2">$2,997</div>
+              <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-2 kit-glow-attention">$2,997</div>
               <p className="kit-text-lg kit-text-white-70 kit-mb-6">→ credited to annual</p>
               
               <div className="kit-flex kit-flex-wrap kit-justify-center kit-gap-3 kit-mb-8">
-                <Badge className="kit-bg-green-500 kit-text-white">✅ 30-day guarantee</Badge>
+                <Badge className="kit-bg-green-500 kit-text-white kit-guarantee-glow">✅ 30-day guarantee</Badge>
                 <ScarcityBadge isUrgent={isUrgent}>
                   {slotsLeft} pilot slots left this month
                 </ScarcityBadge>
               </div>
               
               <a href="#get-kit">
-                <Button className="kit-text-lg kit-px-8 kit-py-4">
+                <Button className="kit-text-lg kit-px-8 kit-py-4 kit-cta-glow">
                   Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
                 </Button>
               </a>
@@ -337,7 +337,7 @@ export default function KitPage() {
             <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Frequently Asked Questions</h2>
             <div className="kit-space-y-4">
               {FAQ_ITEMS.map((item, index) => (
-                <details key={index} className="kit-glass kit-overflow-hidden kit-transition-all kit-duration-300" open={index === 0}>
+                <details key={index} className={cn("kit-glass kit-overflow-hidden kit-transition-all kit-duration-300", index === 0 && "kit-glow-attention")} open={index === 0}>
                   <summary className="kit-w-full kit-text-left kit-p-6 kit-flex kit-items-center kit-justify-between kit-hover-lift kit-cursor-pointer">
                     <div className="kit-flex kit-items-center kit-gap-3">
                       {index === 0 && <span className="kit-text-red-400">🛡</span>}
@@ -360,14 +360,18 @@ export default function KitPage() {
         </Section>
 
         {/* Sticky Footer CTA */}
-        <div className="kit-fixed kit-bottom-0 kit-left-0 kit-right-0 kit-z-50 kit-bg-black kit-bg-opacity-90 kit-backdrop-blur-sm kit-border-t kit-border-white-10">
+        <div className="kit-fixed kit-bottom-0 kit-left-0 kit-right-0 kit-z-50 kit-bg-black kit-bg-opacity-90 kit-backdrop-blur-sm kit-border-t kit-border-white-10 kit-glow-attention">
           <div className="kit-p-4">
             <div className="kit-flex kit-items-center kit-justify-between kit-max-w-4xl kit-mx-auto">
-              <div className="kit-text-sm kit-text-white-70">
-                ⚡ {slotsLeft} slots left this month · 30-day guarantee
+              <div className={cn(
+                "kit-text-sm kit-text-white-70 kit-flex kit-items-center kit-gap-2",
+                isUrgent && "kit-text-amber kit-font-semibold"
+              )}>
+                <span className={cn("kit-text-lg", isUrgent && "kit-animate-pulse")}>⚡</span>
+                {slotsLeft} slots left this month · 30-day guarantee
               </div>
               <a href="#get-kit">
-                <Button className="kit-text-sm kit-px-6 kit-py-2">
+                <Button className="kit-text-sm kit-px-6 kit-py-2 kit-cta-glow">
                   Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
                 </Button>
               </a>

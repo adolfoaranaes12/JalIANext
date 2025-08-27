@@ -44,7 +44,7 @@ const Input = (
 )
 
 const ScarcityBadge = ({ children }: { children: React.ReactNode }) => (
-  <div className="kit-inline-flex kit-items-center kit-gap-2 kit-bg-gradient-to-r kit-from-red-500 kit-to-orange-500 kit-text-white kit-px-3 kit-py-1 kit-rounded-full kit-text-xs kit-font-semibold kit-shadow-md kit-animate-pulse">
+  <div className="kit-inline-flex kit-items-center kit-gap-2 kit-bg-gradient-to-r kit-from-red-500 kit-to-orange-500 kit-text-white kit-px-3 kit-py-1 kit-rounded-full kit-text-xs kit-font-semibold kit-shadow-md kit-scarcity-urgent">
     <span className="kit-text-sm">⚡</span>
     {children}
   </div>
@@ -170,7 +170,7 @@ export default function KitLeadForm() {
           <div className="kit-flex kit-items-center kit-gap-3 kit-mb-3">
             <Button 
               type="submit" 
-              className={`kit-flex-1 kit-sm-w-auto ${isSuccess ? 'kit-success-pulse' : ''}`}
+              className={`kit-flex-1 kit-sm-w-auto kit-cta-glow ${isSuccess ? 'kit-success-pulse' : ''}`}
             >
               {isSubmitting ? 'Submitting...' : isSuccess ? 'Success! Redirecting... ✓' : 'Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit'}
             </Button>
