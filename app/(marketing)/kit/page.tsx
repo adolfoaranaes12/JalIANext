@@ -11,6 +11,8 @@ import KitPageWrapper from './_client/KitPageWrapper'
 import StatCard from '@/components/StatCard'
 import SpeedWins from './sections/SpeedWins'
 import HowItWorks from './sections/HowItWorks'
+import PilotOffer from './sections/PilotOffer'
+import FAQ from './sections/FAQ'
 
 // Scarcity logic & helpers
 const SCARCITY_CONFIG = {
@@ -262,68 +264,13 @@ export default function KitPage() {
 
         <GradientDivider />
 
-        {/* Offer strip */}
-        <Section className="kit-py-12 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1200">
-          <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
-            <Glass className="kit-p-8 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent">
-              <h2 className="kit-text-2xl kit-font-bold kit-text-white kit-mb-4">30‑day pilot—lift booked & shown inquiries or you don't pay</h2>
-              <a href="#get-kit">
-                <Button className="kit-text-lg kit-px-8 kit-py-4 kit-mt-4 kit-cta-glow">
-                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
-                </Button>
-              </a>
-            </Glass>
-          </div>
-        </Section>
-
-        <GradientDivider />
-
-        {/* Pricing (moved to bottom) */}
-        <Section className="kit-py-16 kit-md-py-20 kit-animate-fade-in-up kit-animate-delay-1400">
-          <div className="kit-mx-auto kit-max-w-4xl kit-text-center">
-            <Glass className="kit-p-10 kit-hover-lift kit-border kit-border-brand kit-border-opacity-30 kit-bg-gradient-to-r kit-from-brand kit-from-opacity-5 kit-to-transparent kit-glow-border">
-              <h2 className="kit-text-3xl kit-font-bold kit-text-white kit-mb-6">30-Day Pilot</h2>
-              <div className="kit-text-4xl kit-font-bold kit-text-brand kit-mb-2 kit-glow-attention">$2,997</div>
-              <p className="kit-text-lg kit-text-white-70 kit-mb-6">→ credited to annual</p>
-              
-              <div className="kit-flex kit-flex-wrap kit-justify-center kit-gap-3 kit-mb-8">
-                <Badge className="kit-bg-green-500 kit-text-white kit-guarantee-glow">✅ 30-day guarantee</Badge>
-                <ScarcityBadge isUrgent={isUrgent}>
-                  {slotsLeft} pilot slots left this month
-                </ScarcityBadge>
-              </div>
-              
-              <a href="#get-kit">
-                <Button className="kit-text-lg kit-px-8 kit-py-4 kit-cta-glow">
-                  Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit
-                </Button>
-              </a>
-            </Glass>
-          </div>
-        </Section>
+        {/* Unified Pilot Offer */}
+        <PilotOffer slotsLeft={slotsLeft} isUrgent={isUrgent} />
 
         <GradientDivider />
 
         {/* FAQ Section */}
-        <Section className="kit-py-14 kit-animate-fade-in-up kit-animate-delay-1500">
-          <div className="kit-mx-auto kit-max-w-4xl">
-            <h2 className="kit-text-center kit-text-3xl kit-font-bold kit-text-white kit-mb-12">Frequently Asked Questions</h2>
-            <div className="kit-space-y-4">
-              {FAQ_ITEMS.map((item, index) => (
-                <details key={index} className={cn("kit-glass kit-overflow-hidden kit-transition-all kit-duration-300", index === 0 && "kit-glow-attention")} open={index === 0}>
-                  <summary className="kit-w-full kit-text-left kit-p-6 kit-flex kit-items-center kit-justify-between kit-hover-lift kit-cursor-pointer">
-                    <div className="kit-flex kit-items-center kit-gap-3">
-                      {index === 0 && <span className="kit-text-red-400">🛡</span>}
-                      <h3 className="kit-text-lg kit-font-semibold kit-text-white">{item.question}</h3>
-                    </div>
-                    <span className="kit-text-2xl kit-text-white-70 kit-transition-transform kit-duration-300">+</span>
-                  </summary>
-                  <div className="kit-px-6 kit-pb-6 kit-text-white-70">{item.answer}</div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </Section>
+        <FAQ items={FAQ_ITEMS} />
 
         {/* Lead Form */}
         <Section id="get-kit" className="kit-py-10 kit-md-py-16 kit-animate-fade-in-up kit-animate-delay-1600">
