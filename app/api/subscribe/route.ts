@@ -20,12 +20,24 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validatedData = subscribeSchema.parse(body);
 
-    // Insert lead into Supabase
-    const { data: lead, error: insertError } = await supabase
-      .from('leads')
-      .insert([validatedData])
-      .select()
-      .single();
+    let lead;
+    let insertError = null;
+
+    if (!supabase) {
+      // Mock response for development
+      lead = { id: 'mock-id' };
+      console.log('Mock lead created:', validatedData);
+    } else {
+      // Real Supabase insert
+      const result = await supabase
+        .from('leads')
+        .insert([validatedData])
+        .select()
+        .single();
+      
+      lead = result.data;
+      insertError = result.error;
+    }
 
     if (insertError) {
       console.error('Error inserting lead:', insertError);

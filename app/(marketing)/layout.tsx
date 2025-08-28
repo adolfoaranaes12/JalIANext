@@ -42,15 +42,8 @@ function ThemeScript() {
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <head><ThemeScript /></head>
-      <body>
-        <MuiRegistry>
-          <Header />
-          {children}
-          <Footer />
-        </MuiRegistry>
-      </body>
-    </html>
+    <>
+      {children}
+    </>
   );
 }

@@ -28,7 +28,7 @@
 }
 
 /* Dark theme overrides for tokens */
-.dark-theme {
+.dark {
   --color-brand-primary: #5a67d8;
   --color-brand-secondary: #a78bfa;
   --color-accent-success: #38b2ac;

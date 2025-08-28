@@ -1,9 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.SUPABASE_URL!;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY!;
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Only create real client if properly configured
+const isConfigured = supabaseUrl && supabaseAnonKey && 
+  !supabaseUrl.includes('your_supabase_url_here') && 
+  !supabaseAnonKey.includes('your_supabase_anon_key_here');
+
+export const supabase = isConfigured 
+  ? createClient(supabaseUrl, supabaseAnonKey)
+  : null;
 
 export type Lead = {
   id?: string;

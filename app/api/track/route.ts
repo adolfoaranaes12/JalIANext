@@ -13,9 +13,19 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validatedData = trackSchema.parse(body);
 
-    const { error } = await supabase
-      .from('funnel_events')
-      .insert([validatedData]);
+    let error = null;
+
+    if (!supabase) {
+      // Mock response for development
+      console.log('Mock event tracked:', validatedData);
+    } else {
+      // Real Supabase insert
+      const result = await supabase
+        .from('funnel_events')
+        .insert([validatedData]);
+      
+      error = result.error;
+    }
 
     if (error) {
       console.error('Error tracking event:', error);

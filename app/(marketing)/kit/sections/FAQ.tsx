@@ -54,17 +54,25 @@ export default function FAQ({ items }: FAQProps) {
                     {index === 0 && <span className="kit-text-red-400">🛡</span>}
                     <h3 className="kit-text-lg kit-font-semibold kit-text-white">{item.question}</h3>
                   </div>
-                  <span className="kit-text-2xl kit-text-white-70 kit-transition-all kit-duration-300 kit-font-mono">
-                    {isOpen ? "×" : "+"}
+                  <span className="kit-text-2xl kit-text-white-70 kit-transition-all kit-duration-300 kit-font-mono kit-w-6 kit-h-6 kit-flex kit-items-center kit-justify-center">
+                    <span className={cn(
+                      "kit-transition-all kit-duration-300 kit-transform kit-origin-center",
+                      isOpen ? "kit-rotate-45 kit-scale-110" : "kit-rotate-0 kit-scale-100"
+                    )}>
+                      {isOpen ? "×" : "+"}
+                    </span>
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="kit-px-6 kit-pb-8 kit-pt-2 kit-text-white-70 kit-animate-fade-in">
+                <div className={cn(
+                  "kit-overflow-hidden kit-transition-all kit-duration-300",
+                  isOpen ? "kit-max-h-96 kit-opacity-100" : "kit-max-h-0 kit-opacity-0"
+                )}>
+                  <div className="kit-px-6 kit-pb-8 kit-pt-2 kit-text-white-70">
                     <div className="kit-border-t kit-border-white-10 kit-pt-6 kit-leading-relaxed">
                       {item.answer}
                     </div>
                   </div>
-                )}
+                </div>
               </Glass>
             )
           })}

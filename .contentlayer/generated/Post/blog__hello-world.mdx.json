@@ -1,0 +1,27 @@
+{
+  "title": "Hello World with Contentlayer",
+  "description": "First MDX post powered by Contentlayer",
+  "date": "2025-01-20T00:00:00.000Z",
+  "author": "Team",
+  "tags": [
+    "intro",
+    "contentlayer"
+  ],
+  "cover": "/images/hero-dashboard.png",
+  "featured": true,
+  "body": {
+    "raw": "\n## Welcome to AI Frontdesk Blog\n\nThis is our first MDX post rendered with nice typography and subtle animations. We're excited to share insights about AI-powered customer service and automation.\n\n### What we'll cover\n\n- **AI Customer Service**: How artificial intelligence is transforming customer support\n- **Automation Benefits**: Real-world examples of efficiency gains\n- **Implementation Tips**: Best practices for deploying AI solutions\n\n### Getting Started\n\nHere's a simple code example of how we structure our AI responses:\n\n```javascript\nconst aiResponse = {\n  intent: \"customer_support\",\n  confidence: 0.95,\n  response: \"I understand you're having trouble with your account. Let me help you resolve this.\"\n};\n```\n\n### Next Steps\n\nStay tuned for more articles about:\n- Case studies from our clients\n- Technical deep-dives into our platform\n- Industry trends and insights\n\nWe're committed to sharing valuable content that helps businesses leverage AI for better customer experiences.\n",
+    "code": "var Component=(()=>{var h=Object.create;var o=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var p=Object.getOwnPropertyNames;var m=Object.getPrototypeOf,g=Object.prototype.hasOwnProperty;var f=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),w=(t,e)=>{for(var r in e)o(t,r,{get:e[r],enumerable:!0})},l=(t,e,r,s)=>{if(e&&typeof e==\"object\"||typeof e==\"function\")for(let i of p(e))!g.call(t,i)&&i!==r&&o(t,i,{get:()=>e[i],enumerable:!(s=u(e,i))||s.enumerable});return t};var x=(t,e,r)=>(r=t!=null?h(m(t)):{},l(e||!t||!t.__esModule?o(r,\"default\",{value:t,enumerable:!0}):r,t)),y=t=>l(o({},\"__esModule\",{value:!0}),t);var a=f((A,c)=>{c.exports=_jsx_runtime});var j={};w(j,{default:()=>I,frontmatter:()=>b});var n=x(a()),b={title:\"Hello World with Contentlayer\",description:\"First MDX post powered by Contentlayer\",date:\"2025-01-20\",author:\"Team\",tags:[\"intro\",\"contentlayer\"],featured:!0,cover:\"/images/hero-dashboard.png\"};function d(t){let e=Object.assign({h2:\"h2\",a:\"a\",p:\"p\",h3:\"h3\",ul:\"ul\",li:\"li\",strong:\"strong\",pre:\"pre\",code:\"code\"},t.components);return(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(e.h2,{id:\"welcome-to-ai-frontdesk-blog\",children:(0,n.jsx)(e.a,{href:\"#welcome-to-ai-frontdesk-blog\",children:\"Welcome to AI Frontdesk Blog\"})}),`\n`,(0,n.jsx)(e.p,{children:\"This is our first MDX post rendered with nice typography and subtle animations. We're excited to share insights about AI-powered customer service and automation.\"}),`\n`,(0,n.jsx)(e.h3,{id:\"what-well-cover\",children:(0,n.jsx)(e.a,{href:\"#what-well-cover\",children:\"What we'll cover\"})}),`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"AI Customer Service\"}),\": How artificial intelligence is transforming customer support\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Automation Benefits\"}),\": Real-world examples of efficiency gains\"]}),`\n`,(0,n.jsxs)(e.li,{children:[(0,n.jsx)(e.strong,{children:\"Implementation Tips\"}),\": Best practices for deploying AI solutions\"]}),`\n`]}),`\n`,(0,n.jsx)(e.h3,{id:\"getting-started\",children:(0,n.jsx)(e.a,{href:\"#getting-started\",children:\"Getting Started\"})}),`\n`,(0,n.jsx)(e.p,{children:\"Here's a simple code example of how we structure our AI responses:\"}),`\n`,(0,n.jsx)(e.pre,{children:(0,n.jsx)(e.code,{className:\"language-javascript\",children:`const aiResponse = {\n  intent: \"customer_support\",\n  confidence: 0.95,\n  response: \"I understand you're having trouble with your account. Let me help you resolve this.\"\n};\n`})}),`\n`,(0,n.jsx)(e.h3,{id:\"next-steps\",children:(0,n.jsx)(e.a,{href:\"#next-steps\",children:\"Next Steps\"})}),`\n`,(0,n.jsx)(e.p,{children:\"Stay tuned for more articles about:\"}),`\n`,(0,n.jsxs)(e.ul,{children:[`\n`,(0,n.jsx)(e.li,{children:\"Case studies from our clients\"}),`\n`,(0,n.jsx)(e.li,{children:\"Technical deep-dives into our platform\"}),`\n`,(0,n.jsx)(e.li,{children:\"Industry trends and insights\"}),`\n`]}),`\n`,(0,n.jsx)(e.p,{children:\"We're committed to sharing valuable content that helps businesses leverage AI for better customer experiences.\"})]})}function v(t={}){let{wrapper:e}=t.components||{};return e?(0,n.jsx)(e,Object.assign({},t,{children:(0,n.jsx)(d,t)})):d(t)}var I=v;return y(j);})();\n;return Component;"
+  },
+  "_id": "blog/hello-world.mdx",
+  "_raw": {
+    "sourceFilePath": "blog/hello-world.mdx",
+    "sourceFileName": "hello-world.mdx",
+    "sourceFileDir": "blog",
+    "contentType": "mdx",
+    "flattenedPath": "blog/hello-world"
+  },
+  "type": "Post",
+  "slug": "hello-world",
+  "url": "/blog/hello-world"
+}

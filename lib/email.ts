@@ -1,8 +1,17 @@
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resendApiKey = process.env.RESEND_API_KEY;
+const resend = resendApiKey && !resendApiKey.includes('your_resend_api_key_here') 
+  ? new Resend(resendApiKey) 
+  : null;
 
 export async function sendKitEmail(email: string, name: string) {
+  // If Resend is not configured, just log and return success
+  if (!resend) {
+    console.log(`Mock email sent to ${email} for ${name}`);
+    return { id: 'mock-email-id' };
+  }
+
   const googleSheetUrl = process.env.GOOGLE_SHEET_KIT_URL;
   const loomUrl = process.env.LOOM_URL;
   const scriptsUrl = `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/kit/scripts`;

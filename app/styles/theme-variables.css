@@ -53,7 +53,7 @@
 }
 
 /* Dark theme */
-.dark-theme {
+.dark {
   --primary-color: #60a5fa;
   --primary-light: #93c5fd;
   --primary-dark: #3b82f6;
@@ -204,7 +204,7 @@
 }
 
 /* Dark theme semantic colors */
-.dark-theme {
+.dark {
   --color-calls: #8b5cf6;
   --color-chats: #34d399;
   --color-bookings: #fbbf24;
@@ -328,7 +328,7 @@
 }
 
 /* Dark theme analytics colors */
-.dark-theme {
+.dark {
   --color-volume: #4a9eff;
   --color-efficiency: #4ade80;
   --color-outcome: #a855f7;

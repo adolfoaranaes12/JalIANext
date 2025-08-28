@@ -1,1 +1,14 @@
-export default function robots(){return{rules:[{userAgent:'*',allow:'/'}],sitemap:'https://example.com/sitemap.xml'};}
+export default function robots() {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aifrontdesk.com'
+  
+  return {
+    rules: [
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/api/', '/admin/'],
+      },
+    ],
+    sitemap: `${baseUrl}/sitemap.xml`,
+  }
+}

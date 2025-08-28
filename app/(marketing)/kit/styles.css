@@ -8,7 +8,30 @@
   box-sizing: border-box !important;
   margin: 0 !important;
   padding: 0 !important;
-  transition: none !important;
+}
+
+/* Allow animations and transitions for kit components */
+.kit-animate-fade-in-up,
+.kit-animate-fade-in,
+.kit-animate-slide-in-left,
+.kit-animate-slide-in-right,
+.kit-animate-scale-in,
+.kit-animate-bounce-in,
+.kit-animate-pulse,
+.kit-animate-shimmer,
+.kit-animate-float,
+.kit-animate-glow,
+.kit-hover-lift,
+.kit-hover-scale,
+.kit-hover-glow,
+.kit-glass,
+.kit-input,
+.kit-toggle,
+.kit-button,
+.kit-transition-all,
+.kit-transition-colors,
+.kit-transition-transform {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 /* Force kit page background and colors */
@@ -1110,8 +1133,40 @@ body:has(.kit-page) {
   max-height: 24rem !important;
 }
 
+.kit-opacity-0 {
+  opacity: 0 !important;
+}
+
+.kit-opacity-100 {
+  opacity: 1 !important;
+}
+
 .kit-rotate-45 {
   transform: rotate(45deg) !important;
+}
+
+.kit-rotate-0 {
+  transform: rotate(0deg) !important;
+}
+
+.kit-scale-100 {
+  transform: scale(1) !important;
+}
+
+.kit-scale-110 {
+  transform: scale(1.1) !important;
+}
+
+.kit-w-6 {
+  width: 1.5rem !important;
+}
+
+.kit-h-6 {
+  height: 1.5rem !important;
+}
+
+.kit-origin-center {
+  transform-origin: center !important;
 }
 
 .kit-writing-mode-vertical {
@@ -1199,6 +1254,10 @@ body:has(.kit-page) {
 
 .kit-animate-delay-800 {
   animation-delay: 0.8s;
+}
+
+.kit-animate-delay-1500 {
+  animation-delay: 1.5s;
 }
 
 /* Hover animations */
@@ -1579,10 +1638,6 @@ body:has(.kit-page) {
 }
 
 /* FAQ Animation Classes */
-.kit-rotate-45 {
-  transform: rotate(45deg) !important;
-}
-
 .kit-animate-fade-in {
   animation: fadeIn 0.3s ease-in-out !important;
 }
