@@ -8,6 +8,9 @@ import {
   jsonLdForOrganization 
 } from '@/lib/seo/jsonld'
 import ParallaxHeader from '@/components/blog/ParallaxHeader'
+import ReadingProgress from '@/components/blog/ReadingProgress'
+import TableOfContents from '@/components/blog/TableOfContents'
+import SocialShare from '@/components/blog/SocialShare'
 
 type Props = { params: { slug: string } }
 
@@ -55,43 +58,108 @@ export default function PostPage({ params }: Props) {
   ]
 
   return (
-    <main className="mx-auto max-w-3xl px-4 md:px-6 pb-16">
-      <ParallaxHeader cover={post.cover} title={post.title} description={post.description} date={post.date} />
-      <article className="prose prose-zinc dark:prose-invert mt-8">
-        {/* Enhanced Article Schema */}
-        <script 
-          type="application/ld+json" 
-          dangerouslySetInnerHTML={{ 
-            __html: JSON.stringify(jsonLdForArticle({
-              title: post.title, 
-              description: post.description, 
-              datePublished: post.date, 
-              url: `https://aifrontdesk.com/blog/${post.slug}`,
-              author: post.author,
-              tags: post.tags,
-              cover: post.cover
-            })) 
-          }} 
-        />
+    <main className="min-h-screen bg-white dark:bg-gray-900">
+      {/* Reading Progress Bar */}
+      <ReadingProgress />
+      
+      {/* Enhanced Header */}
+      <ParallaxHeader 
+        cover={post.cover} 
+        title={post.title} 
+        description={post.description} 
+        date={post.date}
+        author={post.author}
+        readTime="5 min read"
+      />
+      
+      {/* Article Content with Clean Reading Layout */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        {/* Social Share - Compact under hero */}
+        <div className="mb-6">
+          <SocialShare 
+            title={post.title}
+            url={`https://aifrontdesk.com/blog/${post.slug}`}
+            description={post.description}
+          />
+        </div>
         
-        {/* Breadcrumb Schema */}
-        <script 
-          type="application/ld+json" 
-          dangerouslySetInnerHTML={{ 
-            __html: JSON.stringify(jsonLdForBreadcrumbList(breadcrumbs)) 
-          }} 
-        />
+        {/* Two Column Grid Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,720px)_260px] gap-10">
+          {/* Main Reading Column */}
+          <article className="prose prose-lg max-w-none">
+            {/* JSON-LD Schema Blocks - Grouped together */}
+            <script 
+              type="application/ld+json" 
+              dangerouslySetInnerHTML={{ 
+                __html: JSON.stringify(jsonLdForArticle({
+                  title: post.title, 
+                  description: post.description, 
+                  datePublished: post.date, 
+                  url: `https://aifrontdesk.com/blog/${post.slug}`,
+                  author: post.author,
+                  tags: post.tags,
+                  cover: post.cover
+                })) 
+              }} 
+            />
+            
+            <script 
+              type="application/ld+json" 
+              dangerouslySetInnerHTML={{ 
+                __html: JSON.stringify(jsonLdForBreadcrumbList(breadcrumbs)) 
+              }} 
+            />
+            
+            <script 
+              type="application/ld+json" 
+              dangerouslySetInnerHTML={{ 
+                __html: JSON.stringify(jsonLdForOrganization()) 
+              }} 
+            />
+            
+            {/* Enhanced MDX Content */}
+            <div className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-xl shadow-lg border border-gray-200/60 dark:border-gray-700/60 p-6 md:p-8 blog-post-content">
+              <MDXRenderer code={post.body.code} />
+            </div>
+          </article>
+          
+          {/* Table of Contents - Sticky Aside */}
+          <aside className="hidden lg:block">
+            <TableOfContents />
+          </aside>
+        </div>
         
-        {/* Organization Schema */}
-        <script 
-          type="application/ld+json" 
-          dangerouslySetInnerHTML={{ 
-            __html: JSON.stringify(jsonLdForOrganization()) 
-          }} 
-        />
-        
-        <MDXRenderer code={post.body.code} />
-      </article>
+        {/* Article Footer */}
+        <footer className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+              <span>Written by {post.author || 'AI FrontDesk Team'}</span>
+              <span>•</span>
+              <span>{new Date(post.date).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+              })}</span>
+            </div>
+            
+            {post.tags && post.tags.length > 0 && (
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-gray-500 dark:text-gray-400">Tags:</span>
+                <div className="flex flex-wrap gap-2">
+                  {post.tags.map((tag, index) => (
+                    <span 
+                      key={index}
+                      className="px-2 py-1 text-xs font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 rounded-md"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </footer>
+      </div>
     </main>
   )
 }
