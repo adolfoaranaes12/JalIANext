@@ -936,13 +936,99 @@ html, body {
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
+/* Enhanced blog card hover effects */
 .blog-card-inner:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
 }
 
 .dark .blog-card-inner:hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Blog card image zoom effects */
+.blog-card .group-hover\:scale-110 {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.blog-card .group-hover\:scale-\[1\.02\] {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Blog card color transitions */
+.blog-card .group-hover\:text-purple-600,
+.blog-card .group-hover\:text-purple-500,
+.blog-card .group-hover\:text-purple-400 {
+  transition: color 0.3s ease !important;
+}
+
+.blog-card .group-hover\:bg-purple-600 {
+  transition: background-color 0.3s ease !important;
+}
+
+.blog-card .group-hover\:translate-x-1 {
+  transition: transform 0.3s ease !important;
+}
+
+/* Enhanced title hover effect */
+.blog-card:hover h3 {
+  color: #8b5cf6 !important;
+}
+
+.dark .blog-card:hover h3 {
+  color: #a78bfa !important;
+}
+
+/* Blog search enhancements */
+.blog-search-container {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.blog-search-container .backdrop-blur-sm,
+.blog-search-container .backdrop-blur-md,
+.blog-search-container .backdrop-blur-xl {
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.blog-search-container .backdrop-blur-md {
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.blog-search-container .backdrop-blur-xl {
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+
+/* Search dropdown animations */
+.blog-search-container .animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Line clamp utility for search results */
+.line-clamp-2 {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+/* Ensure blog styles don't affect kit page */
+.kit-page .blog-card,
+.kit-page .blog-search-container {
+  display: none !important;
 }
