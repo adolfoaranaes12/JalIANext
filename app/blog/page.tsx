@@ -36,17 +36,24 @@ export default function BlogIndex() {
         }} 
       />
       
-      <header className="mb-8 text-center">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-3">Explore Our Articles</h1>
-        <p className="text-base md:text-lg text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto">
+      <header className="mb-12 text-center">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Explore Our Articles</h1>
+        <p className="text-base md:text-lg text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto mb-8">
           Find the perfect story that resonates with you. Search by title, author, or category.
         </p>
       </header>
 
-      <BlogSearch posts={posts} />
+      <div className="mb-16">
+        <BlogSearch posts={posts} />
+      </div>
       
-      <div className="mt-8">
-        <BlogGrid posts={posts} />
+      <div className="relative">
+        {/* Optional: Subtle divider line */}
+        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-24 h-px bg-gradient-to-r from-transparent via-neutral-300 dark:via-neutral-600 to-transparent"></div>
+        
+        <div className="pt-8">
+          <BlogGrid posts={posts} />
+        </div>
       </div>
     </main>
   )

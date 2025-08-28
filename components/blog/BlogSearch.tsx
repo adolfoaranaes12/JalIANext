@@ -18,7 +18,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
   )
 
   return (
-    <div className="max-w-2xl mx-auto blog-search-container">
+    <div className="w-[35%] max-w-xl mx-auto blog-search-container">
       <div className="relative group">
         {/* Enhanced background with gradient */}
         <div 
@@ -45,44 +45,36 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
           <div style={{
             position: 'absolute',
             top: '50%',
-            left: '1.25rem',
+            left: '0.75rem',
             transform: 'translateY(-50%)',
             pointerEvents: 'none',
-            zIndex: 20
+            zIndex: 20,
+            color: isFocused 
+              ? '#8b5cf6'
+              : '#9ca3af',
+            transition: 'all 0.3s ease'
           }}>
-            <div style={{
-              padding: '0.5rem',
-              borderRadius: '50%',
-              transition: 'all 0.3s ease',
-              background: isFocused 
-                ? 'rgba(139, 92, 246, 0.1)'
-                : 'rgba(243, 244, 246, 0.5)',
-              color: isFocused 
-                ? '#8b5cf6'
-                : '#9ca3af'
-            }}>
-              <MagnifyingGlassIcon style={{ width: '1.25rem', height: '1.25rem' }} />
-            </div>
+            <MagnifyingGlassIcon style={{ width: '1rem', height: '1rem' }} />
           </div>
           
           {/* Enhanced input field */}
-                      <input
-              type="text"
-              placeholder="Search articles by title, author, or category..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onFocus={() => setIsFocused(true)}
-              onBlur={() => setIsFocused(false)}
-              style={{
+          <input
+            type="text"
+            placeholder="Search articles..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+                                        style={{
                 '--placeholder-color': 'var(--text-secondary, #6b7280)',
                 '--border-color': isFocused 
                   ? 'rgba(139, 92, 246, 0.6)'
                   : 'var(--border-color, rgba(229, 231, 235, 0.6))',
                 width: '100%',
-                paddingLeft: '4rem',
-                paddingRight: '1.5rem',
-                paddingTop: '1.25rem',
-                paddingBottom: '1.25rem',
+                paddingLeft: '2.5rem',
+                paddingRight: '2.5rem',
+                paddingTop: '0.75rem',
+                paddingBottom: '0.75rem',
                 border: '2px solid',
                 borderColor: isFocused 
                   ? 'rgba(139, 92, 246, 0.6)'
@@ -90,7 +82,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
                 borderRadius: '1rem',
                 background: 'var(--card-bg, rgba(255, 255, 255, 0.9))',
                 color: 'var(--text-primary, #111827)',
-                fontSize: '1.125rem',
+                fontSize: '0.875rem',
                 fontWeight: '500',
                 outline: 'none',
                 transition: 'all 0.5s ease',
@@ -99,7 +91,10 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
                   : '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
                 backdropFilter: 'blur(12px)',
                 WebkitBackdropFilter: 'blur(12px)'
-                            }}
+              } as React.CSSProperties & {
+                '--placeholder-color': string;
+                '--border-color': string;
+              }}
           />
           
           {/* Enhanced focus ring with animation */}
@@ -124,7 +119,7 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
               bottom: '0',
               left: '0',
               right: '0',
-              height: '4px',
+              height: '3px',
               borderRadius: '9999px',
               transition: 'all 0.7s ease',
               transformOrigin: 'left',
@@ -141,15 +136,15 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
             <div style={{
               position: 'absolute',
               top: '50%',
-              right: '1rem',
+              right: '0.5rem',
               transform: 'translateY(-50%)'
             }}>
               <div style={{
                 background: '#8b5cf6',
                 color: 'white',
-                fontSize: '0.875rem',
+                fontSize: '0.75rem',
                 fontWeight: '600',
-                padding: '0.25rem 0.75rem',
+                padding: '0.125rem 0.5rem',
                 borderRadius: '9999px',
                 boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)'
               }}>
@@ -159,13 +154,13 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
           )}
         </div>
         
-        {/* Enhanced search suggestions dropdown */}
+        {/* Enhanced search suggestions dropdown - wider than container */}
         {searchQuery && filteredPosts.length > 0 && (
           <div style={{
             position: 'absolute',
             top: '100%',
-            left: '0',
-            right: '0',
+            left: '50%',
+            transform: 'translateX(-50%)',
             marginTop: '0.75rem',
             padding: '1rem',
             background: 'rgba(255, 255, 255, 0.95)',
@@ -176,7 +171,9 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
             zIndex: 20,
             maxHeight: '24rem',
-            overflowY: 'auto'
+            overflowY: 'auto',
+            minWidth: '400px',
+            width: 'max-content'
           }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{
@@ -280,13 +277,13 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
           </div>
         )}
         
-        {/* No results message */}
+        {/* No results message - wider than container */}
         {searchQuery && filteredPosts.length === 0 && (
           <div style={{
             position: 'absolute',
             top: '100%',
-            left: '0',
-            right: '0',
+            left: '50%',
+            transform: 'translateX(-50%)',
             marginTop: '0.75rem',
             padding: '1rem',
             background: 'rgba(255, 255, 255, 0.95)',
@@ -295,7 +292,9 @@ export default function BlogSearch({ posts }: BlogSearchProps) {
             borderRadius: '1rem',
             border: '1px solid rgba(229, 231, 235, 0.5)',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
-            zIndex: 20
+            zIndex: 20,
+            minWidth: '300px',
+            width: 'max-content'
           }}>
             <div style={{ textAlign: 'center' }}>
               <div style={{

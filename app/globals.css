@@ -911,9 +911,10 @@ html, body {
 /* === BLOG-SPECIFIC STYLES TO AVOID CONFLICTS === */
 .blog-grid {
   display: grid !important;
-  gap: 1.5rem !important;
+  gap: 2rem !important;
   max-width: 72rem !important;
   margin: 0 auto !important;
+  padding-top: 1rem !important;
 }
 
 @media (min-width: 640px) {
