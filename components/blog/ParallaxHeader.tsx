@@ -22,60 +22,50 @@ export default function ParallaxHeader({
 }: ParallaxHeaderProps) {
   if (!cover) {
     return (
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="pt-6 pb-4">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <section className="modern-hero">
-            <div className="modern-hero__inner">
-              <div className="modern-hero__content">
-                {/* Breadcrumb */}
-                <nav className="crumb" aria-label="Breadcrumb">
-                  <ol className="flex items-center space-x-2">
-                    <li><a href="/">Home</a></li>
-                    <li className="sep">/</li>
-                    <li><a href="/blog">Blog</a></li>
-                    <li className="sep">/</li>
-                    <li className="truncate max-w-xs" aria-current="page">{title}</li>
-                  </ol>
-                </nav>
-
-                {/* Title */}
-                <motion.h1 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-white drop-shadow mb-2"
-                >
-                  {title}
-                </motion.h1>
-
-                {/* Description */}
-                {description && (
-                  <motion.p 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
-                    className="desc max-w-3xl"
-                  >
-                    {description}
-                  </motion.p>
-                )}
-
-                {/* Meta chips */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                  className="meta"
-                >
-                  <span className="chip"><UserIcon className="w-4 h-4" /> {author}</span>
-                  <span className="chip"><CalendarIcon className="w-4 h-4" /> {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-                  <span className="chip"><ClockIcon className="w-4 h-4" /> {readTime}</span>
-                </motion.div>
-              </div>
+      <motion.header 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="hero"
+        role="banner" 
+        aria-label="Article hero"
+      >
+        <div className="hero__inner">
+          <div className="hero__content">
+            <nav className="crumb" aria-label="Breadcrumb">
+              <a href="/">Home</a> <span className="sep">/</span>
+              <a href="/blog">Blog</a> <span className="sep">/</span>
+              <span aria-current="page" className="truncate max-w-[180px] sm:max-w-xs">{title}</span>
+            </nav>
+            <h1 className="text-white font-extrabold leading-tight mb-2 drop-shadow-lg text-balance text-3xl md:text-4xl lg:text-5xl">
+              {title}
+            </h1>
+            {description && (
+              <p className="text-white/90 mt-2 text-lg md:text-xl leading-relaxed max-w-3xl drop-shadow">
+                {description}
+              </p>
+            )}
+            <div className="meta mt-4">
+              <span className="chip">
+                <UserIcon className="w-4 h-4" />
+                <span className="font-medium">{author}</span>
+              </span>
+              <span className="chip">
+                <CalendarIcon className="w-4 h-4" />
+                <span>{new Date(date).toLocaleDateString('en-US', { 
+                  year: 'numeric', 
+                  month: 'long', 
+                  day: 'numeric' 
+                })}</span>
+              </span>
+              <span className="chip">
+                <ClockIcon className="w-4 h-4" />
+                <span>{readTime}</span>
+              </span>
             </div>
-          </section>
+          </div>
         </div>
-      </motion.div>
+      </motion.header>
     )
   }
 

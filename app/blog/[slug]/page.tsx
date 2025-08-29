@@ -62,24 +62,23 @@ export default function PostPage({ params }: Props) {
       {/* Reading Progress Bar */}
       <ReadingProgress />
       
-      {/* Enhanced Header */}
-      <ParallaxHeader 
-        cover={post.cover} 
-        title={post.title} 
-        description={post.description} 
-        date={post.date}
-        author={post.author}
-        readTime="5 min read"
-      />
-      
       {/* Article Content with Clean Reading Layout */}
-      <div className="blog-wrap pb-12">
-        {/* Social Share moved inside article to match demo layout */}
-        
-        {/* Two Column Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,720px)_260px] gap-8">
+      <div className="blog-wrap hero-outer">
+        {/* Enhanced Header */}
+        <ParallaxHeader 
+          cover={post.cover} 
+          title={post.title} 
+          description={post.description} 
+          date={post.date}
+          author={post.author}
+          readTime="5 min read"
+        />
+      </div>
+      
+      <main className="blog-wrap" role="main">
+        <section className="grid" aria-label="Article layout">
           {/* Main Reading Column */}
-          <article>
+          <article className="card prose" id="article">
             {/* JSON-LD Schema Blocks - Grouped together */}
             <script 
               type="application/ld+json" 
@@ -109,8 +108,9 @@ export default function PostPage({ params }: Props) {
                 __html: JSON.stringify(jsonLdForOrganization()) 
               }} 
             />
+            
             {/* Compact share row */}
-            <div className="mb-4">
+            <div className="share" aria-label="Share this article">
               <SocialShare 
                 title={post.title}
                 url={`https://aifrontdesk.com/blog/${post.slug}`}
@@ -119,48 +119,46 @@ export default function PostPage({ params }: Props) {
             </div>
 
             {/* Enhanced MDX Content */}
-            <div className="not-prose bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm rounded-xl shadow-lg border border-gray-200/60 dark:border-gray-700/60 p-6 md:p-8 blog-post-content">
-              <MDXRenderer code={post.body.code} />
-            </div>
+            <MDXRenderer code={post.body.code} />
+            
+            {/* Article Footer */}
+            <footer className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+                  <span>Written by {post.author || 'AI FrontDesk Team'}</span>
+                  <span>•</span>
+                  <span>{new Date(post.date).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                  })}</span>
+                </div>
+                
+                {post.tags && post.tags.length > 0 && (
+                  <div className="flex items-center gap-2 blog-post-tags">
+                    <span className="text-sm text-gray-500 dark:text-gray-400">Tags:</span>
+                    <div className="flex flex-wrap gap-2">
+                      {post.tags.map((tag, index) => (
+                        <span 
+                          key={index}
+                          className="px-3 py-1 text-[12px] font-medium rounded-full border bg-blue-500/10 border-blue-500/30 text-blue-800 dark:text-blue-200"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </footer>
           </article>
           
           {/* Table of Contents - Sticky Aside */}
-          <aside className="hidden lg:block">
+          <aside className="toc">
             <TableOfContents />
           </aside>
-        </div>
-        
-        {/* Article Footer */}
-        <footer className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-              <span>Written by {post.author || 'AI FrontDesk Team'}</span>
-              <span>•</span>
-              <span>{new Date(post.date).toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
-              })}</span>
-            </div>
-            
-            {post.tags && post.tags.length > 0 && (
-              <div className="flex items-center gap-2 blog-post-tags">
-                <span className="text-sm text-gray-500 dark:text-gray-400">Tags:</span>
-                <div className="flex flex-wrap gap-2">
-                  {post.tags.map((tag, index) => (
-                    <span 
-                      key={index}
-                      className="px-3 py-1 text-[12px] font-medium rounded-full border bg-blue-500/10 border-blue-500/30 text-blue-800 dark:text-blue-200"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </footer>
-      </div>
+        </section>
+      </main>
     </main>
   )
 }
