@@ -1,7 +1,8 @@
 :root{
-  --text-primary: var(--text-primary, #f5f7ff);
-  --text-secondary: var(--text-secondary, #c7c9d9);
-  --bg-color: var(--bg-color, #0b0b12);
-  --card-bg: var(--card-bg, #0f0f18);
-  --border-color: var(--border-color, #334155);
+  /* Aliases only — do not override core tokens */
+  --alias-text-primary: var(--text-primary, #f5f7ff);
+  --alias-text-secondary: var(--text-secondary, #c7c9d9);
+  --alias-bg-color: var(--bg-color, #0b0b12);
+  --alias-card-bg: var(--card-bg, #0f0f18);
+  --alias-border-color: var(--border-color, #334155);
 }

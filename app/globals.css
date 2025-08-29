@@ -215,6 +215,19 @@
   }
 }
 
+/* === BLOG PAGE SCOPED TOKENS (non-breaking) === */
+.blog-post-page {
+  /* Slightly calmer panel tones in dark to increase contrast for text */
+  --border-color: var(--border-color);
+  --card-bg: var(--card-bg);
+}
+
+/* Additional isolation for post content to avoid third-party bleed */
+.blog-post-content * {
+  /* Prevent component libraries from injecting margins/fonts unexpectedly */
+  font-family: inherit;
+}
+
 /* === BASE STYLES === */
 html {
   -webkit-font-smoothing: antialiased;
@@ -917,6 +930,32 @@ html, body {
   padding-top: 1rem !important;
 }
 
+/* Modern hero styles to mirror the demo, scoped so it won't bleed */
+.modern-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  height: min(52vh, 520px);
+  min-height: 320px;
+  box-shadow: var(--shadow-xl);
+  background:
+    radial-gradient(1200px 600px at 10% 110%, rgba(139,92,246,.35), transparent 60%),
+    radial-gradient(1000px 400px at 90% -20%, rgba(59,130,246,.35), transparent 60%),
+    linear-gradient(180deg, rgba(17,24,39,1) 0%, rgba(17,24,39,1) 100%);
+}
+.modern-hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.38) 45%, rgba(0,0,0,.18));
+}
+.modern-hero__inner{position:absolute; inset:0; display:flex; align-items:flex-end; padding:24px}
+.modern-hero__content{max-width:720px; margin:0 auto; width:100%; position:relative; z-index:2}
+.crumb{margin:0 0 8px; color:rgba(255,255,255,.9); font-size:14px}
+.crumb a{color:#fff; text-decoration:none; border-bottom:1px dashed rgba(255,255,255,.4)}
+.crumb .sep{opacity:.7; margin:0 6px}
+.meta{display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:10px; font-size:14px; color:rgba(255,255,255,.85)}
+.meta .chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18)}
+
 @media (min-width: 640px) {
   .blog-grid {
     grid-template-columns: repeat(2, 1fr) !important;
@@ -1047,6 +1086,9 @@ html, body {
   color: #d1d5db;
 }
 
+/* Demo container parity */
+.blog-wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+
 /* Enhanced typography for blog posts */
 .blog-post-content h1,
 .blog-post-content h2,
@@ -1100,7 +1142,7 @@ html, body {
 }
 
 .blog-post-content h2 {
-  font-size: 2rem;
+  font-size: 1.75rem;
   border-bottom: 2px solid #e5e7eb;
   padding-bottom: 0.5rem;
   color: #1f2937;
@@ -1112,7 +1154,7 @@ html, body {
 }
 
 .blog-post-content h3 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   color: #374151;
 }
 
@@ -1131,8 +1173,8 @@ html, body {
 
 /* Enhanced paragraph styling */
 .blog-post-content p {
-  margin-bottom: 1.75rem;
-  font-size: 1.125rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.0625rem;
   line-height: 1.8;
   color: #374151;
   text-align: justify;
@@ -1235,13 +1277,13 @@ html, body {
 }
 
 .blog-post-content pre {
-  background: #1f2937;
+  background: #0b1220;
   color: #f9fafb;
-  padding: 1.5rem;
-  border-radius: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.875rem;
   overflow-x: auto;
-  margin: 2rem 0;
-  border: 1px solid #374151;
+  margin: 1.25rem 0;
+  border: 1px solid rgba(255,255,255,0.12);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
@@ -1309,7 +1351,7 @@ html, body {
 .blog-post-content table {
   width: 100%;
   border-collapse: collapse;
-  margin: 2rem 0;
+  margin: 1.5rem 0;
   border-radius: 0.5rem;
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -1359,7 +1401,7 @@ html, body {
 .blog-post-content img {
   border-radius: 0.75rem;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-  margin: 2rem 0;
+  margin: 1.375rem 0;
   transition: all 0.3s ease;
   border: 1px solid #e5e7eb;
 }
@@ -1377,6 +1419,10 @@ html, body {
 .dark .blog-post-content img:hover {
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
 }
+
+/* Figure + caption parity with demo */
+.blog-post-content figure { margin: 1.375rem 0; }
+.blog-post-content figcaption { font-size: 0.875rem; color: #6b7280; margin-top: 0.5rem; }
 
 /* Reading progress bar */
 .reading-progress {
@@ -1520,3 +1566,8 @@ html, body {
     font-size: 1rem;
   }
 }
+/* Anchor offset so headings don't hide under sticky elements */
+.scroll-mt-28 { scroll-margin-top: 7rem; }
+
+/* Calmer underline */
+a { text-underline-offset: 4px; }

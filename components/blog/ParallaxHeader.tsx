@@ -22,70 +22,58 @@ export default function ParallaxHeader({
 }: ParallaxHeaderProps) {
   if (!cover) {
     return (
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="pt-12 pb-8 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800"
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav className="mb-6 text-sm text-gray-500 dark:text-gray-400">
-            <ol className="flex items-center space-x-2">
-              <li><a href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a></li>
-              <li>/</li>
-              <li><a href="/blog" className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Blog</a></li>
-              <li>/</li>
-              <li className="text-gray-700 dark:text-gray-300 truncate max-w-xs">{title}</li>
-            </ol>
-          </nav>
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="pt-6 pb-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <section className="modern-hero">
+            <div className="modern-hero__inner">
+              <div className="modern-hero__content">
+                {/* Breadcrumb */}
+                <nav className="crumb" aria-label="Breadcrumb">
+                  <ol className="flex items-center space-x-2">
+                    <li><a href="/">Home</a></li>
+                    <li className="sep">/</li>
+                    <li><a href="/blog">Blog</a></li>
+                    <li className="sep">/</li>
+                    <li className="truncate max-w-xs" aria-current="page">{title}</li>
+                  </ol>
+                </nav>
 
-          {/* Title */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent mb-4"
-          >
-            {title}
-          </motion.h1>
+                {/* Title */}
+                <motion.h1 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-white drop-shadow mb-2"
+                >
+                  {title}
+                </motion.h1>
 
-          {/* Description */}
-          {description && (
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-6 max-w-3xl"
-            >
-              {description}
-            </motion.p>
-          )}
+                {/* Description */}
+                {description && (
+                  <motion.p 
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    className="desc max-w-3xl"
+                  >
+                    {description}
+                  </motion.p>
+                )}
 
-          {/* Meta information */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400"
-          >
-            <div className="flex items-center gap-1.5">
-              <UserIcon className="w-3.5 h-3.5" />
-              <span className="font-medium">{author}</span>
+                {/* Meta chips */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                  className="meta"
+                >
+                  <span className="chip"><UserIcon className="w-4 h-4" /> {author}</span>
+                  <span className="chip"><CalendarIcon className="w-4 h-4" /> {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                  <span className="chip"><ClockIcon className="w-4 h-4" /> {readTime}</span>
+                </motion.div>
+              </div>
             </div>
-            <div className="flex items-center gap-1.5">
-              <CalendarIcon className="w-3.5 h-3.5" />
-              <span>{new Date(date).toLocaleDateString('en-US', { 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
-              })}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <ClockIcon className="w-3.5 h-3.5" />
-              <span>{readTime}</span>
-            </div>
-          </motion.div>
+          </section>
         </div>
       </motion.div>
     )
@@ -107,26 +95,30 @@ export default function ParallaxHeader({
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
       />
       
+      {/* Decorative shapes */}
+      <div className="pointer-events-none absolute -right-24 -top-20 w-[28rem] h-[28rem] rounded-full bg-gradient-to-br from-violet-500/30 to-blue-500/30 blur-3xl" />
+      <div className="pointer-events-none absolute -left-24 bottom-0 w-[28rem] h-[28rem] rounded-full bg-gradient-to-br from-blue-500/30 to-violet-500/30 blur-3xl" />
+
       {/* Enhanced gradient overlay for better contrast */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20" />
       
       {/* Content */}
       <div className="absolute inset-0 flex items-end">
         <div className="w-full p-6 md:p-8">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             {/* Breadcrumb */}
             <motion.nav 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="mb-4 text-sm text-white/90"
+              className="crumb mb-3"
             >
               <ol className="flex items-center space-x-2">
-                <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
-                <li>/</li>
-                <li><a href="/blog" className="hover:text-white transition-colors">Blog</a></li>
-                <li>/</li>
-                <li className="text-white truncate max-w-xs">{title}</li>
+                <li><a href="/">Home</a></li>
+                <li className="sep">/</li>
+                <li><a href="/blog">Blog</a></li>
+                <li className="sep">/</li>
+                <li className="text-white truncate max-w-xs" aria-current="page">{title}</li>
               </ol>
             </motion.nav>
 
@@ -157,24 +149,11 @@ export default function ParallaxHeader({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="flex flex-wrap items-center gap-4 text-sm text-white/90"
+              className="meta"
             >
-              <div className="flex items-center gap-1.5">
-                <UserIcon className="w-3.5 h-3.5" />
-                <span className="font-medium">{author}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CalendarIcon className="w-3.5 h-3.5" />
-                <span>{new Date(date).toLocaleDateString('en-US', { 
-                  year: 'numeric', 
-                  month: 'long', 
-                  day: 'numeric' 
-                })}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <ClockIcon className="w-3.5 h-3.5" />
-                <span>{readTime}</span>
-              </div>
+              <span className="chip"><UserIcon className="w-4 h-4" /> {author}</span>
+              <span className="chip"><CalendarIcon className="w-4 h-4" /> {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              <span className="chip"><ClockIcon className="w-4 h-4" /> {readTime}</span>
             </motion.div>
           </div>
         </div>

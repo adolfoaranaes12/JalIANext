@@ -1,6 +1,7 @@
 import React from 'react'
 import FAQSection from '@/components/blog/FAQSection'
 import HowToSection from '@/components/blog/HowToSection'
+import Callout from '@/components/mdx/Callout'
 
 // Helper function to safely extract text content from children
 const getTextContent = (children: any): string => {
@@ -100,6 +101,15 @@ export const mdxComponents = {
     <p className="mb-6 text-base leading-relaxed text-gray-700 dark:text-gray-300" {...p} />
   ),
   
+  // Figures and captions
+  figure: (p: any) => (
+    <figure className="my-6" {...p} />
+  ),
+  figcaption: (p: any) => (
+    <figcaption className="mt-2 text-sm text-gray-500 dark:text-gray-400" {...p} />
+  ),
+  hr: () => <hr className="my-7 border-t border-gray-200 dark:border-gray-700" />, 
+
   // Enhanced list styling with better spacing
   ul: (p: any) => (
     <ul className="mb-6 space-y-2 text-base text-gray-700 dark:text-gray-300" {...p} />
@@ -158,6 +168,7 @@ export const mdxComponents = {
   ),
   
   // Custom components
+  Callout,
   FAQSection,
   HowToSection
 }

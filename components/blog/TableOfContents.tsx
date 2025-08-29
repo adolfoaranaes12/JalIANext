@@ -99,12 +99,12 @@ export default function TableOfContents() {
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5 }}
-      className="sticky top-8 max-w-xs"
+      className="sticky top-24 max-w-xs"
     >
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+      <div className="rounded-xl p-4 shadow-lg border border-gray-200/60 dark:border-gray-700/60 bg-white/80 dark:bg-gray-800/70 backdrop-blur">
         <div className="flex items-center gap-2 mb-3">
           <ListBulletIcon className="w-4 h-4 text-blue-600" />
-          <h3 className="font-medium text-gray-900 dark:text-white text-sm">Table of Contents</h3>
+          <h3 className="font-medium text-gray-900 dark:text-white text-sm">On this page</h3>
         </div>
         
         <nav 
@@ -117,9 +117,9 @@ export default function TableOfContents() {
               key={`${heading.id}-${index}`}
               onClick={() => scrollToHeading(heading.id)}
               onKeyDown={(e) => handleKeyDown(e, heading.id)}
-              className={`group relative w-full text-left pl-2 pr-2 py-1.5 rounded text-xs transition-all duration-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 ${
+              className={`group relative w-full text-left pl-2 pr-2 py-1.5 rounded-lg text-xs transition-all duration-200 hover:bg-gray-50/60 dark:hover:bg-gray-700/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 ${
                 activeId === heading.id
-                  ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-medium'
+                  ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300 font-medium'
                   : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'
               }`}
               style={{ paddingLeft: `${(heading.level - 2) * 8 + 14}px` }}
@@ -128,7 +128,7 @@ export default function TableOfContents() {
               tabIndex={0}
             >
               {/* Active marker */}
-              <span className={`absolute left-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full transition-colors ${activeId === heading.id ? 'bg-blue-600 dark:bg-blue-400' : 'bg-gray-300 dark:bg-gray-600'}`} />
+              <span className={`absolute left-0 top-1/2 -translate-y-1/2 h-2 w-2 rounded-full transition-colors ${activeId === heading.id ? 'bg-violet-600 dark:bg-violet-400' : 'bg-gray-300 dark:bg-gray-600'}`} />
               {heading.text}
             </button>
           ))}

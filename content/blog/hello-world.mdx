@@ -1,40 +1,61 @@
 ---
-title: "Hello World with Contentlayer"
-description: "First MDX post powered by Contentlayer"
-date: "2025-01-20"
-author: "Team"
-tags: ["intro","contentlayer"]
-featured: true
-cover: "/images/hero-dashboard.png"
+title: "From SEO to AEO: A Practical, Modern Stack for Blogs"
+description: "How to structure content and metadata so your posts win on both search engines and answer engines."
+date: "2025-01-15"
+author: "AI FrontDesk Team"
+tags:
+  - AEO
+  - SEO
+  - Contentlayer
+  - Next.js
+cover: "/images/blog/seo-aeo-modern-stack.jpg"
 ---
 
-## Welcome to AI Frontdesk Blog
+> **TL;DR** — Ship a calm reading column (≤720px), predictable headings (H2/H3), scannable blocks (lists/tables/code), and emit **Article** + **FAQ** JSON-LD.
 
-This is our first MDX post rendered with nice typography and subtle animations. We're excited to share insights about AI-powered customer service and automation.
+## What “Modern” Means Here
 
-### What we'll cover
+- **Readable**: 65–80 characters per line, strong contrast, gentle spacing.
+- **Structured**: Headings reflect outline; lists and tables carry facts.
+- **Machine-friendly**: JSON-LD + consistent patterns so answers can be extracted.
 
-- **AI Customer Service**: How artificial intelligence is transforming customer support
-- **Automation Benefits**: Real-world examples of efficiency gains
-- **Implementation Tips**: Best practices for deploying AI solutions
+## Folder & File Shape
 
-### Getting Started
-
-Here's a simple code example of how we structure our AI responses:
-
-```javascript
-const aiResponse = {
-  intent: "customer_support",
-  confidence: 0.95,
-  response: "I understand you're having trouble with your account. Let me help you resolve this."
-};
+```text
+content/
+  blog/
+    modern-seo-aeo-guide.mdx
+public/
+  images/
+    blog/
+      seo-aeo-modern-stack.jpg
 ```
 
-### Next Steps
+## Authoring Rules That Scale
 
-Stay tuned for more articles about:
-- Case studies from our clients
-- Technical deep-dives into our platform
-- Industry trends and insights
+1. **One idea per heading** (H2). Supportive details go under H3.
+2. **Lead with the answer**; then show the reasoning or steps.
+3. **Prefer lists and tables** for facts; avoid walls of text.
+4. **Show code/config as copy-ready blocks** and keep them small.
 
-We're committed to sharing valuable content that helps businesses leverage AI for better customer experiences.
+### Copy-Ready Snippet
+
+```tsx
+// Example callout react component
+export function Callout({ type = 'info', children }) {
+  const tone = {
+    info: 'bg-sky-500/10 text-sky-200 border-sky-500/30',
+    success: 'bg-emerald-500/10 text-emerald-200 border-emerald-500/30',
+    warn: 'bg-amber-500/10 text-amber-200 border-amber-500/30',
+  }[type]
+  return <div className={`my-6 rounded-xl border px-4 py-3 ${tone}`}>{children}</div>
+}
+```
+
+## FAQ
+
+### What is AEO and why should I care?
+AEO (Answer Engine Optimization) is about structuring content so assistants and answer boxes can extract precise, trustworthy responses. It complements SEO.
+
+### Do I need structured data?
+Yes. Article, HowTo, and FAQ JSON-LD helps search engines and assistants understand your content and increases eligibility for rich results.
