@@ -27,28 +27,15 @@ const generateId = (text: string): string => {
     .replace(/^-|-$/g, '')
 }
 
-// Anchor link component for headings
-const AnchorLink = ({ id }: { id: string }) => (
-  <a
-    href={`#${id}`}
-    className="absolute -left-6 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-gray-400 hover:text-blue-600 dark:text-gray-500 dark:hover:text-blue-400"
-    aria-label={`Link to ${id}`}
-  >
-    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-      <path fillRule="evenodd" d="M9.99 0C4.47 0 0 4.48 0 10s4.47 10 9.99 10C15.52 20 20 15.52 20 10S15.52 0 9.99 0zM10 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" clipRule="evenodd" />
-    </svg>
-  </a>
-)
-
 export const mdxComponents = {
-  // Enhanced heading styles with better hierarchy and spacing for SEO
+  // Enhanced heading styles matching demo exactly
   h1: (p: any) => {
     const textContent = getTextContent(p.children)
     const id = generateId(textContent)
     return (
       <h1 
         id={id}
-        className="mt-12 mb-6 text-3xl md:text-4xl font-bold leading-tight bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent" 
+        className="scroll-mt font-weight-800 leading-tight m-0 mb-1.5 text-clamp-28-44 text-balance" 
         {...p} 
       />
     )
@@ -57,89 +44,80 @@ export const mdxComponents = {
     const textContent = getTextContent(p.children)
     const id = generateId(textContent)
     return (
-      <div className="relative group">
-        <AnchorLink id={id} />
-        <h2 
-          id={id}
-          className="mt-10 mb-5 text-2xl md:text-3xl font-bold leading-tight text-gray-900 dark:text-white border-b border-gray-200 dark:border-gray-700 pb-3" 
-          {...p} 
-        />
-      </div>
+      <h2 
+        id={id}
+        className="scroll-mt text-28 leading-tight m-10.5 mb-1.5" 
+        {...p} 
+      />
     )
   },
   h3: (p: any) => {
     const textContent = getTextContent(p.children)
     const id = generateId(textContent)
     return (
-      <div className="relative group">
-        <AnchorLink id={id} />
-        <h3 
-          id={id}
-          className="mt-8 mb-4 text-xl md:text-2xl font-semibold leading-tight text-gray-800 dark:text-gray-100" 
-          {...p} 
-        />
-      </div>
+      <h3 
+        id={id}
+        className="scroll-mt text-20 m-6 mb-1.5" 
+        {...p} 
+      />
     )
   },
   h4: (p: any) => {
     const textContent = getTextContent(p.children)
     const id = generateId(textContent)
     return (
-      <div className="relative group">
-        <AnchorLink id={id} />
-        <h4 
-          id={id}
-          className="mt-6 mb-3 text-lg md:text-xl font-semibold leading-tight text-gray-700 dark:text-gray-200" 
-          {...p} 
-        />
-      </div>
+      <h4 
+        id={id}
+        className="scroll-mt text-lg font-semibold leading-tight text-gray-700 dark:text-gray-200" 
+        {...p} 
+      />
     )
   },
   
-  // Enhanced paragraph styling for better readability
+  // Enhanced paragraph styling matching demo
   p: (p: any) => (
-    <p className="mb-6 text-base leading-relaxed text-gray-700 dark:text-gray-300" {...p} />
+    <p className="m-4 text-gray-700 dark:text-gray-300" {...p} />
   ),
   
-  // Figures and captions
+  // Figures and captions matching demo
   figure: (p: any) => (
-    <figure className="my-6" {...p} />
+    <figure className="figure" {...p} />
   ),
   figcaption: (p: any) => (
-    <figcaption className="mt-2 text-sm text-gray-500 dark:text-gray-400" {...p} />
+    <figcaption className="text-14 text-muted mt-2" {...p} />
   ),
   hr: () => <hr className="my-7 border-t border-gray-200 dark:border-gray-700" />, 
 
-  // Enhanced list styling with better spacing
+  // Enhanced list styling matching demo
   ul: (p: any) => (
-    <ul className="mb-6 space-y-2 text-base text-gray-700 dark:text-gray-300" {...p} />
+    <ul className="m-4 pl-5.5" {...p} />
   ),
   ol: (p: any) => (
-    <ol className="mb-6 space-y-2 text-base text-gray-700 dark:text-gray-300" {...p} />
+    <ol className="m-4 pl-5.5" {...p} />
   ),
   li: (p: any) => (
-    <li className="leading-relaxed" {...p} />
+    <li className="m-1.5 text-gray-700 dark:text-gray-300" {...p} />
   ),
   
-  // Enhanced blockquote styling for better visual hierarchy
+  // Enhanced blockquote styling
   blockquote: (p: any) => (
     <blockquote className="my-8 border-l-4 border-blue-500 pl-6 italic text-base text-gray-600 dark:text-gray-400 bg-blue-50 dark:bg-blue-900/20 py-4 rounded-r-md" {...p} />
   ),
   
-  // Enhanced code styling for better readability
+  // Enhanced code styling matching demo exactly
   pre: (p: any) => (
-    <pre className="my-8 bg-gray-900 text-gray-100 p-6 rounded-lg overflow-x-auto shadow-sm border border-gray-800" {...p} />
+    <pre className="bg-0b1220 border border-border rounded-14 p-4 overflow-auto" {...p} />
   ),
   code: (p: any) => (
-    <code className="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700" {...p} />
+    <code className="bg-0f172a px-1.5 py-0.5 rounded-6 text-0.95em" {...p} />
   ),
   
-  // Enhanced link styling for better accessibility
+  // Enhanced link styling matching demo
   a: (p: any) => (
-    <a className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 underline decoration-2 underline-offset-2 transition-colors duration-200 font-medium" {...p} />
+    <a className="underline decoration-2 underline-offset-4" {...p} />
   ),
   
-  // Enhanced table styling for better readability
+  // Enhanced table styling
   table: (p: any) => (
     <div className="my-8 overflow-x-auto">
       <table className="w-full border-collapse border border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden shadow-sm" {...p} />
@@ -152,12 +130,12 @@ export const mdxComponents = {
     <td className="p-4 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 text-sm" {...p} />
   ),
   
-  // Enhanced image styling with better accessibility
+  // Enhanced image styling
   img: (p: any) => (
     <img className="my-8 rounded-lg shadow-sm max-w-full h-auto" {...p} />
   ),
   
-  // Enhanced strong/bold styling for better emphasis
+  // Enhanced strong/bold styling
   strong: (p: any) => (
     <strong className="font-semibold text-gray-900 dark:text-white" {...p} />
   ),

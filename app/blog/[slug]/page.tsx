@@ -118,39 +118,39 @@ export default function PostPage({ params }: Props) {
               />
             </div>
 
+            {/* TL;DR Callout */}
+            <p className="callout">
+              <strong>TL;DR:</strong> {post.description || "Keep reading for the full story."}
+            </p>
+
             {/* Enhanced MDX Content */}
             <MDXRenderer code={post.body.code} />
             
             {/* Article Footer */}
-            <footer className="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                  <span>Written by {post.author || 'AI FrontDesk Team'}</span>
-                  <span>•</span>
-                  <span>{new Date(post.date).toLocaleDateString('en-US', { 
-                    year: 'numeric', 
-                    month: 'long', 
-                    day: 'numeric' 
-                  })}</span>
-                </div>
-                
-                {post.tags && post.tags.length > 0 && (
-                  <div className="flex items-center gap-2 blog-post-tags">
-                    <span className="text-sm text-gray-500 dark:text-gray-400">Tags:</span>
-                    <div className="flex flex-wrap gap-2">
-                      {post.tags.map((tag, index) => (
-                        <span 
-                          key={index}
-                          className="px-3 py-1 text-[12px] font-medium rounded-full border bg-blue-500/10 border-blue-500/30 text-blue-800 dark:text-blue-200"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
+            <hr style={{border: 'none', borderTop: '1px solid var(--border)', margin: '28px 0'}} />
+            
+            <div aria-label="Article footer meta">
+              <div style={{fontSize: '14px', color: 'var(--muted)'}}>
+                Written by {post.author || 'AI FrontDesk Team'} • {new Date(post.date).toLocaleDateString('en-US', { 
+                  year: 'numeric', 
+                  month: 'long', 
+                  day: 'numeric' 
+                })}
               </div>
-            </footer>
+              
+              {post.tags && post.tags.length > 0 && (
+                <div className="tags">
+                  {post.tags.map((tag, index) => (
+                    <span 
+                      key={index}
+                      className="tag"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
           </article>
           
           {/* Table of Contents - Sticky Aside */}

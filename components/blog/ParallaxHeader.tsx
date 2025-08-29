@@ -37,15 +37,15 @@ export default function ParallaxHeader({
               <a href="/blog">Blog</a> <span className="sep">/</span>
               <span aria-current="page" className="truncate max-w-[180px] sm:max-w-xs">{title}</span>
             </nav>
-            <h1 className="text-white font-extrabold leading-tight mb-2 drop-shadow-lg text-balance text-3xl md:text-4xl lg:text-5xl">
+            <h1 className="text-white font-weight-800 leading-tight m-0 mb-1.5 text-clamp-28-44 text-balance">
               {title}
             </h1>
             {description && (
-              <p className="text-white/90 mt-2 text-lg md:text-xl leading-relaxed max-w-3xl drop-shadow">
+              <p className="desc">
                 {description}
               </p>
             )}
-            <div className="meta mt-4">
+            <div className="meta">
               <span className="chip">
                 <UserIcon className="w-4 h-4" />
                 <span className="font-medium">{author}</span>
