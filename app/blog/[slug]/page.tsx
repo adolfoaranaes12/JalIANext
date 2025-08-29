@@ -71,7 +71,7 @@ export default function PostPage({ params }: Props) {
           description={post.description} 
           date={post.date}
           author={post.author}
-          readTime="5 min read"
+          readTime="6 min read"
         />
       </div>
       
@@ -120,7 +120,7 @@ export default function PostPage({ params }: Props) {
 
             {/* TL;DR Callout */}
             <p className="callout">
-              <strong>TL;DR:</strong> {post.description || "Keep reading for the full story."}
+              <strong>TL;DR:</strong> Keep a calm reading column, consistent headings, scannable blocks, and emit <em>Article</em> + <em>FAQ</em> JSON-LD. Your content becomes easy to read—and easy to quote.
             </p>
 
             {/* Enhanced MDX Content */}
@@ -133,7 +133,7 @@ export default function PostPage({ params }: Props) {
               <div style={{fontSize: '14px', color: 'var(--muted)'}}>
                 Written by {post.author || 'AI FrontDesk Team'} • {new Date(post.date).toLocaleDateString('en-US', { 
                   year: 'numeric', 
-                  month: 'long', 
+                  month: 'short', 
                   day: 'numeric' 
                 })}
               </div>

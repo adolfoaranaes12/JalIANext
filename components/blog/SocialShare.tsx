@@ -1,11 +1,5 @@
 'use client'
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { 
-  ShareIcon, 
-  LinkIcon, 
-  CheckIcon 
-} from '@heroicons/react/24/outline'
 
 interface SocialShareProps {
   title: string
@@ -15,25 +9,6 @@ interface SocialShareProps {
 
 export default function SocialShare({ title, url, description }: SocialShareProps) {
   const [copied, setCopied] = useState(false)
-
-  const shareData = {
-    title,
-    text: description || title,
-    url
-  }
-
-  const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData)
-      } catch (error) {
-        console.log('Error sharing:', error)
-      }
-    } else {
-      // Fallback to copy link
-      handleCopyLink()
-    }
-  }
 
   const handleCopyLink = async () => {
     try {
@@ -53,11 +28,6 @@ export default function SocialShare({ title, url, description }: SocialShareProp
   const shareOnLinkedIn = () => {
     const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`
     window.open(linkedInUrl, '_blank', 'width=600,height=400')
-  }
-
-  const shareOnFacebook = () => {
-    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
-    window.open(facebookUrl, '_blank', 'width=600,height=400')
   }
 
   return (

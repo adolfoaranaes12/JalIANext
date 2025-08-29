@@ -1111,6 +1111,10 @@ html, body {
 .text-clamp-28-44 { 
   font-size: clamp(28px, 4vw, 44px); 
 }
+
+.text-balance {
+  text-wrap: balance;
+}
 .m-0 { 
   margin: 0; 
 }
@@ -1273,6 +1277,11 @@ html, body {
   margin: 0 6px;
 }
 
+.crumb .sep {
+  opacity: .7;
+  margin: 0 6px;
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -1290,6 +1299,7 @@ html, body {
   border-radius: 999px;
   background: rgba(255,255,255,.08);
   border: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.85);
 }
 
 /* Hero typography matching demo */

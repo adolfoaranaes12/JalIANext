@@ -1,7 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { CalendarIcon, ClockIcon, UserIcon } from '@heroicons/react/24/outline'
 
 interface ParallaxHeaderProps {
   cover?: string
@@ -18,7 +17,7 @@ export default function ParallaxHeader({
   description, 
   date, 
   author = "AI FrontDesk Team",
-  readTime = "5 min read"
+  readTime = "6 min read"
 }: ParallaxHeaderProps) {
   if (!cover) {
     return (
@@ -35,33 +34,20 @@ export default function ParallaxHeader({
             <nav className="crumb" aria-label="Breadcrumb">
               <a href="/">Home</a> <span className="sep">/</span>
               <a href="/blog">Blog</a> <span className="sep">/</span>
-              <span aria-current="page" className="truncate max-w-[180px] sm:max-w-xs">{title}</span>
+              <span aria-current="page">From SEO to AEO</span>
             </nav>
-            <h1 className="text-white font-weight-800 leading-tight m-0 mb-1.5 text-clamp-28-44 text-balance">
-              {title}
-            </h1>
+            <h1>{title}</h1>
             {description && (
-              <p className="desc">
-                {description}
-              </p>
+              <p className="desc">{description}</p>
             )}
             <div className="meta">
-              <span className="chip">
-                <UserIcon className="w-4 h-4" />
-                <span className="font-medium">{author}</span>
-              </span>
-              <span className="chip">
-                <CalendarIcon className="w-4 h-4" />
-                <span>{new Date(date).toLocaleDateString('en-US', { 
-                  year: 'numeric', 
-                  month: 'long', 
-                  day: 'numeric' 
-                })}</span>
-              </span>
-              <span className="chip">
-                <ClockIcon className="w-4 h-4" />
-                <span>{readTime}</span>
-              </span>
+              <span className="chip">👤 {author}</span>
+              <span className="chip">📅 {new Date(date).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+              })}</span>
+              <span className="chip">⏱ {readTime}</span>
             </div>
           </div>
         </div>
@@ -103,13 +89,9 @@ export default function ParallaxHeader({
               transition={{ duration: 0.6, delay: 0.2 }}
               className="crumb mb-3"
             >
-              <ol className="flex items-center space-x-2">
-                <li><a href="/">Home</a></li>
-                <li className="sep">/</li>
-                <li><a href="/blog">Blog</a></li>
-                <li className="sep">/</li>
-                <li className="text-white truncate max-w-xs" aria-current="page">{title}</li>
-              </ol>
+              <a href="/">Home</a> <span className="sep">/</span>
+              <a href="/blog">Blog</a> <span className="sep">/</span>
+              <span className="text-white truncate max-w-xs" aria-current="page">From SEO to AEO</span>
             </motion.nav>
 
             {/* Title */}
@@ -141,9 +123,9 @@ export default function ParallaxHeader({
               transition={{ duration: 0.6, delay: 0.5 }}
               className="meta"
             >
-              <span className="chip"><UserIcon className="w-4 h-4" /> {author}</span>
-              <span className="chip"><CalendarIcon className="w-4 h-4" /> {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-              <span className="chip"><ClockIcon className="w-4 h-4" /> {readTime}</span>
+              <span className="chip">👤 {author}</span>
+              <span className="chip">📅 {new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+              <span className="chip">⏱ {readTime}</span>
             </motion.div>
           </div>
         </div>
