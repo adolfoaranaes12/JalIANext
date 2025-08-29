@@ -1183,6 +1183,7 @@ html, body {
   }
 }
 
+/* Ensure dark theme is applied when dark class is present */
 .dark {
   --bg: #0b0f1a;
   --bg-soft: #111827;
@@ -1223,18 +1224,8 @@ html, body {
   background: 
     radial-gradient(1200px 600px at 10% 110%, rgba(139,92,246,.35), transparent 60%),
     radial-gradient(1000px 400px at 90% -20%, rgba(59,130,246,.35), transparent 60%),
-    url('data:image/svg+xml;utf8,\
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox=\'0 0 1200 600\'>\
-        <defs>\
-          <linearGradient id=\'g\' x1=\'0\' x2=\'1\'>\
-            <stop offset=\'0%\' stop-color=\'%238b5cf6\'/>\
-            <stop offset=\'100%\' stop-color=\'%233b82f6\'/>\
-          </linearGradient>\
-        </defs>\
-        <rect width=\'1200\' height=\'600\' fill=\'%23111827\'/>\
-        <circle cx=\'200\' cy=\'500\' r=\'220\' fill=\'url(%23g)\' opacity=\'0.22\'/>\
-        <circle cx=\'1000\' cy=\'80\' r=\'180\' fill=\'url(%23g)\' opacity=\'0.22\'/>\
-      </svg>') center/cover no-repeat;
+    linear-gradient(135deg, #111827 0%, #1e293b 50%, #111827 100%);
+  background-color: #111827;
 }
 
 .hero::after {
@@ -1280,6 +1271,11 @@ html, body {
 .crumb .sep {
   opacity: .7;
   margin: 0 6px;
+}
+
+/* Ensure breadcrumb links have proper styling */
+.crumb a:hover {
+  border-bottom-color: rgba(255,255,255,.6);
 }
 
 .meta {

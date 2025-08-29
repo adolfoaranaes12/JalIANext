@@ -50,6 +50,15 @@ export default function PostPage({ params }: Props) {
   const post = allPosts.find(p => p.slug === params.slug)
   if (!post) return notFound()
 
+  // Format date to match demo exactly: "Jan 15, 2025"
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString)
+    const month = date.toLocaleDateString('en-US', { month: 'short' })
+    const day = date.getDate()
+    const year = date.getFullYear()
+    return `${month} ${day}, ${year}`
+  }
+
   // Breadcrumb data
   const breadcrumbs = [
     { name: 'Home', url: 'https://aifrontdesk.com' },
@@ -131,11 +140,7 @@ export default function PostPage({ params }: Props) {
             
             <div aria-label="Article footer meta">
               <div style={{fontSize: '14px', color: 'var(--muted)'}}>
-                Written by {post.author || 'AI FrontDesk Team'} • {new Date(post.date).toLocaleDateString('en-US', { 
-                  year: 'numeric', 
-                  month: 'short', 
-                  day: 'numeric' 
-                })}
+                Written by {post.author || 'AI FrontDesk Team'} • {formatDate(post.date)}
               </div>
               
               {post.tags && post.tags.length > 0 && (
