@@ -48,15 +48,21 @@ export const offer = {
 };
 
 export const pricing = {
-  blurb: "One price card: 30-day pilot with guaranteed results.",
+  blurb: "Kickstart Credit — $297 today. Results in 30 days.",
   plans: [
     { 
-      name: "30-day Pilot", 
-      price: "$2,997", 
-      note: "credited to annual",
-      features: ["7-day baseline measurement", "Speed implementation across all channels", "ROI dashboard", "30-day guarantee"], 
+      name: "Kickstart Credit", 
+      price: "$297", 
+      note: "one-time today",
+      features: [
+        "Done-for-you setup: phone/WhatsApp/web, rules, human handoff, dashboards",
+        "7‑day baseline → 30‑day optimization", 
+        "$297 in usage credit to run your first month",
+        "Rollover guarantee: any unused credits roll to your next billing cycle",
+        "30‑day \"lift or you don't pay\" guarantee"
+      ], 
       highlighted: true,
-      cta: { label: "Get the Calculator + 7 Fast‑Reply Scripts → Book 15‑min ROI Audit", href: "/kit" } 
+      cta: { label: "Start with $297 → Book 15‑min ROI Audit", href: "/kit" } 
     }
   ]
 };
