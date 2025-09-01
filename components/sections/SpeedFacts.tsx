@@ -1,8 +1,11 @@
 "use client";
 import { Box, Container, Stack, Typography, Chip } from "@mui/material";
-import { speedFacts } from "@/content/marketing";
+import { useProduct } from "@/lib/products/ProductContext";
 
 export default function SpeedFacts() {
+  const product = useProduct();
+  const { speedFacts } = product.content;
+  
   return (
     <Box component="section" sx={{ py: { xs: 6, md: 10 }, bgcolor: "background.paper" }}>
       <Container>

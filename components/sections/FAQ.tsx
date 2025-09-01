@@ -2,9 +2,12 @@
 "use client";
 import { Accordion, AccordionDetails, AccordionSummary, Box, Typography } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { faq } from "@/content/marketing";
+import { useProduct } from "@/lib/products/ProductContext";
 
 export default function FAQ() {
+  const product = useProduct();
+  const { faq } = product.content;
+  
   return (
     <Box id="faq">
       <Typography variant="h4" textAlign="center" sx={{ mb: 2 }}>FAQ</Typography>

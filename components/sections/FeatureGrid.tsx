@@ -2,9 +2,12 @@
 "use client";
 import { Grid, Card, CardContent, Stack, Typography } from "@mui/material";
 import * as Icons from "@mui/icons-material";
-import { features } from "@/content/marketing";
+import { useProduct } from "@/lib/products/ProductContext";
 
 export default function FeatureGrid() {
+  const product = useProduct();
+  const { features } = product.content;
+  
   return (
     <Grid container spacing={3}>
       {features.map((f) => {

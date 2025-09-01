@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { defaultMetadata } from "@/lib/seo";
 import MuiRegistry from "@/lib/mui/registry";
 import "./globals.css";
+import "./styles/product-theme.css";
 import { Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { ProductProvider } from "@/lib/products/ProductContext";
+import { getCurrentProduct } from "@/lib/products/product-switcher";
+import ProductSwitcher from "@/components/ProductSwitcher";
+import ProductThemeProvider from "@/lib/mui/ProductThemeProvider";
 
 export const metadata: Metadata = defaultMetadata;
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -43,14 +48,21 @@ function ThemeScript() {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const product = getCurrentProduct();
+  
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head><ThemeScript /></head>
       <body>
         <MuiRegistry>
-          <Header />
-          {children}
-          <Footer />
+          <ProductProvider config={product}>
+            <ProductThemeProvider>
+              <Header />
+              {children}
+              <Footer />
+              <ProductSwitcher />
+            </ProductThemeProvider>
+          </ProductProvider>
         </MuiRegistry>
       </body>
     </html>

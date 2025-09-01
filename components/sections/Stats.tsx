@@ -1,9 +1,12 @@
 // components/sections/Stats.tsx
 "use client";
 import { Grid, Card, CardContent, Typography } from "@mui/material";
-import { stats } from "@/content/marketing";
+import { useProduct } from "@/lib/products/ProductContext";
 
 export default function Stats() {
+  const product = useProduct();
+  const { stats } = product.content;
+  
   return (
     <Grid container spacing={3}>
       {stats.map((s) => (

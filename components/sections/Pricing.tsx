@@ -16,19 +16,22 @@ import {
   Paper
 } from "@mui/material";
 import { CheckCircle, Star, Shield } from "@mui/icons-material";
+import { useProduct } from "@/lib/products/ProductContext";
 
 export default function Pricing() {
+  const product = useProduct();
+  const { pricing } = product.content;
+  
   return (
     <Box id="pricing" sx={{ py: { xs: 6, md: 10 }, bgcolor: "background.default" }}>
       <Container>
         {/* Main Headline */}
         <Stack spacing={3} alignItems="center" sx={{ mb: 6, textAlign: "center" }}>
           <Typography variant="h2" component="h2" sx={{ fontWeight: "bold", maxWidth: 800 }}>
-            Kickstart Credit — $297 today. Results in 30 days.
+            {pricing.blurb}
           </Typography>
           <Typography variant="h5" color="text.secondary" sx={{ maxWidth: 700, lineHeight: 1.4 }}>
-            Buy $297 of minutes/messages. We install, run your 7‑day baseline, and lift booked & shown inquiries. 
-            If we don't, you don't pay—period.
+            {pricing.plans[0]?.description || "We install, run your baseline, and prove results. If we don't, you don't pay—period."}
           </Typography>
         </Stack>
 
@@ -66,16 +69,16 @@ export default function Pricing() {
             <CardHeader 
               title={
                 <Typography variant="h3" component="h3" sx={{ fontWeight: "bold", textAlign: "center" }}>
-                  Kickstart Credit
+                  {pricing.plans[0]?.name || "Starter Plan"}
                 </Typography>
               }
               subheader={
                 <Stack direction="row" alignItems="baseline" justifyContent="center" spacing={1} sx={{ mt: 2 }}>
                   <Typography variant="h2" component="span" color="primary.main" sx={{ fontWeight: "bold" }}>
-                    $297
+                    {pricing.plans[0]?.price || "$99"}
                   </Typography>
                   <Typography variant="h5" color="text.secondary">
-                    one-time today
+                    {pricing.plans[0]?.note || "per month"}
                   </Typography>
                 </Stack>
               }
@@ -89,12 +92,7 @@ export default function Pricing() {
                   What you get:
                 </Typography>
                 <List dense sx={{ mb: 2 }}>
-                  {[
-                    "Done-for-you setup: phone/WhatsApp/web, rules, human handoff, dashboards",
-                    "7‑day baseline → 30‑day optimization",
-                    "$297 in usage credit to run your first month",
-                    "Rollover guarantee: any unused credits roll to your next billing cycle"
-                  ].map((feature, index) => (
+                  {pricing.plans[0]?.features.map((feature, index) => (
                     <ListItem key={index} sx={{ pl: 0, py: 0.5 }}>
                       <CheckCircle sx={{ color: "success.main", mr: 2, fontSize: 20 }} />
                       <Typography variant="body1">{feature}</Typography>
@@ -150,7 +148,7 @@ export default function Pricing() {
 
               {/* CTA Button */}
               <Button 
-                href="/kit" 
+                href={pricing.plans[0]?.cta.href || "/start"} 
                 variant="contained" 
                 fullWidth 
                 size="large"
@@ -165,7 +163,7 @@ export default function Pricing() {
                   }
                 }}
               >
-                Start with $297 → Book 15‑min ROI Audit
+                {pricing.plans[0]?.cta.label || "Get Started"}
               </Button>
             </CardContent>
           </Card>

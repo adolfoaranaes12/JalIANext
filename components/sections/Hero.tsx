@@ -2,10 +2,13 @@
 "use client";
 import { Box, Button, Chip, Stack, Typography } from "@mui/material";
 import Image from "next/image";
-import { hero } from "@/content/marketing";
+import { useProduct } from "@/lib/products/ProductContext";
 import Channels from "./Channels";
 
 export default function Hero() {
+  const product = useProduct();
+  const { hero } = product.content;
+
   return (
     <Box component="section" sx={{ pt: { xs: 8, md: 14 }, pb: { xs: 8, md: 12 } }}>
       <Stack spacing={3} alignItems="center" textAlign="center">
@@ -34,7 +37,14 @@ export default function Hero() {
         </Stack>
         <Channels />
         <Box sx={{ mt: 4, width: "100%", maxWidth: 1040, borderRadius: 4, overflow: "hidden", boxShadow: "0 16px 60px rgba(0,0,0,0.35)" }}>
-          <Image src="/images/hero-dashboard.png" alt="AI FrontDesk omnichannel dashboard" width={2080} height={1168} priority style={{ width: "100%", height: "auto" }} />
+          <Image 
+            src={product.assets.heroImage} 
+            alt={`${product.name} dashboard`} 
+            width={2080} 
+            height={1168} 
+            priority 
+            style={{ width: "100%", height: "auto" }} 
+          />
         </Box>
       </Stack>
     </Box>

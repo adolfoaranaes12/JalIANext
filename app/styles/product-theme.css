@@ -1,0 +1,29 @@
+/* Product-specific CSS variables - dynamically generated */
+:root {
+  --product-primary: var(--product-primary-color, #6f42c1);
+  --product-secondary: var(--product-secondary-color, #7c3aed);
+  --product-accent: var(--product-accent-color, #8ab4ff);
+  --product-success: var(--product-success-color, #28a745);
+  --product-warning: var(--product-warning-color, #ffc107);
+  --product-error: var(--product-error-color, #dc3545);
+}
+
+/* Light theme overrides */
+.light-theme {
+  --product-primary: var(--product-primary-color, #6f42c1);
+  --product-secondary: var(--product-secondary-color, #7c3aed);
+  --product-accent: var(--product-accent-color, #8ab4ff);
+  --product-success: var(--product-success-color, #28a745);
+  --product-warning: var(--product-warning-color, #ffc107);
+  --product-error: var(--product-error-color, #dc3545);
+}
+
+/* Dark theme overrides */
+.dark {
+  --product-primary: var(--product-primary-color, #8b5cf6);
+  --product-secondary: var(--product-secondary-color, #a78bfa);
+  --product-accent: var(--product-accent-color, #a5b4fc);
+  --product-success: var(--product-success-color, #34d399);
+  --product-warning: var(--product-warning-color, #fbbf24);
+  --product-error: var(--product-error-color, #f87171);
+}

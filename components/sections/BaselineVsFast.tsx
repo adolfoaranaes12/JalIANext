@@ -1,8 +1,11 @@
 "use client";
 import { Box, Container, Stack, Typography, Paper, Grid } from "@mui/material";
-import { baselineVsFast } from "@/content/marketing";
+import { useProduct } from "@/lib/products/ProductContext";
 
 export default function BaselineVsFast() {
+  const product = useProduct();
+  const { baselineVsFast } = product.content;
+  
   return (
     <Box component="section" sx={{ py: { xs: 6, md: 10 } }}>
       <Container>

@@ -6,6 +6,7 @@ import FeatureGrid from "@/components/sections/FeatureGrid";
 import Offer from "@/components/sections/Offer";
 import Pricing from "@/components/sections/Pricing";
 import FAQ from "@/components/sections/FAQ";
+import LeadMagnet from "@/components/LeadMagnet";
 
 export default function Page() {
   return (
@@ -22,6 +23,9 @@ export default function Page() {
       </Box>
       <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.paper" }}>
         <Container><FAQ /></Container>
+      </Box>
+      <Box component="section" sx={{ py: { xs: 8, md: 12 } }}>
+        <Container><LeadMagnet /></Container>
       </Box>
     </main>
   );

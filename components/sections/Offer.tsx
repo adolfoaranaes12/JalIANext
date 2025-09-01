@@ -1,8 +1,11 @@
 "use client";
 import { Box, Container, Stack, Typography, Button, Paper } from "@mui/material";
-import { offer } from "@/content/marketing";
+import { useProduct } from "@/lib/products/ProductContext";
 
 export default function Offer() {
+  const product = useProduct();
+  const { offer } = product.content;
+  
   return (
     <Box component="section" sx={{ py: { xs: 8, md: 12 }, bgcolor: "background.paper" }}>
       <Container>
